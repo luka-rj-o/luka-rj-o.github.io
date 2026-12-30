@@ -10,6 +10,7 @@ import {
   GantryState,
   INITIAL_TRAY_POSITIONS,
   MAX_STACK,
+  STACK_STEP_MM,
   TARGET_PAD,
   Z_HOME,
   Z_SAFE,
@@ -73,7 +74,6 @@ export function getStackMass(state: GantryState): number {
   return getStackBlocks(state).reduce((acc, b) => acc + BLOCK_SPECS[b.id].massG, 0);
 }
 
-/** Live mass reported by Hue-Dini's carriage-mounted 1 kg load cell (held cube OR stack on target). */
 export function getCarriageLoadG(state: GantryState): number {
   if (state.heldBlockId) {
     return BLOCK_SPECS[state.heldBlockId].massG;
@@ -81,18 +81,27 @@ export function getCarriageLoadG(state: GantryState): number {
   return 0;
 }
 
+/** Exact visual-space hit test matching each block's rendered top face & extruded front wall. */
 export function getTopBlockAt(state: GantryState, mx: number, my: number): GantryBlockState | null {
-  const hitRadius = BLOCK_SIZE * 0.68;
+  const halfX = BLOCK_SIZE * 0.56;
+  const topReach = BLOCK_SIZE * 0.56;
+  const bottomReach = BLOCK_SIZE * 0.72; // includes 2.5D front wall skirt
+
   const candidates = state.blocks
-    .filter((b) => !b.held && Math.abs(b.x - mx) <= hitRadius && Math.abs(b.y - my) <= hitRadius)
+    .filter((b) => {
+      if (b.held) return false;
+      const visCy = b.y - b.stackIndex * STACK_STEP_MM;
+      return Math.abs(mx - b.x) <= halfX && my >= visCy - topReach && my <= visCy + bottomReach;
+    })
     .sort((a, b) => b.stackIndex - a.stackIndex);
+
   return candidates[0] ?? null;
 }
 
 export function isInsideTargetPad(mx: number, my: number): boolean {
   return (
-    Math.abs(mx - TARGET_PAD.x) <= TARGET_PAD.w * 0.56 &&
-    Math.abs(my - TARGET_PAD.y) <= TARGET_PAD.h * 0.56
+    Math.abs(mx - TARGET_PAD.x) <= TARGET_PAD.w * 0.58 &&
+    Math.abs(my - TARGET_PAD.y) <= TARGET_PAD.h * 0.58
   );
 }
 
@@ -146,6 +155,10 @@ function pickUpBlock(state: GantryState, block: GantryBlockState): void {
   block.held = true;
   state.heldBlockId = block.id;
   state.gripOpen = 0;
+  // Lock logical x/y cleanly onto picked block so jaws close dead-center
+  state.x = block.x;
+  state.y = block.y;
+  state.z = block.stackIndex * BLOCK_HEIGHT;
   gantryAudio.clickGrip(true);
 }
 
@@ -212,7 +225,6 @@ export function triggerManualGrabOrDrop(state: GantryState, cb: EngineCallbacks)
   const block = getTopBlockAt(state, state.x, state.y);
   if (block) {
     pickUpBlock(state, block);
-    state.z = Math.max(state.z, 36);
   } else {
     showToast(state, 'Move over a cube to pick up');
   }
@@ -238,7 +250,6 @@ export function handleCanvasClick(state: GantryState, mx: number, my: number): v
       return;
     }
 
-    // Place back on open staging plate (keep clear of plinth)
     const tx = Math.max(88, Math.min(BED_W - 20, mx));
     const ty = Math.max(24, Math.min(BED_H - 20, my));
     state.task = {
@@ -301,16 +312,16 @@ export function stepGantry(state: GantryState, dt: number, cb: EngineCallbacks):
   if (jx !== 0 || jy !== 0) {
     state.task = null;
     const len = Math.hypot(jx, jy);
-    const speed = 120;
+    const speed = 125;
     state.x = Math.max(16, Math.min(BED_W - 16, state.x + (jx / len) * speed * safeDt));
     state.y = Math.max(16, Math.min(BED_H - 16, state.y + (jy / len) * speed * safeDt));
-    state.z = moveToward(state.z, state.heldBlockId ? 44 : 52, 95 * safeDt);
+    state.z = moveToward(state.z, state.heldBlockId ? 38 : 48, 100 * safeDt);
   }
 
   const t = state.task;
   if (t) {
-    const xySpeed = 240;
-    const zSpeed = 175;
+    const xySpeed = 250;
+    const zSpeed = 190;
 
     if (t.phase === 'homing') {
       state.z = moveToward(state.z, Z_HOME, zSpeed * safeDt);
@@ -321,18 +332,21 @@ export function stepGantry(state: GantryState, dt: number, cb: EngineCallbacks):
       }
     } else if (t.phase === 'move-pick') {
       state.z = moveToward(state.z, Z_SAFE, zSpeed * safeDt);
-      if (state.z >= Z_SAFE - 16) {
+      if (state.z >= Z_SAFE - 18) {
         state.x = moveToward(state.x, t.targetX, xySpeed * safeDt);
         state.y = moveToward(state.y, t.targetY, xySpeed * safeDt);
       }
-      if (dist(state.x, state.y, t.targetX, t.targetY) < 0.6 && Math.abs(state.z - Z_SAFE) < 1) {
+      if (dist(state.x, state.y, t.targetX, t.targetY) < 0.5 && Math.abs(state.z - Z_SAFE) < 0.8) {
+        state.x = t.targetX;
+        state.y = t.targetY;
         t.phase = 'lower-pick';
       }
     } else if (t.phase === 'lower-pick') {
       const blk = state.blocks.find((b) => b.id === t.blockId);
-      const targetZ = blk ? blk.stackIndex * BLOCK_HEIGHT + 2 : 2;
+      const targetZ = blk ? blk.stackIndex * BLOCK_HEIGHT : 0;
       state.z = moveToward(state.z, targetZ, zSpeed * safeDt);
-      if (Math.abs(state.z - targetZ) < 0.6) {
+      if (Math.abs(state.z - targetZ) < 0.5) {
+        state.z = targetZ;
         if (blk && !blk.held) pickUpBlock(state, blk);
         t.phase = 'grip-close';
         t.timer = 0.08;
@@ -343,19 +357,23 @@ export function stepGantry(state: GantryState, dt: number, cb: EngineCallbacks):
     } else if (t.phase === 'lift-pick') {
       state.z = moveToward(state.z, Z_SAFE, zSpeed * safeDt);
       if (Math.abs(state.z - Z_SAFE) < 0.8) {
+        state.z = Z_SAFE;
         state.task = null;
       }
     } else if (t.phase === 'move-place') {
       state.z = moveToward(state.z, Z_SAFE, zSpeed * safeDt);
       state.x = moveToward(state.x, t.targetX, xySpeed * safeDt);
       state.y = moveToward(state.y, t.targetY, xySpeed * safeDt);
-      if (dist(state.x, state.y, t.targetX, t.targetY) < 0.6 && Math.abs(state.z - Z_SAFE) < 1) {
+      if (dist(state.x, state.y, t.targetX, t.targetY) < 0.5 && Math.abs(state.z - Z_SAFE) < 0.8) {
+        state.x = t.targetX;
+        state.y = t.targetY;
         t.phase = 'lower-place';
       }
     } else if (t.phase === 'lower-place') {
-      const targetZ = (t.targetStackIndex ?? 0) * BLOCK_HEIGHT + 2;
+      const targetZ = (t.targetStackIndex ?? 0) * BLOCK_HEIGHT;
       state.z = moveToward(state.z, targetZ, zSpeed * safeDt);
-      if (Math.abs(state.z - targetZ) < 0.6) {
+      if (Math.abs(state.z - targetZ) < 0.5) {
+        state.z = targetZ;
         releaseHeldBlock(
           state,
           t.targetZone ?? 'tray',
@@ -373,11 +391,13 @@ export function stepGantry(state: GantryState, dt: number, cb: EngineCallbacks):
     } else if (t.phase === 'lift-place') {
       state.z = moveToward(state.z, Z_SAFE, zSpeed * safeDt);
       if (Math.abs(state.z - Z_SAFE) < 0.8) {
+        state.z = Z_SAFE;
         state.task = null;
       }
     }
   }
 
+  // Keep held block strictly locked to end-effector XY center
   if (state.heldBlockId) {
     const held = state.blocks.find((b) => b.id === state.heldBlockId);
     if (held) {

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Copy, Check, FileText, Linkedin, Mail, Play, Pause } from 'lucide-react';
 import { CASE_STUDIES, EXPERIENCE_SLUGS, getCaseStudy } from '../data/projects';
 import { ARCHIVE_PROJECTS, ArchiveProject } from '../data/archive';
-import { CompareSlider } from '../components/CompareSlider';
 import { ArchiveModal } from '../components/ArchiveModal';
 import { OrgLogo, slugToOrgId } from '../components/OrgLogo';
 import { GantryPlayground } from '../gantry/GantryPlayground';
@@ -170,14 +169,24 @@ export function HomeView() {
                 </div>
               </div>
 
-              <div className="feature-media" style={{ minHeight: '410px' }}>
-                <CompareSlider
-                  leftSrc={hue.heroCompare!.leftSrc}
-                  leftAlt={hue.heroCompare!.leftAlt}
-                  leftLabel={hue.heroCompare!.leftLabel}
-                  rightSrc={hue.heroCompare!.rightSrc}
-                  rightAlt={hue.heroCompare!.rightAlt}
-                  rightLabel={hue.heroCompare!.rightLabel}
+              <div
+                className="feature-media"
+                style={{
+                  minHeight: '410px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: 'clamp(1rem, 2.2vw, 1.85rem)',
+                  background:
+                    'radial-gradient(circle at 50% 45%, rgba(146, 196, 226, 0.1), transparent 68%), #0c0f14',
+                }}
+              >
+                <div className="compare-grid-bg" aria-hidden="true" />
+                <img
+                  className="zoomable"
+                  src={hue.heroImage}
+                  alt={hue.heroAlt}
+                  style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', objectFit: 'contain' }}
                 />
               </div>
             </article>

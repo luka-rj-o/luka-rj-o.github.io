@@ -32,6 +32,7 @@ export interface CaseSection {
   bullets?: string[];
   videos?: { src: string; caption: string }[];
   cadCarousel?: CaseCadSlide[];
+  interactive3D?: 'hue-dini';
   embeddedPdf?: CaseEmbeddedPdf;
   gallery?: CaseGalleryItem[];
 }
@@ -107,6 +108,15 @@ export const CASE_STUDIES: CaseStudy[] = [
           'Parameterized steady-state COMSOL FEA models for rapid next-gen architecture iteration.',
           'Used experimental thermal-rig runs to calibrate boundary conditions and validate peak and trough temperatures within 0.2 °C.',
         ],
+        gallery: [
+          {
+            src: './media/neuralink/thermals-opt-table.webp',
+            alt: 'Global thermal optimization heatmap comparing potting conductivity and stack placement',
+            caption: 'Global optimization sweep — potting thermal conductivity vs. stack placement under tissue and electronics temperature limits.',
+            wide: true,
+            contain: true,
+          },
+        ],
       },
       {
         id: 'validation',
@@ -173,16 +183,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     location: 'Waterloo, ON',
     summary:
       'Designed and built an autonomous 4-DOF cantilevered gantry robot sorting 20 mm cubes by colour and mass using OpenCV, ArUco calibration, a 1 kg load cell, solenoid end-effector, and distributed ESP32 + Raspberry Pi Zero W control.',
-    heroImage: './media/huedini/hardware-2.webp',
-    heroAlt: 'Built Hue-Dini 4-DOF gantry robot facing colored test blocks on bench',
-    heroCompare: {
-      leftSrc: './media/huedini/outline-alpha.png',
-      leftAlt: 'Hue-Dini fine-line CAD wireframe',
-      leftLabel: 'CAD WIREFRAME',
-      rightSrc: './media/huedini/render-hero-match.png',
-      rightAlt: 'Hue-Dini SolidWorks studio render matched to wireframe angle',
-      rightLabel: 'STUDIO RENDER',
-    },
+    heroImage: './media/huedini/render-iso-hero.png',
+    heroAlt: 'Hue-Dini V3 isometric CAD studio render',
     metrics: [
       { value: '>95%', label: 'Sort success (25 trials / 250 cubes)' },
       { value: '±2 mm', label: 'Centroid accuracy (<3° rotation)' },
@@ -194,41 +196,16 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Overview',
         paragraphs: [
           'Hue-Dini [V3] is a desktop 4-DOF cantilevered Cartesian gantry built for ME380 (Mechanical Engineering Design Workshop). The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
-          'Drag the precision wireframe slider above to inspect the SolidWorks geometry underneath, or launch the interactive Hue-Dini V3 Gantry Bay on this site to weigh cubes, stack on the Target Plinth, and unlock personal notes.',
+          'Orbit the live polygonized 3D Onshape model below, or launch the interactive Hue-Dini V3 Gantry Bay on this site to weigh cubes, stack on the Target Plinth, and unlock personal notes.',
         ],
       },
       {
-        id: 'cad-views',
-        heading: 'CAD Render Views',
+        id: 'cad-3d',
+        heading: 'Interactive 3D CAD Model',
         paragraphs: [
-          'All four studio elevations of the final Hue-Dini [V3] assembly — built around mostly FDM-printed structures stiffened by MG12C linear rails, TR8-8 leadscrews, and powder-blue/pastel-pink modular carriages.',
+          'Exported straight from our Onshape assembly — a real polygonized 3D mesh of the final Hue-Dini [V3] gantry with powder-blue side feet, off-white linear beams, pastel-pink belt/gripper housings, and MG12C rails.',
         ],
-        cadCarousel: [
-          {
-            src: './media/huedini/render-iso.png',
-            alt: 'Hue-Dini isometric studio CAD render',
-            label: 'Isometric',
-            caption: 'Isometric view highlighting the single-arm cantilevered Y-boom, ArUco build plate, and raised Target Plinth.',
-          },
-          {
-            src: './media/huedini/render-front.png',
-            alt: 'Hue-Dini front CAD elevation',
-            label: 'Front',
-            caption: 'Front elevation showing Z-tower clearance, leadscrew axis, and end-effector vertical stroke.',
-          },
-          {
-            src: './media/huedini/render-side.png',
-            alt: 'Hue-Dini side CAD view',
-            label: 'Side',
-            caption: 'Side profile detailing cantilevered reach, NEMA 11 stepper mounting, and load-cell bracket.',
-          },
-          {
-            src: './media/huedini/render-top.png',
-            alt: 'Hue-Dini top CAD view',
-            label: 'Top',
-            caption: 'Top layout showing workspace envelope, corner fiducials, and quick-connect magnetic X-axis.',
-          },
-        ],
+        interactive3D: 'hue-dini',
       },
       {
         id: 'architecture',
@@ -626,8 +603,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     location: 'Cambridge, ON',
     summary:
       'Lightweight-engineered 2000 kg conveyance dollies (25.1% lighter, $399k+ saved) and built an automated wireless knee-panel airbag QC device achieving 100% defect detection on the pre-release 2026 RAV4.',
-    heroImage: './media/tmmc/img_1855.webp',
-    heroAlt: 'Lightweight material conveyance dolly prototype on the TMMC plant floor',
+    heroImage: './media/tmmc/final-proto.webp',
+    heroAlt: 'Final fabricated lightweight DTL-L conveyance dolly prototype on the TMMC floor',
     metrics: [
       { value: '-25.1%', label: 'Dolly mass reduction (FOS 2.4+)' },
       { value: '$399k+', label: 'Projected procurement savings' },
@@ -645,11 +622,31 @@ export const CASE_STUDIES: CaseStudy[] = [
           'Working between assembly and conveyance teams during the 2026 RAV4 launch, I gathered accelerometer and linear distance logs to characterize real floor shock loads on heavy conveyance dollies.',
           'Combining analytical estimates with structural FEA removed excess steel while holding a 2.4+ factor of safety — delivering a prototype 25.1% lighter, stopping 12.9% sooner, and ~19% cheaper ($399k+ cumulative savings across planned procurement).',
         ],
+        cadCarousel: [
+          {
+            src: './media/tmmc/fea-dolly.webp',
+            alt: 'Full DTL-L dolly structural FEA plot',
+            label: 'Full Dolly FEA',
+            caption: 'Full conveyance dolly structural FEA under peak rated deck loading.',
+          },
+          {
+            src: './media/tmmc/fea-tongue-before.webp',
+            alt: 'Original dolly tongue FEA showing stress hotspots',
+            label: 'Tongue (Before)',
+            caption: 'Baseline tow-tongue FEA isolating high-stress failure zones.',
+          },
+          {
+            src: './media/tmmc/fea-tongue-after.webp',
+            alt: 'Rectified dolly tongue FEA showing reduced stress concentration',
+            label: 'Tongue (After)',
+            caption: 'Updated tow-tongue reinforcement lowering peak stress concentrations.',
+          },
+        ],
         gallery: [
           {
-            src: './media/tmmc/img_1855.webp',
-            alt: 'Lightweight dolly prototype on plant floor',
-            caption: 'Fabricated DTL-L lightweight dolly prototype during floor ergonomics trial.',
+            src: './media/tmmc/final-proto.webp',
+            alt: 'Final fabricated lightweight dolly prototype',
+            caption: 'Final fabricated lightweight DTL-L dolly prototype on the plant floor.',
           },
           {
             src: './media/tmmc/pdf/tmmc_01.webp',
@@ -679,9 +676,9 @@ export const CASE_STUDIES: CaseStudy[] = [
             caption: 'Trialing the 3D-printed prototype on a pre-release RAV4 chassis.',
           },
           {
-            src: './media/tmmc/pdf/tmmc_08.webp',
-            alt: 'Exploded assembly drawing for airbag QC tool',
-            caption: 'Released assembly drawing and BOM for the knee-panel airbag QC tool.',
+            src: './media/tmmc/airbag-bom.webp',
+            alt: 'High-resolution exploded assembly drawing and BOM for airbag poka-yoke tool',
+            caption: 'Released exploded assembly drawing and BOM for the knee-panel airbag QC tool.',
             wide: true,
             contain: true,
           },
@@ -700,7 +697,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     location: 'St. Thomas, ON',
     summary:
       'Optimized automated PVC welder PLC parameters with a Design of Experiments to cut cycle time 38% (unlocking $340k+ in annual output) and fabricated quick-deploy saw testing fixtures cutting test time 24%.',
-    heroImage: './media/northstar/pdf/ns_05.webp',
+    heroImage: './media/northstar/welder-floor.webp',
     heroAlt: 'Automated Urban PVC welder equipment at North Star Windows and Doors',
     metrics: [
       { value: '-38%', label: 'PVC weld cycle time' },
@@ -719,18 +716,18 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
         gallery: [
           {
-            src: './media/northstar/pdf/ns_05.webp',
+            src: './media/northstar/welder-floor.webp',
             alt: 'Urban PVC welder line view',
             caption: 'Automated PLC-controlled PVC welder optimized during the DOE.',
           },
           {
-            src: './media/northstar/pdf/ns_03.webp',
-            alt: 'PVC welder CAD model',
-            caption: 'Station mechanical reference CAD assembly.',
+            src: './media/northstar/welder-iso.webp',
+            alt: 'Automated PVC welder isometric machine render',
+            caption: 'Station mechanical reference isometric render.',
             contain: true,
           },
           {
-            src: './media/northstar/pdf/ns_04.webp',
+            src: './media/northstar/doe-chart.webp',
             alt: 'DOE fault rate chart across weld parameters',
             caption: 'DOE comparison charting minor and major fault rates across parameter runs.',
             wide: true,
@@ -758,8 +755,8 @@ export const CASE_STUDIES: CaseStudy[] = [
           },
           {
             src: './media/northstar/img_1329.webp',
-            alt: 'Sealing nozzle CAD validation bench shot',
-            caption: 'Sealing nozzle geometry check alongside window profile extrusion.',
+            alt: 'Frame brace fitment verification inside a window profile extrusion',
+            caption: 'Frame brace fitment verification inside a window profile extrusion.',
           },
           {
             src: './media/northstar/frame-brace-1.webp',

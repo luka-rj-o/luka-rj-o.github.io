@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, FileText } from 'lucide-react';
 import { CASE_STUDIES, getCaseStudy } from '../data/projects';
 import { CompareSlider } from '../components/CompareSlider';
 import { CadCarousel } from '../components/CadCarousel';
+import { HueDini3DViewer } from '../components/HueDini3DViewer';
 import { SlideDeckViewer } from '../components/SlideDeckViewer';
 import { OrgLogo, slugToOrgId } from '../components/OrgLogo';
 import { LightboxModal } from '../components/LightboxModal';
@@ -140,6 +141,26 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                 playsInline
                 style={{ width: '100%', display: 'block', backgroundColor: '#0c0e12' }}
               />
+            ) : study.slug === 'hue-dini' ? (
+              <div
+                style={{
+                  position: 'relative',
+                  aspectRatio: '16 / 10',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: 'clamp(1rem, 2.5vw, 2rem)',
+                  background:
+                    'radial-gradient(circle at 50% 45%, rgba(146, 196, 226, 0.1), transparent 68%), #0c0f14',
+                }}
+              >
+                <div className="compare-grid-bg" aria-hidden="true" />
+                <img
+                  src={study.heroImage}
+                  alt={study.heroAlt}
+                  style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', objectFit: 'contain', maxHeight: '480px' }}
+                />
+              </div>
             ) : (
               <img src={study.heroImage} alt={study.heroAlt} />
             )}
@@ -179,6 +200,11 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                       <figcaption className="gallery-caption">{vid.caption}</figcaption>
                     </figure>
                   ))}
+                </div>
+              )}
+              {sec.interactive3D === 'hue-dini' && (
+                <div style={{ marginTop: '1.25rem' }}>
+                  <HueDini3DViewer />
                 </div>
               )}
               {sec.cadCarousel && sec.cadCarousel.length > 0 && (

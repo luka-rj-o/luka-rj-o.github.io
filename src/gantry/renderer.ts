@@ -3,13 +3,14 @@ import { drawCubeLogo } from './glyphs';
 import {
   BED_H,
   BED_W,
-  BLOCK_HEIGHT,
   BLOCK_SIZE,
   BLOCK_SPECS,
   GantryBlockState,
   GantryState,
   MAX_STACK,
   TARGET_PAD,
+  Z_VISUAL_SCALE,
+  getBlockVisualLiftMm,
 } from './types';
 
 export interface CanvasTransform {
@@ -20,7 +21,7 @@ export interface CanvasTransform {
 
 export function computeTransform(width: number, height: number): CanvasTransform {
   const padX = Math.max(26, width * 0.065);
-  const padTop = Math.max(40, height * 0.14); // Room for rear X-axis beam & Z-tower
+  const padTop = Math.max(44, height * 0.155); // Space for rear X-axis beam & Z-tower lift
   const padBottom = Math.max(24, height * 0.07);
   const scale = Math.min((width - padX * 2) / BED_W, (height - padTop - padBottom) / BED_H);
   const ox = (width - BED_W * scale) / 2;
@@ -53,7 +54,6 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-/** Real-style ArUco corner calibration marker matching Hue-Dini V3 Slide 14. */
 function drawArucoMarker(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -84,6 +84,11 @@ function drawArucoMarker(
   ctx.restore();
 }
 
+/**
+ * Draw cube with its TOP FACE centered EXACTLY at (cx, cy - liftPx),
+ * and its 2.5D extruded front wall hanging BELOW topY + sizePx.
+ * This locks logical coordinates, cursor hit-testing, and gripper jaws 1:1.
+ */
 function drawBlock(
   ctx: CanvasRenderingContext2D,
   block: GantryBlockState,
@@ -96,110 +101,120 @@ function drawBlock(
   const cy = t.oy + block.y * s;
 
   const sizePx = BLOCK_SIZE * s;
-  const depthPx = 9.5 * s * 0.7;
+  const depthPx = 5.4 * s * 0.8; // crisp 2.5D front skirt hanging below top face
 
-  const elevMm = block.held ? Math.max(0, state.z) : block.stackIndex * BLOCK_HEIGHT;
-  const bouncePx = Math.sin(block.dropBounce * Math.PI) * 3.5;
-  const liftPx = elevMm * s * 0.52 + bouncePx;
+  const elevMm = getBlockVisualLiftMm(block, state.z);
+  const bouncePx = Math.sin(block.dropBounce * Math.PI) * 2.8;
+  const liftPx = elevMm * s + bouncePx;
 
   const isHovered = state.hoveredBlockId === block.id && !block.held;
   const wire = state.wireframe;
 
-  // Cast shadow onto build plate / lower block
-  const shOffX = 3 + liftPx * 0.22;
-  const shOffY = 3.8 + liftPx * 0.28;
-  const shAlpha = Math.max(0.14, 0.34 - liftPx * 0.004);
+  // Ground shadow directly tied to elevation
+  const shOffX = 2.6 + liftPx * 0.2;
+  const shOffY = 3.2 + liftPx * 0.34;
+  const shAlpha = Math.max(0.14, 0.34 - liftPx * 0.005);
   ctx.save();
-  ctx.fillStyle = `rgba(12, 16, 22, ${shAlpha.toFixed(3)})`;
+  ctx.fillStyle = `rgba(10, 14, 20, ${shAlpha.toFixed(3)})`;
   drawRoundedRect(
     ctx,
     cx - sizePx / 2 + shOffX,
-    cy - sizePx / 2 + shOffY + depthPx * 0.25,
+    cy - sizePx / 2 + shOffY + depthPx * 0.65,
     sizePx,
-    sizePx * 0.92,
+    sizePx,
     4
   );
   ctx.fill();
   ctx.restore();
 
-  const topY = cy - liftPx - sizePx / 2;
   const leftX = cx - sizePx / 2;
+  const topY = cy - liftPx - sizePx / 2;
+  const faceCy = cy - liftPx; // exact center of top face!
 
   ctx.save();
   if (wire) {
     ctx.strokeStyle = isHovered ? '#e2a8d4' : '#8ec5e8';
     ctx.fillStyle = isHovered ? 'rgba(226,168,212,0.12)' : 'rgba(142,197,232,0.06)';
     ctx.lineWidth = isHovered ? 1.8 : 1.05;
-    ctx.strokeRect(leftX, topY + sizePx - depthPx, sizePx, depthPx);
-    ctx.fillRect(leftX, topY - depthPx, sizePx, sizePx);
-    ctx.strokeRect(leftX, topY - depthPx, sizePx, sizePx);
-    drawCubeLogo(ctx, block.id, cx, topY - depthPx + sizePx * 0.42, sizePx * 0.44, isHovered ? '#f0cde8' : '#b7dced');
+    ctx.strokeRect(leftX, topY + sizePx, sizePx, depthPx);
+    ctx.fillRect(leftX, topY, sizePx, sizePx);
+    ctx.strokeRect(leftX, topY, sizePx, sizePx);
+    drawCubeLogo(ctx, block.id, cx, faceCy - sizePx * 0.09, sizePx * 0.5, isHovered ? '#f0cde8' : '#b7dced');
     ctx.fillStyle = isHovered ? '#e2a8d4' : '#d6e9f5';
-    ctx.font = `600 ${Math.max(7.2, sizePx * 0.19)}px "JetBrains Mono", monospace`;
+    ctx.font = `600 ${Math.max(6.8, sizePx * 0.18)}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(spec.code, cx, topY - depthPx + sizePx * 0.78);
+    ctx.fillText(spec.code, cx, faceCy + sizePx * 0.33);
   } else {
-    const sideY = topY + sizePx - depthPx;
-
-    // Front anodized wall
+    // Front extruded wall (directly below top face)
     ctx.fillStyle = spec.shadeColor;
-    drawRoundedRect(ctx, leftX, sideY - depthPx * 0.08, sizePx, depthPx * 1.18, 3.5);
+    drawRoundedRect(ctx, leftX, topY + sizePx - 2, sizePx, depthPx + 2, 3);
     ctx.fill();
-
-    // Lit left chamfer on wall
     ctx.fillStyle = spec.sideColor;
-    ctx.fillRect(leftX + 1.5, sideY, sizePx * 0.54, depthPx * 0.94);
+    ctx.fillRect(leftX + 1.5, topY + sizePx - 1, sizePx * 0.52, depthPx);
 
-    // Top lit face
-    const grad = ctx.createLinearGradient(leftX, topY - depthPx, leftX + sizePx, topY + sizePx - depthPx);
+    // Top lit face centered strictly at (cx, faceCy)
+    const grad = ctx.createLinearGradient(leftX, topY, leftX + sizePx, topY + sizePx);
     grad.addColorStop(0, spec.capColor);
     grad.addColorStop(1, spec.sideColor);
     ctx.fillStyle = grad;
-    drawRoundedRect(ctx, leftX, topY - depthPx, sizePx, sizePx, 4);
+    drawRoundedRect(ctx, leftX, topY, sizePx, sizePx, 3.8);
     ctx.fill();
 
     // Subtle crisp upper-left highlight rim
-    ctx.strokeStyle = 'rgba(255,255,255,0.48)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.34)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(leftX + 3, topY - depthPx + sizePx - 4);
-    ctx.lineTo(leftX + 3, topY - depthPx + 3);
-    ctx.lineTo(leftX + sizePx - 4, topY - depthPx + 3);
+    ctx.moveTo(leftX + 3, topY + sizePx - 4);
+    ctx.lineTo(leftX + 3, topY + 3);
+    ctx.lineTo(leftX + sizePx - 4, topY + 3);
     ctx.stroke();
 
-    // Outer subtle edge definition against light build plate
-    ctx.strokeStyle = isHovered || block.held ? '#12151a' : 'rgba(12,16,22,0.3)';
-    ctx.lineWidth = isHovered || block.held ? 1.8 : 0.9;
-    drawRoundedRect(ctx, leftX, topY - depthPx, sizePx, sizePx, 4);
+    // Clean outline for separation on light build plate
+    ctx.strokeStyle = isHovered || block.held ? '#d6a84f' : 'rgba(12,16,22,0.34)';
+    ctx.lineWidth = isHovered || block.held ? 2 : 0.9;
+    drawRoundedRect(ctx, leftX, topY, sizePx, sizePx, 3.8);
     ctx.stroke();
 
-    // Simplified brand logo mark + compact code underneath
-    drawCubeLogo(ctx, block.id, cx, topY - depthPx + sizePx * 0.39, sizePx * 0.45, spec.inkColor);
+    // Authentic simplified brand logo mark centered in top face
+    drawCubeLogo(ctx, block.id, cx, faceCy - sizePx * 0.1, sizePx * 0.5, spec.inkColor);
 
     ctx.fillStyle = spec.inkColor;
-    ctx.font = `600 ${Math.max(7, sizePx * 0.185)}px "JetBrains Mono", monospace`;
+    ctx.font = `600 ${Math.max(6.8, sizePx * 0.178)}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(spec.code, cx, topY - depthPx + sizePx * 0.78);
+    ctx.fillText(spec.code, cx, faceCy + sizePx * 0.34);
+
+    // Hover corner brackets for unmistakable cursor alignment
+    if (isHovered) {
+      const m = 4;
+      const b = 6;
+      ctx.strokeStyle = '#d6a84f';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(leftX - m, topY - m + b); ctx.lineTo(leftX - m, topY - m); ctx.lineTo(leftX - m + b, topY - m);
+      ctx.moveTo(leftX + sizePx + m - b, topY - m); ctx.lineTo(leftX + sizePx + m, topY - m); ctx.lineTo(leftX + sizePx + m, topY - m + b);
+      ctx.moveTo(leftX - m, topY + sizePx + m - b); ctx.lineTo(leftX - m, topY + sizePx + m); ctx.lineTo(leftX - m + b, topY + sizePx + m);
+      ctx.moveTo(leftX + sizePx + m - b, topY + sizePx + m); ctx.lineTo(leftX + sizePx + m, topY + sizePx + m); ctx.lineTo(leftX + sizePx + m, topY + sizePx + m - b);
+      ctx.stroke();
+    }
 
     // Scanned indicator dot (top-right corner)
     if (block.scanned) {
       ctx.fillStyle = '#0f1318';
       ctx.beginPath();
-      ctx.arc(leftX + sizePx - 6, topY - depthPx + 6, 3.2, 0, Math.PI * 2);
+      ctx.arc(leftX + sizePx - 5.5, topY + 5.5, 3, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#d6a84f';
       ctx.beginPath();
-      ctx.arc(leftX + sizePx - 6, topY - depthPx + 6, 1.8, 0, Math.PI * 2);
+      ctx.arc(leftX + sizePx - 5.5, topY + 5.5, 1.7, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Optical scan pulse ring
     if (block.scanFlash > 0) {
       ctx.strokeStyle = `rgba(214, 168, 79, ${block.scanFlash * 0.9})`;
       ctx.lineWidth = 2.2;
-      drawRoundedRect(ctx, leftX - 2, topY - depthPx - 2, sizePx + 4, sizePx + 4, 5.5);
+      drawRoundedRect(ctx, leftX - 2, topY - 2, sizePx + 4, sizePx + 4, 5.5);
       ctx.stroke();
     }
   }
@@ -217,7 +232,6 @@ export function renderGantry(
   const s = t.scale;
   const wire = state.wireframe;
 
-  // Authentic Hue-Dini V3 palette (powder blue + matte off-white + pastel pink/lilac)
   const HD_BLUE = '#92c4e2';
   const HD_BLUE_DARK = '#6498b8';
   const HD_WHITE = '#e6e9ee';
@@ -225,7 +239,6 @@ export function renderGantry(
   const HD_PINK = '#dda3cf';
   const HD_PINK_DARK = '#b275a4';
 
-  // 1. Dark machine enclosure backdrop
   ctx.fillStyle = wire ? '#060a12' : '#0b0d11';
   ctx.fillRect(0, 0, width, height);
 
@@ -234,7 +247,7 @@ export function renderGantry(
   const bedW = BED_W * s;
   const bedH = BED_H * s;
 
-  // 2. Real Hue-Dini Matte White/Slate Build Plate (makes the cubes & logos POP!)
+  // Build Plate
   ctx.save();
   ctx.fillStyle = wire ? 'rgba(142,197,232,0.06)' : '#d9dde2';
   drawRoundedRect(ctx, bedX, bedY, bedW, bedH, 7);
@@ -243,7 +256,7 @@ export function renderGantry(
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
-  // Subtle calibration grid lines
+  // Calibration grid
   ctx.strokeStyle = wire ? 'rgba(142,197,232,0.14)' : 'rgba(20, 26, 36, 0.075)';
   ctx.lineWidth = 0.75;
   ctx.beginPath();
@@ -257,30 +270,27 @@ export function renderGantry(
   }
   ctx.stroke();
 
-  // 4 Authentic ArUco Corner Calibration Markers
+  // 4 ArUco Corner Calibration Markers
   const mk = Math.max(8, 5.4 * s);
   drawArucoMarker(ctx, bedX + 4, bedY + 4, mk, 0, wire);
   drawArucoMarker(ctx, bedX + bedW - mk - 4, bedY + 4, mk, 1, wire);
   drawArucoMarker(ctx, bedX + 4, bedY + bedH - mk - 4, mk, 2, wire);
   drawArucoMarker(ctx, bedX + bedW - mk - 4, bedY + bedH - mk - 4, mk, 3, wire);
 
-  // Subtle staging tray label (right zone)
   const labelPx = Math.max(7.2, Math.min(9.5, 3.8 * s));
   ctx.fillStyle = wire ? 'rgba(142,197,232,0.65)' : 'rgba(28, 34, 44, 0.5)';
   ctx.font = `600 ${labelPx}px "JetBrains Mono", monospace`;
   ctx.textAlign = 'center';
   ctx.fillText('WORKSPACE · PICK ANY CUBE', bedX + 157 * s, bedY + 18 * s);
 
-  // 3. Powder-Blue Side Truss Feet (left & right frame supports matching real Hue-Dini!)
+  // Side Powder-Blue Truss Feet
   const footW = Math.max(10, 6.2 * s);
   if (!wire) {
-    // Left angled blue foot
     ctx.fillStyle = HD_BLUE;
     drawRoundedRect(ctx, bedX - footW - 3, bedY - 12, footW, bedH + 14, 4);
     ctx.fill();
     ctx.fillStyle = HD_BLUE_DARK;
     ctx.fillRect(bedX - footW - 1, bedY + 8, footW - 4, bedH - 18);
-    // Right angled blue foot
     ctx.fillStyle = HD_BLUE;
     drawRoundedRect(ctx, bedX + bedW + 3, bedY - 12, footW, bedH + 14, 4);
     ctx.fill();
@@ -293,7 +303,7 @@ export function renderGantry(
     ctx.strokeRect(bedX + bedW + 3, bedY - 12, footW, bedH + 14);
   }
 
-  // 4. SINGLE UNIFIED TARGET & STACK PLINTH (raised matte-taupe square w/ concentric rings!)
+  // Unified Raised Target & Stack Plinth
   const tpX = bedX + (TARGET_PAD.x - TARGET_PAD.w / 2) * s;
   const tpY = bedY + (TARGET_PAD.y - TARGET_PAD.h / 2) * s;
   const tpW = TARGET_PAD.w * s;
@@ -302,52 +312,39 @@ export function renderGantry(
   const stackCount = getStackBlocks(state).length;
   const stackMass = getStackMass(state);
 
-  // Plinth contact shadow
   if (!wire) {
     ctx.fillStyle = 'rgba(15, 19, 25, 0.25)';
     drawRoundedRect(ctx, tpX + 3, tpY + 5, tpW, tpH, 4);
     ctx.fill();
   }
 
-  // Raised plinth body (taupe-grey block matching SolidWorks render!)
-  ctx.fillStyle = wire ? 'rgba(221,163,207,0.08)' : tpHover ? '#bfb4a6' : '#a89f93';
+  ctx.fillStyle = wire ? 'rgba(221,163,207,0.08)' : tpHover ? '#c7bcb0' : '#a89f93';
   drawRoundedRect(ctx, tpX, tpY, tpW, tpH, 4);
   ctx.fill();
-  ctx.strokeStyle = tpHover ? '#dda3cf' : wire ? 'rgba(142,197,232,0.55)' : '#5c554c';
-  ctx.lineWidth = tpHover ? 2.1 : 1.1;
+  ctx.strokeStyle = tpHover ? '#d6a84f' : wire ? 'rgba(142,197,232,0.55)' : '#5c554c';
+  ctx.lineWidth = tpHover ? 2.2 : 1.1;
   ctx.stroke();
 
-  // Concentric machined alignment rings
   const ringCx = bedX + TARGET_PAD.x * s;
   const ringCy = bedY + TARGET_PAD.y * s;
   [0.39, 0.28, 0.16].forEach((frac) => {
-    ctx.strokeStyle = wire ? 'rgba(142,197,232,0.35)' : 'rgba(42, 37, 32, 0.36)';
+    ctx.strokeStyle = tpHover ? 'rgba(214, 168, 79, 0.65)' : wire ? 'rgba(142,197,232,0.35)' : 'rgba(42, 37, 32, 0.36)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(ringCx, ringCy, tpW * frac, 0, Math.PI * 2);
     ctx.stroke();
   });
 
-  // Plinth readout captions
   ctx.fillStyle = wire ? '#e2a8d4' : '#1f2329';
   ctx.font = `600 ${Math.max(7.2, Math.min(9.5, 3.7 * s))}px "JetBrains Mono", monospace`;
   ctx.textAlign = 'center';
-  ctx.fillText(
-    s < 1.85 ? 'TARGET' : 'TARGET · SCAN & STACK',
-    ringCx,
-    tpY - Math.max(6, 3.4 * s)
-  );
+  ctx.fillText(s < 1.85 ? 'TARGET' : 'TARGET · SCAN & STACK', ringCx, tpY - Math.max(6, 3.4 * s));
   ctx.fillStyle = wire ? 'rgba(142,197,232,0.7)' : 'rgba(28, 34, 44, 0.68)';
   ctx.font = `500 ${Math.max(6.8, Math.min(8.5, 3.2 * s))}px "JetBrains Mono", monospace`;
-  ctx.fillText(
-    `${stackCount}/${MAX_STACK} · ${stackMass.toFixed(1)} g`,
-    ringCx,
-    tpY + tpH + Math.max(10, 5.2 * s)
-  );
-
+  ctx.fillText(`${stackCount}/${MAX_STACK} · ${stackMass.toFixed(1)} g`, ringCx, tpY + tpH + Math.max(10, 5.2 * s));
   ctx.restore();
 
-  // 5. Render grounded & stacked cubes sorted cleanly back-to-front then bottom-to-top
+  // Render grounded & stacked cubes sorted cleanly back-to-front then bottom-to-top
   const grounded = state.blocks
     .filter((b) => !b.held)
     .sort((a, b) => {
@@ -358,7 +355,7 @@ export function renderGantry(
     drawBlock(ctx, b, state, t);
   }
 
-  // Optical borescope laser sweep on Target Plinth during inspection
+  // Optical borescope laser sweep on Target Plinth
   if (state.scanActive) {
     const sy = tpY + state.scanProgress * tpH;
     ctx.save();
@@ -376,13 +373,7 @@ export function renderGantry(
     ctx.restore();
   }
 
-  // 6. Held cube (floats above bed, right under cantilevered end-effector!)
-  if (state.heldBlockId) {
-    const held = state.blocks.find((b) => b.id === state.heldBlockId);
-    if (held) drawBlock(ctx, held, state, t);
-  }
-
-  // 7. Rear FIXED Off-White X-Axis Beam + Leadscrew Slot + Right NEMA 11 Stepper
+  // Rear Fixed Off-White X-Axis Beam
   const xBeamH = Math.max(12, 6.4 * s);
   const xBeamY = bedY - xBeamH * 0.72;
   ctx.save();
@@ -403,33 +394,29 @@ export function renderGantry(
     ctx.strokeStyle = 'rgba(25,30,38,0.25)';
     ctx.lineWidth = 1;
     ctx.stroke();
-
-    // Recessed TR8-8 leadscrew channel
     ctx.fillStyle = '#2d333d';
     drawRoundedRect(ctx, bedX + 10, xBeamY + xBeamH * 0.34, bedW - 20, xBeamH * 0.32, 2);
     ctx.fill();
-
-    // Right NEMA 11 stepper motor housing
     ctx.fillStyle = '#232830';
     drawRoundedRect(ctx, bedX + bedW + footW + 3, xBeamY - 2, 10, xBeamH + 4, 2);
     ctx.fill();
   }
   ctx.restore();
 
-  // 8. SINGLE-ARM CANTILEVERED Y-BOOM (moves left/right at gantry.x!)
+  // Single-Arm Cantilevered Y-Boom riding on X-axis at gantry.x
   const gx = bedX + state.x * s;
   const gy = bedY + state.y * s;
+  const zLiftPx = Math.max(0, state.z) * Z_VISUAL_SCALE * s;
+  const headY = gy - zLiftPx; // physically coupled to held cube top face!
   const armW = Math.max(12, 6.2 * s);
   const armTop = xBeamY - armW * 0.45;
   const armBottom = bedY + bedH + 6;
 
   ctx.save();
-  // Soft shadow cast downward/right by cantilevered arm
   if (!wire) {
-    ctx.fillStyle = 'rgba(10, 14, 20, 0.22)';
+    ctx.fillStyle = 'rgba(10, 14, 20, 0.18)';
     ctx.fillRect(gx - armW / 2 + 5, bedY, armW, bedH + 2);
   }
-
   if (wire) {
     ctx.fillStyle = 'rgba(142,197,232,0.06)';
     ctx.strokeStyle = 'rgba(142,197,232,0.68)';
@@ -437,7 +424,6 @@ export function renderGantry(
     ctx.fillRect(gx - armW / 2, armTop, armW, armBottom - armTop);
     ctx.strokeRect(gx - armW / 2, armTop, armW, armBottom - armTop);
   } else {
-    // Matte off-white cantilevered boom extending from rear X-axis forward!
     const yg = ctx.createLinearGradient(gx - armW / 2, 0, gx + armW / 2, 0);
     yg.addColorStop(0, '#f1f3f6');
     yg.addColorStop(0.65, HD_WHITE);
@@ -449,11 +435,10 @@ export function renderGantry(
     ctx.lineWidth = 0.9;
     ctx.stroke();
 
-    // Central MG12C steel linear rail track along the single arm
     ctx.fillStyle = '#5c6573';
     ctx.fillRect(gx - armW * 0.14, armTop + 10, armW * 0.28, armBottom - armTop - 16);
 
-    // Front Pastel-Pink Rounded Belt Tensioner Cap (iconic Hue-Dini touch!)
+    // Front Pastel-Pink Rounded Belt Tensioner Cap
     ctx.fillStyle = HD_PINK;
     drawRoundedRect(ctx, gx - armW * 0.56, armBottom - 8, armW * 1.12, 10, 4.5);
     ctx.fill();
@@ -461,73 +446,101 @@ export function renderGantry(
     ctx.lineWidth = 0.9;
     ctx.stroke();
 
-    // Rear Z-Tower Stepper Cap (off-white + powder-blue bracket riding on X beam)
+    // Rear Z-Tower Carriage riding on X beam
     ctx.fillStyle = HD_BLUE;
     drawRoundedRect(ctx, gx - armW * 0.95, xBeamY - 6, armW * 1.9, xBeamH + 10, 4);
     ctx.fill();
     ctx.strokeStyle = HD_BLUE_DARK;
     ctx.lineWidth = 0.9;
     ctx.stroke();
-
-    // Pastel-Pink Z-tower collar
     ctx.fillStyle = HD_PINK;
     drawRoundedRect(ctx, gx - armW * 0.65, xBeamY - 3, armW * 1.3, xBeamH + 3, 3);
     ctx.fill();
-    // White NEMA 11 cap on top of tower
     ctx.fillStyle = HD_WHITE;
     drawRoundedRect(ctx, gx - armW * 0.5, xBeamY - 9, armW, 8, 2.5);
     ctx.fill();
   }
+  ctx.restore();
 
-  // 9. Sliding End-Effector Carriage (Powder-Blue + Pastel-Pink Solenoid/Rotary Head!)
-  const headW = Math.max(22, 11.2 * s);
-  const headH = Math.max(16, 7.6 * s);
+  // Held Cube rendered AFTER the Y-boom so it stays crisp and locked inside the jaws!
+  if (state.heldBlockId) {
+    const held = state.blocks.find((b) => b.id === state.heldBlockId);
+    if (held) drawBlock(ctx, held, state, t);
+  }
+
+  // Sliding End-Effector Carriage & Jaws — centered strictly around (gx, headY)
+  ctx.save();
+  const cubeHalf = (BLOCK_SIZE * s) / 2;
+  const jawThickness = 3.2;
+  const jawSpan = state.heldBlockId ? cubeHalf + 0.5 : cubeHalf + 3.5 + state.gripOpen * 4.5;
+  const carriageY = headY - cubeHalf - 6.5;
+  const carriageH = 9.5;
   const pulse = 0.5 + 0.5 * Math.sin(nowSec * 3.1);
 
-  // Optical camera FOV circle
+  // Drop-point reticle ON the bed plane at (gx, gy) so target XY is crystal clear!
   ctx.strokeStyle = state.heldBlockId
-    ? `rgba(221, 163, 207, ${0.42 + pulse * 0.2})`
-    : 'rgba(100, 152, 184, 0.42)';
+    ? `rgba(214, 168, 79, ${0.46 + pulse * 0.2})`
+    : 'rgba(100, 152, 184, 0.4)';
   ctx.lineWidth = 1.1;
   ctx.beginPath();
-  ctx.arc(gx, gy, Math.max(15, 7.8 * s), 0, Math.PI * 2);
+  ctx.arc(gx, gy, Math.max(4, 2.4 * s), 0, Math.PI * 2);
   ctx.stroke();
+
+  // Subtle vertical leadscrew link from bed-plane carriage position (gx, gy) up to lifted headY
+  if (zLiftPx > 2) {
+    ctx.strokeStyle = wire ? 'rgba(221,163,207,0.5)' : 'rgba(92,101,115,0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(gx, gy);
+    ctx.lineTo(gx, headY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
 
   if (wire) {
     ctx.strokeStyle = '#dda3cf';
-    ctx.lineWidth = 1.4;
-    ctx.strokeRect(gx - headW / 2, gy - headH / 2, headW, headH);
+    ctx.lineWidth = 1.3;
+    ctx.strokeRect(gx - jawSpan - 2, carriageY, (jawSpan + 2) * 2, carriageH);
+    ctx.strokeRect(gx - jawSpan - jawThickness, headY - cubeHalf * 0.55, jawThickness, cubeHalf * 1.1);
+    ctx.strokeRect(gx + jawSpan, headY - cubeHalf * 0.55, jawThickness, cubeHalf * 1.1);
   } else {
-    // Load-cell + camera mount powder-blue shroud
+    // Left & right opposing jaws hugging the exact left/right cube edges!
+    ctx.fillStyle = '#252b36';
+    drawRoundedRect(ctx, gx - jawSpan - jawThickness, headY - cubeHalf * 0.56, jawThickness, cubeHalf * 1.12, 1.5);
+    ctx.fill();
+    drawRoundedRect(ctx, gx + jawSpan, headY - cubeHalf * 0.56, jawThickness, cubeHalf * 1.12, 1.5);
+    ctx.fill();
+
+    // Vertical jaw arms connecting jaws up to the carriage bridge
+    ctx.fillStyle = HD_PINK;
+    ctx.fillRect(gx - jawSpan - jawThickness, carriageY + 2, jawThickness + 1.5, headY - cubeHalf * 0.56 - carriageY);
+    ctx.fillRect(gx + jawSpan - 1.5, carriageY + 2, jawThickness + 1.5, headY - cubeHalf * 0.56 - carriageY);
+
+    // Powder-blue carriage bridge above the held cube (keeps cube logo completely visible!)
     ctx.fillStyle = HD_BLUE;
-    drawRoundedRect(ctx, gx - headW / 2, gy - headH / 2, headW, headH, 4);
+    drawRoundedRect(ctx, gx - jawSpan - 5, carriageY, (jawSpan + 5) * 2, carriageH, 3.5);
     ctx.fill();
     ctx.strokeStyle = HD_BLUE_DARK;
-    ctx.lineWidth = 1.1;
+    ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Pastel-pink rotary gripper/solenoid center collar
+    // Pastel-pink center solenoid & load-cell cap
     ctx.fillStyle = HD_PINK;
-    drawRoundedRect(ctx, gx - headW * 0.28, gy - headH * 0.62, headW * 0.56, headH * 1.24, 3.5);
+    drawRoundedRect(ctx, gx - 10, carriageY - 3, 20, carriageH + 2, 3);
     ctx.fill();
     ctx.strokeStyle = HD_PINK_DARK;
     ctx.lineWidth = 0.9;
     ctx.stroke();
 
-    // Tiny opposing silver jaws animated by gripOpen
-    const jawGap = (state.gripOpen * 0.36 + 0.16) * headW * 0.45;
-    ctx.fillStyle = '#242933';
-    ctx.fillRect(gx - jawGap - 2.5, gy - 4, 2.5, 8);
-    ctx.fillRect(gx + jawGap, gy - 4, 2.5, 8);
-
-    // Borescope camera LED lens
+    // Tiny status LED
     ctx.fillStyle = state.heldBlockId ? '#e2b85f' : '#10141c';
     ctx.beginPath();
-    ctx.arc(gx, gy, 2.7, 0, Math.PI * 2);
+    ctx.arc(gx, carriageY + 2, 2.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = state.heldBlockId ? '#fff1c9' : '#92c4e2';
     ctx.beginPath();
-    ctx.arc(gx, gy, 1.3, 0, Math.PI * 2);
+    ctx.arc(gx, carriageY + 2, 1.2, 0, Math.PI * 2);
     ctx.fill();
   }
 

@@ -23,7 +23,7 @@ export type MiniGameId = 'thermal-pid' | 'fsae-apex' | 'airbag-qc' | 'weld-doe';
 export interface GantryBlockState {
   id: BlockId;
   x: number; // mm in bed space [0..240]
-  y: number; // mm in bed space [0..140]
+  y: number; // mm in bed space [0..140] — exact top-face center at z=0!
   zone: 'tray' | 'target';
   stackIndex: number; // 0 = tray or plinth base, 1..3 = stacked on target plinth
   held: boolean;
@@ -57,7 +57,7 @@ export interface GantryTask {
 export interface GantryState {
   x: number;
   y: number;
-  z: number; // 0 (contact) .. 80 (safe travel)
+  z: number; // 0 (contact) .. 72 (safe travel)
   gripOpen: number; // 0 (closed) .. 1 (open)
   heldBlockId: BlockId | null;
   blocks: GantryBlockState[];
@@ -76,13 +76,21 @@ export interface GantryState {
 export const BED_W = 240;
 export const BED_H = 140;
 export const BLOCK_SIZE = 20; // 20 mm cube (matches real Hue-Dini spec!)
-export const BLOCK_HEIGHT = 12; // mm visual lift per stack level
-export const Z_SAFE = 72;
-export const Z_HOME = 64;
+export const BLOCK_HEIGHT = 12; // logical mm height per stack level
+export const STACK_STEP_MM = 6.5; // unified visual vertical offset per stack level
+export const Z_VISUAL_SCALE = 0.22; // unified visual lift per logical mm of z
+export const Z_SAFE = 60;
+export const Z_HOME = 54;
 
 /** Single unified raised target plinth matching the real Hue-Dini V3 layout (left side). */
 export const TARGET_PAD = { x: 48, y: 74, w: 54, h: 54 };
 export const MAX_STACK = 4;
+
+/** Single source of truth for vertical visual lift (shared by blocks, gripper jaws, and hit-testing). */
+export function getBlockVisualLiftMm(block: Pick<GantryBlockState, 'held' | 'stackIndex'>, stateZ: number): number {
+  if (block.held) return Math.max(0, stateZ) * Z_VISUAL_SCALE;
+  return block.stackIndex * STACK_STEP_MM;
+}
 
 export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
   NLK: {
@@ -91,10 +99,10 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     label: 'Neuralink',
     subtitle: 'Implant Thermal Design & Rig',
     massG: 18.4,
-    capColor: '#69b0bf',
-    sideColor: '#457c88',
-    shadeColor: '#2d535c',
-    inkColor: '#091417',
+    capColor: '#e8edf0',
+    sideColor: '#b7c4cc',
+    shadeColor: '#7f8f99',
+    inkColor: '#0e171c',
     stat: '0.2 °C COMSOL validation',
     summary: 'Steady-state thermal FEA, autonomous air-phantom DAQ rig, and 30% MEMS yield recovery.',
     thumb: './media/neuralink/chamber-rig.webp',
@@ -108,13 +116,13 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     label: 'Hue-Dini',
     subtitle: '4-DOF Autonomous Gantry',
     massG: 22.6,
-    capColor: '#8ec5e8',
-    sideColor: '#5c93b5',
-    shadeColor: '#3c637c',
-    inkColor: '#0a141b',
+    capColor: '#e7f2f8',
+    sideColor: '#98c2dc',
+    shadeColor: '#5c8aa8',
+    inkColor: '#111820',
     stat: '>95% sort · ±2 mm · 20.4 s',
     summary: 'ME380 automated block-sorting gantry with OpenCV, 1 kg load cell, solenoid end-effector, and ESP32.',
-    thumb: './media/huedini/hardware-2.webp',
+    thumb: './media/huedini/render-iso-hero.png',
     route: '#/work/hue-dini',
   },
   FSAE: {
@@ -123,10 +131,10 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     label: 'UW Formula Electric',
     subtitle: '2026 Uprights & Clevises',
     massG: 14.2,
-    capColor: '#e2b85f',
-    sideColor: '#ab8438',
-    shadeColor: '#735822',
-    inkColor: '#150f03',
+    capColor: '#22262e',
+    sideColor: '#16191f',
+    shadeColor: '#0d0f13',
+    inkColor: '#f2f3f5',
     stat: '-29.1% cumulative mass',
     summary: 'Inverse thermal study, Ansys FEA, and topology-optimized rear clevises for the 2026 race car.',
     thumb: './media/fsae/hero-upright.webp',
@@ -155,10 +163,10 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     label: 'Inertia PD',
     subtitle: 'Raz-Rize & Medtech Design',
     massG: 19.5,
-    capColor: '#d99e77',
-    sideColor: '#a16f4d',
-    shadeColor: '#6d4a32',
-    inkColor: '#170d06',
+    capColor: '#241468',
+    sideColor: '#1a0e4d',
+    shadeColor: '#110936',
+    inkColor: '#ffffff',
     stat: '7200 N shock adapter',
     summary: 'ISO 17966 assistive device ELR, tolerance stack-ups, GD&T drawings, and Siemens FEA.',
     thumb: './media/inertia/src-1773681824049.webp',
@@ -170,13 +178,13 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     label: 'Toyota (TMMC)',
     subtitle: '2026 RAV4 Pilot Engineering',
     massG: 21.0,
-    capColor: '#d47c7c',
-    sideColor: '#9c5252',
-    shadeColor: '#6b3535',
-    inkColor: '#170808',
+    capColor: '#c8102e',
+    sideColor: '#9b0c23',
+    shadeColor: '#6d0818',
+    inkColor: '#ffffff',
     stat: '$399k+ saved · 100% QC',
     summary: '25.1% lighter conveyance dollies and handheld airbag verification device for NA + Japan plants.',
-    thumb: './media/tmmc/img_1855.webp',
+    thumb: './media/tmmc/final-proto.webp',
     route: '#/work/toyota',
     miniGameId: 'airbag-qc',
     miniGameLabel: 'Run Airbag QC',
@@ -187,13 +195,13 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     label: 'North Star',
     subtitle: 'PVC Welder PLC Optimization',
     massG: 16.3,
-    capColor: '#88b99a',
-    sideColor: '#5b876b',
-    shadeColor: '#3a5945',
-    inkColor: '#09140d',
+    capColor: '#14365d',
+    sideColor: '#0e2845',
+    shadeColor: '#081a2e',
+    inkColor: '#ffffff',
     stat: '-38% cycle time · +$340k/yr',
     summary: 'DOE parameter tuning on automated PVC welders plus quick-deploy saw testing fixtures.',
-    thumb: './media/northstar/pdf/ns_05.webp',
+    thumb: './media/northstar/welder-floor.webp',
     route: '#/work/north-star',
     miniGameId: 'weld-doe',
     miniGameLabel: 'Optimize Weld DOE',
@@ -215,7 +223,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
   },
 };
 
-/** 8 blocks arranged cleanly across the right staging zone (plenty of margin around TARGET_PAD). */
+/** 8 blocks arranged cleanly across the right staging zone (clear of TARGET_PAD). */
 export const INITIAL_TRAY_POSITIONS: Record<BlockId, { x: number; y: number }> = {
   NLK: { x: 112, y: 46 },
   HUE: { x: 142, y: 46 },
