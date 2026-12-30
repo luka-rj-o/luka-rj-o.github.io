@@ -20,17 +20,26 @@ export function drawCubeLogo(
 
   switch (id) {
     case 'NLK': {
-      // Approved Neuralink angular N + baseline wave
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.68, r * 0.52);
-      ctx.lineTo(-r * 0.68, -r * 0.52);
-      ctx.lineTo(r * 0.25, r * 0.48);
-      ctx.lineTo(r * 0.72, -r * 0.52);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.25, r * 0.52);
-      ctx.lineTo(r * 0.72, r * 0.52);
-      ctx.stroke();
+      // Faithful Neuralink wave emblem + top-right geometric N (Neuralink-Emblem master)
+      ctx.save();
+      const sc = size / 26;
+      ctx.scale(sc, sc);
+      ctx.translate(-16, -11);
+      const wave = new Path2D(
+        'M 16.0 13.4 L 2.8 13.4 L 12.2 3.6 C 14.0 1.7 16.8 2.2 17.3 5.2 L 19.3 17.8 C 19.7 20.0 21.6 20.4 23.0 19.0 L 28.6 13.4 L 21.4 13.4'
+      );
+      ctx.strokeStyle = inkColor;
+      ctx.lineWidth = 2.15;
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'miter';
+      ctx.miterLimit = 6;
+      ctx.stroke(wave);
+      const letterN = new Path2D(
+        'M 24.4 8.6 V 2.2 H 25.8 L 27.75 6.05 V 2.2 H 29.0 V 8.6 H 27.65 L 25.65 4.65 V 8.6 Z'
+      );
+      ctx.fillStyle = inkColor;
+      ctx.fill(letterN);
+      ctx.restore();
       break;
     }
 
@@ -88,41 +97,28 @@ export function drawCubeLogo(
     }
 
     case 'INR': {
-      // Faithful Inertia PD favicon: italic lowercase 'a' + golden-yellow top-right dot
-      ctx.save();
-      ctx.transform(1, 0, -0.2, 1, 0, 0);
-      ctx.fillStyle = inkColor;
-      ctx.font = `700 ${Math.max(10, size * 0.92)}px "Space Grotesk", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('a', -r * 0.16, r * 0.08);
-      ctx.restore();
-      ctx.fillStyle = '#fdb913';
+      // Faithful Inertia PD mark: upright white 'i' stem + golden-yellow dot directly above
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-r * 0.22, -r * 0.18, r * 0.44, r * 0.96);
+      ctx.fillStyle = '#ffc20e';
       ctx.beginPath();
-      ctx.arc(r * 0.48, -r * 0.48, Math.max(2, r * 0.22), 0, Math.PI * 2);
+      ctx.arc(0, -r * 0.56, r * 0.24, 0, Math.PI * 2);
       ctx.fill();
       break;
     }
 
     case 'TMMC': {
-      // Faithful TMMC framed pointed-arch / stylized 'A' ribbon (tmmc.ca & airbag BOM)
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = Math.max(1.4, size * 0.14);
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.22, -r * 0.48);
-      ctx.lineTo(-r * 0.65, -r * 0.48);
-      ctx.quadraticCurveTo(-r * 0.82, -r * 0.48, -r * 0.82, -r * 0.28);
-      ctx.lineTo(-r * 0.82, r * 0.3);
-      ctx.quadraticCurveTo(-r * 0.82, r * 0.56, -r * 0.52, r * 0.48);
-      ctx.lineTo(-r * 0.3, r * 0.25);
-      ctx.lineTo(0, -r * 0.54);
-      ctx.lineTo(r * 0.3, r * 0.25);
-      ctx.lineTo(r * 0.52, r * 0.48);
-      ctx.quadraticCurveTo(r * 0.82, r * 0.56, r * 0.82, r * 0.3);
-      ctx.lineTo(r * 0.82, -r * 0.28);
-      ctx.quadraticCurveTo(r * 0.82, -r * 0.48, r * 0.65, -r * 0.48);
-      ctx.lineTo(r * 0.22, -r * 0.48);
-      ctx.stroke();
+      // Faithful TMMC framed pointed-arch / stylized 'A' ribbon mark (TMMC logo master)
+      ctx.save();
+      const sc = size / 21;
+      ctx.scale(sc, sc);
+      ctx.translate(-12, -12);
+      const tmmcPath = new Path2D(
+        'M 9.85 4.65 H 6.2 C 4.1 4.65 3.65 5.4 3.55 7.4 L 3.2 19.3 C 3.15 21.3 4.1 22.2 6.0 22.2 H 8.4 L 12 8.6 L 15.6 22.2 H 18.0 C 19.9 22.2 20.85 21.3 20.8 19.3 L 20.45 7.4 C 20.35 5.4 19.9 4.65 17.8 4.65 H 14.15 L 14.82 6.75 H 17.4 C 18.15 6.75 18.35 7.1 18.4 7.9 L 18.7 19.1 C 18.72 19.95 18.35 20.2 17.9 20.0 L 12 1.4 L 6.1 20.0 C 5.65 20.2 5.28 19.95 5.3 19.1 L 5.6 7.9 C 5.65 7.1 5.85 6.75 6.6 6.75 H 9.18 Z'
+      );
+      ctx.fillStyle = '#ffffff';
+      ctx.fill(tmmcPath);
+      ctx.restore();
       break;
     }
 

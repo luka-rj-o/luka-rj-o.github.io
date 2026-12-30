@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
+  CheckCircle2,
   Gamepad2,
   Home,
   Layers,
@@ -31,8 +32,10 @@ import { OrgLogo } from '../components/OrgLogo';
 import { MiniGamesModal } from './MiniGamesModal';
 import { navigate } from '../router';
 
-const STORAGE_SECRETS = 'lukasothen_gantry_unlocks_v2';
 const STORAGE_GAMES = 'lukasothen_gantry_games_v1';
+
+/** In-memory only so every fresh page load starts with all 4 Personal Vault tiles locked. */
+let sessionUnlocked: string[] = [];
 
 interface GantryPlaygroundProps {
   compact?: boolean;
@@ -52,24 +55,15 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
   const [wireframe, setWireframe] = useState(false);
   const [muted, setMuted] = useState(false);
   const [toast, setToast] = useState<{ text: string; kind: 'info' | 'secret' } | null>(null);
-  const [unlocked, setUnlocked] = useState<string[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_SECRETS);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed.filter((x) => typeof x === 'string');
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return [];
-  });
+  const [unlocked, setUnlocked] = useState<string[]>(() => [...sessionUnlocked]);
   const [completedGames, setCompletedGames] = useState<MiniGameId[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_GAMES);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed.filter((x) => typeof x === 'string') as MiniGameId[];
+        if (Array.isArray(parsed)) {
+          return parsed.filter((x) => x === 'thermal-pid') as MiniGameId[];
+        }
       }
     } catch {
       // Ignore storage errors
@@ -79,20 +73,31 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
   const [openSecret, setOpenSecret] = useState<SecretTile | null>(null);
   const [openGame, setOpenGame] = useState<MiniGameId | null>(null);
 
+  // Clear legacy persisted vault unlocks so prior visits never pre-unlock tiles
+  useEffect(() => {
+    try {
+      localStorage.removeItem('lukasothen_gantry_unlocks_v2');
+      localStorage.removeItem('lukasothen_gantry_unlocks_v1');
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
   const unlockRef = useRef<(id: string) => void>(() => {});
   unlockRef.current = (secretId: string) => {
     setUnlocked((prev) => {
       if (prev.includes(secretId)) return prev;
       const next = [...prev, secretId];
-      try {
-        localStorage.setItem(STORAGE_SECRETS, JSON.stringify(next));
-      } catch {
-        // Ignore storage errors
-      }
+      sessionUnlocked = next;
       const tile = SECRET_TILES.find((t) => t.id === secretId);
       if (tile) {
-        gantryAudio.unlockChord();
-        showToast(stateRef.current, `Secret unlocked: ${tile.title}`, 'secret');
+        if (secretId === 'nema-tada') {
+          gantryAudio.playNemaTaDa();
+          showToast(stateRef.current, '♪ NEMA Ta-Da! Hue-Dini completion chime unlocked', 'secret');
+        } else {
+          gantryAudio.unlockChord();
+          showToast(stateRef.current, `Vault unlocked: ${tile.title}`, 'secret');
+        }
       }
       return next;
     });
@@ -242,7 +247,7 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
   };
 
   const spec = BLOCK_SPECS[activeBlockId];
-  const cadUnlocked = unlocked.includes('cad-mode');
+  const pidCleared = completedGames.includes('thermal-pid');
   const displayLoad = coords.loadG > 0 ? coords.loadG : stackMass;
 
   return (
@@ -263,17 +268,17 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
               <button
                 type="button"
                 className="gantry-icon-btn"
-                onClick={() => setOpenGame(spec.miniGameId ?? 'thermal-pid')}
-                title="Open playable engineering micro-challenges"
+                onClick={() => setOpenGame('thermal-pid')}
+                title="Open Arcade Thermal PID Tuner"
               >
-                <Gamepad2 size={13} />
-                Labs {completedGames.length}/4
+                {pidCleared ? <CheckCircle2 size={13} color="#68b88e" /> : <Gamepad2 size={13} />}
+                PID Tuner
               </button>
               <button
                 type="button"
                 className={`gantry-icon-btn${wireframe ? ' is-active' : ''}`}
                 onClick={toggleWireframe}
-                title={cadUnlocked ? 'Toggle CAD Blueprint Wireframe' : 'Preview CAD Wireframe mode'}
+                title="Toggle CAD Wireframe view"
               >
                 <Layers size={13} />
                 CAD
@@ -398,9 +403,8 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
                     className={`vault-tile${isOpen ? ' is-unlocked' : ''}`}
                     disabled={!isOpen}
                     onClick={() => {
-                      if (tile.id === 'cad-mode' && !stateRef.current.wireframe) {
-                        stateRef.current.wireframe = true;
-                        setWireframe(true);
+                      if (tile.action === 'nema-tada') {
+                        gantryAudio.playNemaTaDa();
                       }
                       setOpenSecret(tile);
                     }}

@@ -58,7 +58,7 @@ export function HomeView() {
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                Selected work
+                Featured projects
                 <ArrowRight size={16} />
               </button>
               <a href="#/gantry" className="btn btn-secondary">
@@ -69,11 +69,11 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Selected Work — Changing scale across 4 flagship builds */}
+      {/* Featured Projects — Changing scale across 4 flagship builds */}
       <section id="work" className="section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title display">Selected work</h2>
+            <h2 className="section-title display">Featured projects</h2>
             <p className="section-sub">
               Four hardware programs spanning thermal R&amp;D, autonomous robotics, suspension design, and custom CNC fabrication.
             </p>
@@ -270,11 +270,11 @@ export function HomeView() {
         <div className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title display">Operate the Hue-Dini Gantry</h2>
+              <h2 className="section-title display">Play with the Hue-Dini Gantry</h2>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
               <p className="section-sub">
-                Drop any cube on the Scan Bay to inspect a project, or stack cubes on the Load Cell to unlock personal notes.
+                Drop any cube on the Target Plinth to inspect a project, launch the Thermal PID Tuner, or stack cubes to unlock personal vault tiles.
               </p>
               <a href="#/gantry" className="btn btn-secondary">
                 Full-screen bay

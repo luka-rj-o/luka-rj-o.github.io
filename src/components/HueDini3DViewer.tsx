@@ -22,6 +22,7 @@ interface CompiledDrawCall {
 }
 
 interface CompiledManifest {
+  ee_pivot_three?: [number, number, number];
   materials: CompiledMaterial[];
   draw_calls: CompiledDrawCall[];
   stats?: {
@@ -135,8 +136,10 @@ export function HueDini3DViewer() {
     rim.position.set(-60, 220, 320);
     scene.add(rim);
 
+    const pivotGroup = new THREE.Group();
     const modelRoot = new THREE.Group();
-    scene.add(modelRoot);
+    pivotGroup.add(modelRoot);
+    scene.add(pivotGroup);
 
     const grid = new THREE.GridHelper(520, 20, 0x3b4454, 0x1f2530);
     grid.position.y = -1;
@@ -168,6 +171,16 @@ export function HueDini3DViewer() {
         }
         matsRef.current = materials;
 
+        const eeGroup = new THREE.Group();
+        if (manifest.ee_pivot_three) {
+          eeGroup.position.set(
+            manifest.ee_pivot_three[0],
+            manifest.ee_pivot_three[1],
+            manifest.ee_pivot_three[2]
+          );
+        }
+        modelRoot.add(eeGroup);
+
         for (const dc of manifest.draw_calls) {
           const posArr = new Float32Array(binBuf, dc.posOffset, dc.vertexCount * 3);
           const nrmArr = new Float32Array(binBuf, dc.nrmOffset, dc.vertexCount * 3);
@@ -180,15 +193,23 @@ export function HueDini3DViewer() {
           geometries.push(geo);
 
           const mesh = new THREE.Mesh(geo, materials[dc.material] || materials[0]);
-          modelRoot.add(mesh);
+          if (dc.stage === 'eeStage' || dc.stage === 'plunger') {
+            eeGroup.add(mesh);
+          } else {
+            modelRoot.add(mesh);
+          }
         }
 
-        // Center assembly cleanly above the studio grid
-        const box = new THREE.Box3().setFromObject(modelRoot);
+        // Rotate CAD assembly 180 deg around Y so front (+Z) and right Z-tower (+X) match the studio renders
+        pivotGroup.rotation.y = Math.PI;
+        pivotGroup.updateMatrixWorld(true);
+
+        // Center assembly cleanly and sit feet flush on the studio grid
+        const box = new THREE.Box3().setFromObject(pivotGroup);
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
-        modelRoot.position.set(-center.x, -center.y, -center.z);
-        grid.position.y = -size.y / 2 - 2;
+        pivotGroup.position.set(-center.x, -center.y, -center.z);
+        grid.position.y = -size.y / 2 - 0.5;
 
         const maxDim = Math.max(size.x, size.y, size.z);
         const r = maxDim * 0.92;

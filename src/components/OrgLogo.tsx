@@ -32,12 +32,29 @@ export function OrgLogo({ id, size = 22, className }: OrgLogoProps) {
   const s = size;
 
   if (id === 'NLK') {
+    const w = Math.round(s * 1.38);
     return (
-      <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true" style={{ flexShrink: 0 }}>
-        <path d="M5 17V7.5L13.5 16.5" />
-        <path d="M13.5 16.5L19 7.5" />
-        <path d="M8.5 17H19" strokeWidth={1.6} />
-        <circle cx="19" cy="7.5" r="1.25" fill="currentColor" stroke="none" />
+      <svg
+        width={w}
+        height={s}
+        viewBox="0 0 32 22"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+        style={{ flexShrink: 0 }}
+      >
+        <path
+          d="M 16.0 13.4 L 2.8 13.4 L 12.2 3.6 C 14.0 1.7 16.8 2.2 17.3 5.2 L 19.3 17.8 C 19.7 20.0 21.6 20.4 23.0 19.0 L 28.6 13.4 L 21.4 13.4"
+          stroke="currentColor"
+          strokeWidth={2.15}
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
+          strokeMiterlimit={6}
+        />
+        <path
+          d="M 24.4 8.6 V 2.2 H 25.8 L 27.75 6.05 V 2.2 H 29.0 V 8.6 H 27.65 L 25.65 4.65 V 8.6 Z"
+          fill="currentColor"
+        />
       </svg>
     );
   }
@@ -84,45 +101,23 @@ export function OrgLogo({ id, size = 22, className }: OrgLogoProps) {
   }
 
   if (id === 'INR') {
-    // Faithful Inertia PD favicon: forward-italicized lowercase 'a' + golden-yellow top-right dot
+    // Faithful Inertia PD emblem: deep indigo square, upright bold 'i' stem with golden-yellow dot
     return (
       <svg width={s} height={s} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" style={{ flexShrink: 0 }}>
-        <g transform="skewX(-12) translate(3.5 0)">
-          <path
-            d="M7.2 10.6c.7-1.6 2.2-2.4 4.1-2.4 2.5 0 4.1 1.4 4.1 3.9v5.9h-2.5v-1.2c-.7.9-1.8 1.5-3.2 1.5-2.1 0-3.6-1.2-3.6-3.1 0-2 1.5-3.2 4.2-3.4l2.6-.2v-.2c0-1.1-.7-1.7-1.9-1.7-1 0-1.8.4-2.1 1.1l-1.7-.4Zm5.7 3-2.2.2c-1.3.1-2 .6-2 1.4 0 .8.7 1.3 1.7 1.3 1.5 0 2.5-.9 2.5-2.2v-.7Z"
-            fill="currentColor"
-          />
-        </g>
-        <circle cx="18.2" cy="5.6" r="2.35" fill="#fdb913" />
+        <rect x="2" y="2" width="20" height="20" rx="4" fill="#1b1054" stroke="rgba(255,255,255,0.16)" strokeWidth="0.75" />
+        <circle cx="12" cy="6.6" r="2.1" fill="#ffc20e" />
+        <rect x="10.1" y="10.5" width="3.8" height="9.4" rx="0.2" fill="#ffffff" />
       </svg>
     );
   }
 
   if (id === 'TMMC') {
-    // Faithful TMMC framed pointed-arch / stylized 'A' ribbon mark (tmmc.ca & airbag BOM title block)
+    // Faithful TMMC framed pointed-arch / stylized 'A' ribbon mark (TMMC logo master)
+    const tmmcPath =
+      'M 9.85 4.65 H 6.2 C 4.1 4.65 3.65 5.4 3.55 7.4 L 3.2 19.3 C 3.15 21.3 4.1 22.2 6.0 22.2 H 8.4 L 12 8.6 L 15.6 22.2 H 18.0 C 19.9 22.2 20.85 21.3 20.8 19.3 L 20.45 7.4 C 20.35 5.4 19.9 4.65 17.8 4.65 H 14.15 L 14.82 6.75 H 17.4 C 18.15 6.75 18.35 7.1 18.4 7.9 L 18.7 19.1 C 18.72 19.95 18.35 20.2 17.9 20.0 L 12 1.4 L 6.1 20.0 C 5.65 20.2 5.28 19.95 5.3 19.1 L 5.6 7.9 C 5.65 7.1 5.85 6.75 6.6 6.75 H 9.18 Z';
     return (
       <svg width={s} height={s} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" style={{ flexShrink: 0 }}>
-        <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#c8102e" />
-        <path
-          d="M9.6 7.3H6.2a1.8 1.8 0 0 0-1.8 1.8v4.6a2.3 2.3 0 0 0 4.05 1.5L12 10.6l3.55 4.6a2.3 2.3 0 0 0 4.05-1.5V9.1a1.8 1.8 0 0 0-1.8-1.8h-3.4"
-          stroke="#ffffff"
-          strokeWidth={1.9}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <text
-          x="12"
-          y="20.4"
-          textAnchor="middle"
-          fill="#ffffff"
-          fontFamily="'Space Grotesk', sans-serif"
-          fontWeight="700"
-          fontSize="5.2"
-          letterSpacing="0.3"
-          transform="skewX(-10) translate(3.2 0)"
-        >
-          TMMC
-        </text>
+        <path d={tmmcPath} fill="#e51529" />
       </svg>
     );
   }

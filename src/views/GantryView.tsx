@@ -36,7 +36,7 @@ export function GantryView() {
             Hue-Dini V3 Gantry Bay
           </h1>
           <p style={{ margin: '0.5rem 0 0', color: 'var(--ink-secondary)', maxWidth: '62ch', fontSize: '0.98rem' }}>
-            Pick any logoed cube to weigh it with the carriage load cell, then drop it on the raised Target Plinth to inspect its project, launch a quick engineering micro-challenge, or stack higher to unlock personal photo tiles.
+            Pick any logoed cube to weigh it with the carriage load cell, then drop it on the raised Target Plinth to inspect its project, open the Arcade Thermal PID Tuner, or stack higher to unlock personal vault tiles.
           </p>
         </div>
       </div>

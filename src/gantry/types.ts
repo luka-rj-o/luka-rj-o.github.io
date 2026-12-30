@@ -18,7 +18,7 @@ export interface GantryBlockSpec {
   miniGameLabel?: string;
 }
 
-export type MiniGameId = 'thermal-pid' | 'fsae-apex' | 'airbag-qc' | 'weld-doe';
+export type MiniGameId = 'thermal-pid';
 
 export interface GantryBlockState {
   id: BlockId;
@@ -108,7 +108,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     thumb: './media/neuralink/chamber-rig.webp',
     route: '#/work/neuralink',
     miniGameId: 'thermal-pid',
-    miniGameLabel: 'Tune Thermal PID',
+    miniGameLabel: 'Launch Thermal PID',
   },
   HUE: {
     id: 'HUE',
@@ -120,8 +120,8 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     sideColor: '#98c2dc',
     shadeColor: '#5c8aa8',
     inkColor: '#111820',
-    stat: '>95% sort · ±2 mm · 20.4 s',
-    summary: 'ME380 automated block-sorting gantry with OpenCV, 1 kg load cell, solenoid end-effector, and ESP32.',
+    stat: 'Best ME 380 · >95% sort',
+    summary: 'Won Best ME 380 Project (prof & student vote). Automated block-sorting gantry with OpenCV, 1 kg load cell, solenoid end-effector, and ESP32.',
     thumb: './media/huedini/render-iso-hero.png',
     route: '#/work/hue-dini',
   },
@@ -139,8 +139,6 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     summary: 'Inverse thermal study, Ansys FEA, and topology-optimized rear clevises for the 2026 race car.',
     thumb: './media/fsae/hero-upright.webp',
     route: '#/work/fsae-uprights',
-    miniGameId: 'fsae-apex',
-    miniGameLabel: 'Drive Apex Sim',
   },
   CNC: {
     id: 'CNC',
@@ -186,8 +184,6 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     summary: '25.1% lighter conveyance dollies and handheld airbag verification device for NA + Japan plants.',
     thumb: './media/tmmc/final-proto.webp',
     route: '#/work/toyota',
-    miniGameId: 'airbag-qc',
-    miniGameLabel: 'Run Airbag QC',
   },
   NSWD: {
     id: 'NSWD',
@@ -203,8 +199,6 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     summary: 'DOE parameter tuning on automated PVC welders plus quick-deploy saw testing fixtures.',
     thumb: './media/northstar/welder-floor.webp',
     route: '#/work/north-star',
-    miniGameId: 'weld-doe',
-    miniGameLabel: 'Optimize Weld DOE',
   },
   LAB: {
     id: 'LAB',

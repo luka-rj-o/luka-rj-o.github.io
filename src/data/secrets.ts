@@ -12,6 +12,7 @@ export interface SecretTile {
   alt: string;
   story: string;
   note?: string;
+  action?: 'nema-tada';
   gallery?: SecretGalleryPhoto[];
 }
 
@@ -19,123 +20,114 @@ export const SECRET_TILES: SecretTile[] = [
   {
     id: 'track-days',
     unlockLabel: 'STACK ×2',
-    title: 'Trackside Motorsport',
+    title: 'A Day at COTA',
     image: './media/personal/lmp-zignyl.webp',
-    alt: 'Panning trackside photograph of an LMP prototype race car',
+    alt: 'Panning photograph of a prototype race car at Circuit of the Americas',
     story:
-      'Most weekends around racing mean either driving UW Formula Electric car #226 or hanging over a catch fence shooting panning frames of endurance prototypes at speed. Seeing real suspension setups and aero under load makes the FEA work click.',
-    note: 'Endurance panning & UW Formula Electric · #226',
+      'Spent a day out at Circuit of the Americas in Austin watching prototype racing and practicing panning shots from the fence. Hard to beat the sound of cars coming through the esses.',
+    note: 'Circuit of the Americas · Austin, TX',
     gallery: [
       {
         src: './media/personal/lmp-zignyl.webp',
-        alt: 'LMP prototype panning shot',
-        caption: 'High-speed panning frame — black & green LMP entry.',
+        alt: 'Black and green LMP prototype panning shot at COTA',
+        caption: 'Panning shot of the #18 LMP entry along the curbing.',
       },
       {
         src: './media/personal/lmp-red.webp',
-        alt: 'Red endurance prototype rounding apex',
-        caption: 'Apex elevation angle tracking braking & entry load.',
+        alt: 'Red endurance prototype rounding a corner at COTA',
+        caption: 'High-angle frame coming into the apex.',
       },
       {
         src: './media/personal/lmp-orange.webp',
-        alt: 'Orange prototype exiting curb',
-        caption: 'Full-kerb exit at golden hour.',
-      },
-      {
-        src: './media/about/fsae-track.webp',
-        alt: 'Lukas driving UW Formula Electric car on track',
-        caption: 'Behind the wheel of Waterloo Formula Electric on test day.',
+        alt: 'Orange prototype exiting a curb at COTA',
+        caption: 'Exiting the corner over the red-white-blue COTA curbing.',
       },
     ],
   },
   {
     id: 'slalom-lake',
     unlockLabel: 'STACK ×3',
-    title: 'Slalom & Lake Days',
+    title: 'Lake Days',
     image: './media/personal/waterski.webp',
-    alt: 'Lukas carving on a slalom waterski throwing a tall spray wall',
+    alt: 'Lukas carving on a slalom waterski',
     story:
-      'When the CAD laptop shuts in the summer, the favourite place to be is behind a ski boat cutting early-morning glass. Slalom skiing scratches the exact same itch as motorsport — timing, edge grip, and committing to the turn.',
-    note: 'Ontario summers · Slalom skiing & basketball',
+      'Summers in Ontario usually mean getting out on the water early before the wind picks up. Still working on getting lower through the turn on a single ski.',
+    note: 'Ontario summers · Slalom waterskiing',
     gallery: [
       {
         src: './media/personal/waterski.webp',
-        alt: 'Slalom waterski spray wall',
-        caption: 'Hard cut off the wake on calm morning water.',
+        alt: 'Slalom waterski spray wall on calm lake water',
+        caption: 'Morning run before the lake got choppy.',
       },
       {
         src: './media/about/cliff.webp',
-        alt: 'Lukas overlooking bright blue ocean water from a coastal trail',
-        caption: 'Coastal hike chasing clean lines off the water too.',
+        alt: 'Lukas overlooking blue coastal water from a trail',
+        caption: 'Quick stop along a coastal trail.',
       },
     ],
   },
   {
     id: 'travel-night',
     unlockLabel: 'STACK ×4',
-    title: 'Travel & Night Street',
+    title: 'Travel & 35mm',
     image: './media/personal/italy-coast.webp',
-    alt: 'Italian coastal town curving around turquoise bay',
+    alt: 'Italian coastal town curving around turquoise water',
     story:
-      'Outside engineering labs I shoot digital and 35mm film — colourful coastal towns during the day, warm neon signs and slow-shutter carousels once the sun drops. Photography keeps my eye sharp for proportion, light, and restraint.',
-    note: 'Italy & 35mm dusk frames',
+      'I like bringing a digital camera and a 35mm film body along when I travel—mostly coast towns, side streets, and whatever lights up once it gets dark.',
+    note: 'Italy · Digital & 35mm film',
     gallery: [
       {
         src: './media/personal/italy-coast.webp',
         alt: 'Italian coastal hillside town',
-        caption: 'Late-afternoon light across the Ligurian coast.',
+        caption: 'Late afternoon along the coast in Italy.',
       },
       {
         src: './media/personal/night-carousel.webp',
-        alt: 'Slow-shutter night carousel glowing warmly',
-        caption: 'Night carousel motion study.',
+        alt: 'Slow-shutter carousel lit up at night',
+        caption: 'Slow-shutter carousel after dusk.',
       },
       {
         src: './media/personal/night-hotel.webp',
-        alt: 'Glowing vintage hotel signs down a narrow European alley',
-        caption: 'Warm tungsten & green neon after dark.',
+        alt: 'Glowing vintage hotel signs down a narrow street',
+        caption: 'Old neon signs down a side street at night.',
       },
       {
         src: './media/personal/italy-street.webp',
-        alt: 'Sunlit narrow street framed by pastel facades',
-        caption: 'Warm evening corridor in Italy.',
+        alt: 'Sunlit narrow street framed by pastel buildings',
+        caption: 'Evening light cutting down a narrow street.',
       },
       {
         src: './media/personal/pisa.webp',
         alt: 'Lukas beside the Leaning Tower of Pisa',
-        caption: 'Quick structural stability inspection in Pisa.',
+        caption: 'Obligatory photo by the Leaning Tower of Pisa.',
       },
     ],
   },
   {
-    id: 'cad-mode',
+    id: 'nema-tada',
     unlockLabel: 'HUE+NLK / FSAE+CNC',
-    title: 'Off-Duty & Wireframe Mode',
+    title: 'NEMA "Ta-Da!" Chime',
+    action: 'nema-tada',
     image: './media/personal/harbor-forklift.webp',
-    alt: 'Yellow industrial forklift parked at a Mediterranean harbor',
+    alt: 'Yellow forklift parked at a harbor',
     story:
-      'You paired two flagship builds on the Target Plinth! Blueprint wireframe mode is now unlocked in the gantry toolbar above — plus a couple off-duty frames from between co-ops.',
-    note: 'Design. Build. Test. Repeat.',
+      'On the real Hue-Dini robot, we programmed the NEMA stepper motors to vibrate at note frequencies and play the Windows Ta-Da chime whenever a sort run finished. You just triggered it here—plus a few off-duty photos from between co-ops.',
+    note: 'Hue-Dini V3 · Stepper audio easter egg',
     gallery: [
       {
         src: './media/personal/harbor-forklift.webp',
-        alt: 'Harbor forklift against masts and yellow warehouse',
-        caption: 'Cannot stop taking photos of well-worn machinery.',
+        alt: 'Yellow harbor forklift next to fishing nets',
+        caption: 'Beat-up yellow forklift down by the harbor.',
       },
       {
         src: './media/personal/range.webp',
-        alt: 'Lukas smiling at an indoor shooting range',
-        caption: 'Unwinding off-duty during co-op.',
+        alt: 'Lukas at an indoor shooting range',
+        caption: 'Off-duty weekend during co-op.',
       },
       {
         src: './media/brand/hero-e7.webp',
-        alt: 'University of Waterloo Engineering 7 glass building on film at dusk',
-        caption: 'UW Engineering 7 shot on 35mm film at dusk.',
-      },
-      {
-        src: './media/huedini/outline.webp',
-        alt: 'Fine-line CAD wireframe of Hue-Dini gantry robot',
-        caption: 'Stripped back to the raw CAD skeleton.',
+        alt: 'University of Waterloo Engineering 7 glass building at dusk',
+        caption: 'UW Engineering 7 on 35mm film at dusk.',
       },
     ],
   },

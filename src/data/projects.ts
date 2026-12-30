@@ -182,20 +182,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     dates: 'Fall 2026',
     location: 'Waterloo, ON',
     summary:
-      'Designed and built an autonomous 4-DOF cantilevered gantry robot sorting 20 mm cubes by colour and mass using OpenCV, ArUco calibration, a 1 kg load cell, solenoid end-effector, and distributed ESP32 + Raspberry Pi Zero W control.',
+      'Won Best ME 380 Project as voted by professors and students. Built an autonomous 4-DOF cantilevered gantry sorting 20 mm cubes by colour and mass using OpenCV, ArUco calibration, a 1 kg load cell, solenoid end-effector, and distributed ESP32 + Raspberry Pi Zero W control.',
     heroImage: './media/huedini/render-iso-hero.png',
     heroAlt: 'Hue-Dini V3 isometric CAD studio render',
     metrics: [
+      { value: 'Best Project', label: 'ME 380 · Profs & students vote' },
       { value: '>95%', label: 'Sort success (25 trials / 250 cubes)' },
-      { value: '±2 mm', label: 'Centroid accuracy (<3° rotation)' },
-      { value: '20.4 s', label: 'Median cycle · $257.38 BOM' },
+      { value: '±2 mm', label: 'Centroid accuracy · 20.4 s median' },
     ],
     sections: [
       {
         id: 'overview',
         heading: 'Overview',
         paragraphs: [
-          'Hue-Dini [V3] is a desktop 4-DOF cantilevered Cartesian gantry built for ME380 (Mechanical Engineering Design Workshop). The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
+          'Hue-Dini [V3] is a desktop 4-DOF cantilevered Cartesian gantry built for ME380 (Mechanical Engineering Design Workshop), where it won Best ME 380 Project as voted by professors and students. The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
           'Orbit the live polygonized 3D Onshape model below, or launch the interactive Hue-Dini V3 Gantry Bay on this site to weigh cubes, stack on the Target Plinth, and unlock personal notes.',
         ],
       },
@@ -304,7 +304,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'symposium',
         heading: 'Final Symposium Presentation',
         paragraphs: [
-          'A nod to the finish line — browse the complete ME380 Group 8 final symposium deck embedded below or open the full PDF directly.',
+          'Hue-Dini took Best ME 380 Project at the final symposium as voted by professors and students. Browse the complete ME380 Group 8 deck embedded below or open the full PDF directly.',
         ],
         embeddedPdf: {
           src: './docs/Hue-Dini-Symposium.pdf',

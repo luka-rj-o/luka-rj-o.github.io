@@ -112,7 +112,7 @@ function evaluateStackSecrets(state: GantryState, cb: EngineCallbacks): void {
   if (stack.length >= 3) cb.onUnlock('slalom-lake');
   if (stack.length >= 4) cb.onUnlock('travel-night');
   if ((ids.has('HUE') && ids.has('NLK')) || (ids.has('FSAE') && ids.has('CNC'))) {
-    cb.onUnlock('cad-mode');
+    cb.onUnlock('nema-tada');
   }
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react';
 import { SecretTile } from '../data/secrets';
+import { gantryAudio } from '../gantry/audio';
 
 interface SecretModalProps {
   secret: SecretTile;
@@ -126,6 +127,18 @@ export function SecretModal({ secret, onClose }: SecretModalProps) {
         <p style={{ color: '#cfd4dc', margin: '0 0 0.7rem', fontSize: '0.96rem', lineHeight: 1.58 }}>
           {secret.story}
         </p>
+        {secret.action === 'nema-tada' && (
+          <div style={{ marginBottom: '0.8rem' }}>
+            <button
+              type="button"
+              className="btn btn-accent"
+              onClick={() => gantryAudio.playNemaTaDa(true)}
+            >
+              <Volume2 size={15} />
+              <span>Replay NEMA Ta-Da chime</span>
+            </button>
+          </div>
+        )}
         {secret.note && (
           <p className="mono" style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', margin: 0 }}>
             {secret.note}
