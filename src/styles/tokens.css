@@ -1,0 +1,46 @@
+:root {
+  /* Obsidian ground & neutral surfaces */
+  --bg-ground: #090a0c;
+  --bg-surface: #111317;
+  --bg-elevated: #171a20;
+  --bg-overlay: rgba(9, 10, 12, 0.84);
+
+  /* Hairlines */
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-accent: rgba(214, 168, 79, 0.42);
+
+  /* Ink ramp */
+  --ink-primary: #f2f3f5;
+  --ink-secondary: #a1a7b1;
+  --ink-muted: #707682;
+
+  /* Single disciplined accent — UW FSAE brass */
+  --accent: #d6a84f;
+  --accent-soft: rgba(214, 168, 79, 0.13);
+  --accent-ink: #0a0b0d;
+
+  /* Hue-Dini hardware accents (used inside the gantry canvas / controls only) */
+  --hd-ice: #8ec5e8;
+  --hd-lilac: #b5a3d4;
+  --hd-ok: #68b88e;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ctrl: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-hover: 180ms;
+  --dur-reveal: 650ms;
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}

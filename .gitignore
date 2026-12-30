@@ -1,0 +1,22 @@
+# Raw unoptimized portfolio source (~4 GB HEIC / MOV)
+Portfolio Website/
+
+# Local agent skills (not part of the deployed website)
+.agents/
+
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local inspection & Python cache
+scripts/__pycache__/
+scripts/_inspect/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*

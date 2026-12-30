@@ -1,0 +1,781 @@
+export interface CaseMetric {
+  value: string;
+  label: string;
+}
+
+export interface CaseGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+  wide?: boolean;
+  contain?: boolean;
+}
+
+export interface CaseCadSlide {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+}
+
+export interface CaseEmbeddedPdf {
+  src: string;
+  title: string;
+  subtitle: string;
+  previews?: { src: string; alt: string; caption: string }[];
+}
+
+export interface CaseSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  videos?: { src: string; caption: string }[];
+  cadCarousel?: CaseCadSlide[];
+  embeddedPdf?: CaseEmbeddedPdf;
+  gallery?: CaseGalleryItem[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  category: 'flagship' | 'experience';
+  title: string;
+  shortTitle: string;
+  role: string;
+  organization: string;
+  dates: string;
+  location: string;
+  summary: string;
+  heroImage: string;
+  heroAlt: string;
+  heroVideo?: string;
+  heroCompare?: {
+    leftSrc: string;
+    leftAlt: string;
+    leftLabel: string;
+    rightSrc: string;
+    rightAlt: string;
+    rightLabel: string;
+  };
+  metrics: CaseMetric[];
+  disclosure?: string;
+  experienceResult?: string;
+  downloads?: { label: string; href: string }[];
+  sections: CaseSection[];
+}
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: 'neuralink',
+    category: 'flagship',
+    title: 'Implant Thermal Design, Simulation & Validation',
+    shortTitle: 'Neuralink',
+    role: 'Implant – Brain Interfaces Intern',
+    organization: 'Neuralink',
+    dates: 'May – Aug 2026',
+    location: 'Austin, TX',
+    summary:
+      'Built steady-state COMSOL thermal models, an autonomous air-phantom testing rig with IR imaging and PID control, and a megasonic cleaning process recovering 30% yield on MEMS thin-film electrode arrays.',
+    heroImage: './media/neuralink/chamber-rig.webp',
+    heroAlt: 'Autonomous thermal test vehicle rig mounted inside an environmental chamber',
+    heroVideo: './media/neuralink/thermal-dashboard.mp4',
+    metrics: [
+      { value: '0.2 °C', label: 'COMSOL peak & trough match' },
+      { value: '30%', label: 'MEMS yield loss recovered' },
+      { value: '15 runs', label: 'Material & TIM permutations' },
+    ],
+    experienceResult:
+      'Validated next-gen COMSOL thermal models within 0.2 °C and recovered 30% MEMS cleaning yield loss.',
+    disclosure:
+      'Selected non-proprietary thermal validation work cleared for sharing; cleanroom IP and internal implant geometry remain confidential.',
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Overview',
+        paragraphs: [
+          'My work at Neuralink split across two fronts: cleanroom manufacturing yield for MEMS thin-film electrode arrays, and early next-generation implant thermal design and validation.',
+          'On the manufacturing side, I pioneered a megasonic cleaning process for thin-film arrays that recovered 30% yield loss. On the R&D side, I built the simulation pipeline and automated test hardware needed to rapidly compare implant architectures inside an environmental chamber.',
+        ],
+      },
+      {
+        id: 'simulation',
+        heading: 'Simulation & Thermal Modeling',
+        paragraphs: [
+          'Before committing hardware iterations, I developed Python analytical/numerical models and steady-state 3D COMSOL FEA studies to screen material stacks, thermal interface materials (TIMs), and geometry changes against ISO and FDA thermal constraints.',
+        ],
+        bullets: [
+          'Parameterized steady-state COMSOL FEA models for rapid next-gen architecture iteration.',
+          'Used experimental thermal-rig runs to calibrate boundary conditions and validate peak and trough temperatures within 0.2 °C.',
+        ],
+      },
+      {
+        id: 'validation',
+        heading: 'Autonomous Air-Phantom Test Rig',
+        paragraphs: [
+          'To measure mock-implant thermal behavior reproducibly across 360°, I architected an end-to-end air-phantom thermal test rig mounted inside a controlled chamber. The rig combined a LabJack DAQ, Type-K thermocouples, FLIR IR cameras, a Zaber rotary stage, and a PID-regulated heater grid running on a Linux mini-PC.',
+          'A Linux-hosted web UI let engineers trigger experiments remotely, monitor PID loops live, log 360° thermal captures, and export structured thermal reports automatically.',
+        ],
+        gallery: [
+          {
+            src: './media/neuralink/thermal-grid-3.webp',
+            alt: 'Thermal test web dashboard showing PID control and live IR feeds',
+            caption: 'Linux-hosted web dashboard for PID control, thermocouple telemetry, and automated IR reporting.',
+            wide: true,
+            contain: true,
+          },
+          {
+            src: './media/neuralink/chamber-rig.webp',
+            alt: 'Physical thermal test rig inside environmental chamber',
+            caption: 'Air-phantom test rig and Zaber rotary stage installed inside the chamber.',
+          },
+          {
+            src: './media/neuralink/rig-closeup.webp',
+            alt: 'Benchtop environmental chamber and host control laptop',
+            caption: 'Chamber bench setup used for automated overnight thermal sweeps.',
+          },
+          {
+            src: './media/neuralink/thermal-grid-1.webp',
+            alt: '360-degree IR thermal captures at 0, 90, 180, and 270 degrees',
+            caption: 'Automated 360° FLIR IR thermal map sweep across rotary stage angles.',
+            contain: true,
+          },
+          {
+            src: './media/neuralink/thermal-grid-2.webp',
+            alt: 'Temperature-time response plot from thermal test run',
+            caption: 'Logged temperature-time curve used to correlate COMSOL boundary conditions.',
+            contain: true,
+          },
+          {
+            src: './media/neuralink/setup-1.webp',
+            alt: 'Full lab bench integrating chamber, DAQ, and rig electronics',
+            caption: 'End-to-end lab station integrating thermal chamber, DAQ, and imaging host.',
+            wide: true,
+          },
+        ],
+      },
+      {
+        id: 'results',
+        heading: 'Results',
+        paragraphs: [
+          'Completed 15 hardware test permutations spanning material, TIM, and geometry changes to feed directly into next-generation implant R&D decisions, while validating thermal model peak and trough predictions to within 0.2 °C.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'hue-dini',
+    category: 'flagship',
+    title: 'Hue-Dini — 4-DOF Autonomous Gantry Robot',
+    shortTitle: 'Hue-Dini',
+    role: 'Mechanical & Systems Lead · ME380 Group 8',
+    organization: 'University of Waterloo',
+    dates: 'Fall 2026',
+    location: 'Waterloo, ON',
+    summary:
+      'Designed and built an autonomous 4-DOF cantilevered gantry robot sorting 20 mm cubes by colour and mass using OpenCV, ArUco calibration, a 1 kg load cell, solenoid end-effector, and distributed ESP32 + Raspberry Pi Zero W control.',
+    heroImage: './media/huedini/hardware-2.webp',
+    heroAlt: 'Built Hue-Dini 4-DOF gantry robot facing colored test blocks on bench',
+    heroCompare: {
+      leftSrc: './media/huedini/outline-alpha.png',
+      leftAlt: 'Hue-Dini fine-line CAD wireframe',
+      leftLabel: 'CAD WIREFRAME',
+      rightSrc: './media/huedini/render-hero-match.png',
+      rightAlt: 'Hue-Dini SolidWorks studio render matched to wireframe angle',
+      rightLabel: 'STUDIO RENDER',
+    },
+    metrics: [
+      { value: '>95%', label: 'Sort success (25 trials / 250 cubes)' },
+      { value: '±2 mm', label: 'Centroid accuracy (<3° rotation)' },
+      { value: '20.4 s', label: 'Median cycle · $257.38 BOM' },
+    ],
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Overview',
+        paragraphs: [
+          'Hue-Dini [V3] is a desktop 4-DOF cantilevered Cartesian gantry built for ME380 (Mechanical Engineering Design Workshop). The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
+          'Drag the precision wireframe slider above to inspect the SolidWorks geometry underneath, or launch the interactive Hue-Dini V3 Gantry Bay on this site to weigh cubes, stack on the Target Plinth, and unlock personal notes.',
+        ],
+      },
+      {
+        id: 'cad-views',
+        heading: 'CAD Render Views',
+        paragraphs: [
+          'All four studio elevations of the final Hue-Dini [V3] assembly — built around mostly FDM-printed structures stiffened by MG12C linear rails, TR8-8 leadscrews, and powder-blue/pastel-pink modular carriages.',
+        ],
+        cadCarousel: [
+          {
+            src: './media/huedini/render-iso.png',
+            alt: 'Hue-Dini isometric studio CAD render',
+            label: 'Isometric',
+            caption: 'Isometric view highlighting the single-arm cantilevered Y-boom, ArUco build plate, and raised Target Plinth.',
+          },
+          {
+            src: './media/huedini/render-front.png',
+            alt: 'Hue-Dini front CAD elevation',
+            label: 'Front',
+            caption: 'Front elevation showing Z-tower clearance, leadscrew axis, and end-effector vertical stroke.',
+          },
+          {
+            src: './media/huedini/render-side.png',
+            alt: 'Hue-Dini side CAD view',
+            label: 'Side',
+            caption: 'Side profile detailing cantilevered reach, NEMA 11 stepper mounting, and load-cell bracket.',
+          },
+          {
+            src: './media/huedini/render-top.png',
+            alt: 'Hue-Dini top CAD view',
+            label: 'Top',
+            caption: 'Top layout showing workspace envelope, corner fiducials, and quick-connect magnetic X-axis.',
+          },
+        ],
+      },
+      {
+        id: 'architecture',
+        heading: 'Detailed Design Slides (Construction Check #2)',
+        paragraphs: [
+          'Annotated mechanical and electrical architecture slides pulled directly from our ME380 Construction Check N2 design review — covering leadscrews, StallGuard sensorless homing, the 5 N solenoid end-effector, controller pipeline, and cooled E-Box packaging.',
+        ],
+        gallery: [
+          {
+            src: './media/huedini/slides/slide-12-axes.webp',
+            alt: 'Construction Check N2 slide labeling X, Y, and Z axes',
+            caption: 'X / Y / Z drivetrain — TR8-8 leadscrews, 5 mm rods, MG12C rails, and ST2 belt tensioner.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/slides/slide-13-side.webp',
+            alt: 'Construction Check N2 side view labeling load cell and NEMA 11 steppers',
+            caption: 'Side callouts — 1 kg load cell module, custom end effector, and NEMA 11 steppers.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/slides/slide-14-top.webp',
+            alt: 'Construction Check N2 top view labeling ArUco fiducials and StallGuard homing',
+            caption: 'Top callouts — quick-connect magnetic X-axis, 4 ArUco fiducials, and StallGuard homing.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/slides/slide-15-endeffector.webp',
+            alt: 'Construction Check N2 end-effector close-up',
+            caption: 'End-effector detail — 5 N DC solenoid, enclosed load cell, camera mount, and belt tensioner.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/slides/slide-18-architecture.webp',
+            alt: 'Hue-Dini controller architecture diagram',
+            caption: 'Distributed electronics architecture — WebSocket GUI ↔ Raspberry Pi Zero W ↔ ESP32 PCB.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/slides/slide-19-ebox.webp',
+            alt: 'Hue-Dini cooled E-Box packaging diagram',
+            caption: 'Packaging — custom ESP32 breakout PCB, RPi Zero W, and 40 mm box-fan cooled enclosure.',
+            contain: true,
+          },
+        ],
+      },
+      {
+        id: 'validation',
+        heading: 'Integration, Calibration & Testing',
+        paragraphs: [
+          'Over 25 autonomous sorting trials (250 cubes), Hue-Dini exceeded a 95% sort success rate with ±2 mm centroid placement accuracy, <3° rotational drop-off error, and 20.39 s median cycle time — staying under budget at $257.38 (excluding compute).',
+        ],
+        videos: [
+          {
+            src: './media/huedini/demo.mp4',
+            caption: 'Autonomous bench demo — gantry homing, block pickup, and workspace traversal.',
+          },
+          {
+            src: './media/huedini/rotary.mp4',
+            caption: 'Rotary end-effector motion study from CAD animation.',
+          },
+        ],
+        gallery: [
+          {
+            src: './media/huedini/hardware-2.webp',
+            alt: 'Hue-Dini prototype positioning over colored blocks',
+            caption: 'Assembled Hue-Dini prototype executing block detection runs.',
+          },
+          {
+            src: './media/huedini/hardware-3.webp',
+            alt: 'ME380 Group 8 team with Hue-Dini at symposium',
+            caption: 'ME380 Group 8 with the finished robot at symposium demo.',
+          },
+          {
+            src: './media/huedini/self-test-before.webp',
+            alt: 'Hue-Dini self-test calibration before tuning',
+            caption: 'Baseline overhead vision check prior to calibration tuning.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/self-test-after.webp',
+            alt: 'Hue-Dini self-test calibration after tuning',
+            caption: 'Updated calibration capture after homing and homography alignment.',
+            contain: true,
+          },
+          {
+            src: './media/huedini/test-report.webp',
+            alt: 'Hue-Dini automated test report summary',
+            caption: 'Automated validation report summarizing calibration pass checks.',
+            wide: true,
+            contain: true,
+          },
+        ],
+      },
+      {
+        id: 'symposium',
+        heading: 'Final Symposium Presentation',
+        paragraphs: [
+          'A nod to the finish line — browse the complete ME380 Group 8 final symposium deck embedded below or open the full PDF directly.',
+        ],
+        embeddedPdf: {
+          src: './docs/Hue-Dini-Symposium.pdf',
+          title: 'ME380 Group 8 — Final Symposium Deck',
+          subtitle: '19 slides · Design Verification, Specs & Results',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'fsae-uprights',
+    category: 'flagship',
+    title: '2026 FSAE Uprights & Camber Clevises',
+    shortTitle: 'FSAE Suspension',
+    role: 'Suspension Sub-Team Member',
+    organization: 'UW Formula Electric',
+    dates: 'Sep 2023 – Present',
+    location: 'Waterloo, ON',
+    summary:
+      'Led the outboard upright redesign using inverse thermal studies, Ansys structural FEA, and custom MATLAB linkage calculators — cutting cumulative unsprung mass by 29.1% while simplifying encoder mounting.',
+    heroImage: './media/fsae/hero-upright.webp',
+    heroAlt: 'Close-up of Hoosier slick tire and CNC-machined aluminum FSAE upright assembly',
+    metrics: [
+      { value: '-29.1%', label: 'Cumulative upright mass reduction' },
+      { value: '-44%', label: 'Encoder mount mass (-3 parts)' },
+      { value: '1st Place', label: 'Formula Hybrid + Electric 2025' },
+    ],
+    downloads: [
+      { label: 'Front Right Upright (PDF)', href: './docs/fsae/front-right-upright.pdf' },
+      { label: 'Rear Right Upright (PDF)', href: './docs/fsae/rear-right-upright.pdf' },
+      { label: 'RR Outboard Assembly (PDF)', href: './docs/fsae/rr-outboard-assembly.pdf' },
+    ],
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Overview',
+        paragraphs: [
+          'As part of the University of Waterloo Formula Electric suspension sub-team, I redesigned our 2026 front and rear outboard packages to constrain the contact patch more stiffly, cut unsprung mass, and improve assembly reliability.',
+          'The previous generation vehicle took 1st place at Formula Hybrid + Electric 2025; for 2026 we paired empirical track data with thermal-structural FEA and topology optimization.',
+        ],
+      },
+      {
+        id: 'thermal-fea',
+        heading: 'Thermal Study & Structural FEA',
+        paragraphs: [
+          'Brake rotor heating softens aluminum alloys during endurance runs. I applied peak-hold thermochromic stickers during vehicle testing sessions to measure real operating temperatures, then ran steady-state and transient thermal FEA in Ansys Mechanical and Abaqus CAE.',
+          'Adjusting local 7075-T6 yield properties for thermal softening (up to a 14% reduction at elevated zones) kept structural safety margins honest while removing unnecessary material in low-stress pockets.',
+        ],
+        bullets: [
+          'Cumulative mass reduced by 29.1% across generations while preserving stiffness and factor-of-safety targets.',
+          'Redesigned encoder mount directly into the upright body, cutting 3 components and 44% mass while improving traction-control reliability.',
+        ],
+        gallery: [
+          {
+            src: './media/fsae/car-action.webp',
+            alt: 'UW Formula Electric car racing on track',
+            caption: 'Vehicle testing session generating thermal and dynamic load data.',
+            wide: true,
+          },
+          {
+            src: './media/fsae/pdf/fsae_06.webp',
+            alt: 'Ansys equivalent von Mises stress FEA plot on FSAE upright',
+            caption: 'Structural Ansys Mechanical FEA stress evaluation on redesigned upright.',
+            contain: true,
+          },
+          {
+            src: './media/fsae/pdf/fsae_07.webp',
+            alt: 'Thermal gradient FEA on upright',
+            caption: 'Steady-state thermal gradient calibrated with peak-hold indicators.',
+            contain: true,
+          },
+          {
+            src: './media/fsae/pdf/fsae_01.webp',
+            alt: 'Front outboard CAD assembly',
+            caption: 'Finalized outboard package CAD assembly with brake and wheel hub.',
+            contain: true,
+          },
+          {
+            src: './media/fsae/hw-3144.webp',
+            alt: 'Two CNC-machined 7075-T6 aluminum uprights',
+            caption: 'Machined 7075-T6 aluminum uprights prior to outboard assembly.',
+          },
+        ],
+      },
+      {
+        id: 'clevises',
+        heading: 'Topology-Optimized Rear Camber Clevises',
+        paragraphs: [
+          'I split our previously interchangeable front/rear clevises into a dedicated rear-only design optimized for axial loads. A custom MATLAB tool converted suspension linkage loads into clevis forces by inclination angle to set clean FEA boundary conditions.',
+          'After running a stiffness-to-mass topology optimization study, I post-processed the geometry specifically for 3-axis manual machinability — cutting mass by 24.1% (46.14 g down to 35.01 g).',
+        ],
+        gallery: [
+          {
+            src: './media/fsae/pdf/fsae_09.webp',
+            alt: 'Topology optimization mesh for rear camber clevis',
+            caption: 'Raw stiffness-mass topology study result prior to manual DFM post-processing.',
+            contain: true,
+          },
+          {
+            src: './media/fsae/pdf/fsae_08.webp',
+            alt: 'Post-processed clevis structural FEA',
+            caption: 'Final machinable rear clevis verified under axial load FEA.',
+            contain: true,
+          },
+        ],
+      },
+      {
+        id: 'drawings',
+        heading: 'Released Engineering Drawings',
+        paragraphs: [
+          'Full manufacturing release drawings for the front right upright, rear right upright, and rear right outboard assembly are available below and in the sidebar.',
+        ],
+        gallery: [
+          {
+            src: './media/fsae/drawing-front-right-upright.webp',
+            alt: 'Released engineering drawing for Front Right Upright',
+            caption: '26_SO016 — Front Right Upright manufacturing release drawing.',
+            contain: true,
+          },
+          {
+            src: './media/fsae/drawing-rear-right-upright.webp',
+            alt: 'Released engineering drawing for Rear Right Upright',
+            caption: '26_SO023 — Rear Right Upright manufacturing release drawing.',
+            contain: true,
+          },
+          {
+            src: './media/fsae/drawing-rr-outboard-assembly.webp',
+            alt: 'Released assembly drawing for Rear Right Outboard',
+            caption: '26_SO500 — Rear Right Outboard Assembly drawing.',
+            wide: true,
+            contain: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'desktop-cnc',
+    category: 'flagship',
+    title: 'Desktop CNC Mill',
+    shortTitle: 'Desktop CNC',
+    role: 'Personal Hardware Build',
+    organization: 'Independent Project',
+    dates: 'Ongoing',
+    location: 'Waterloo, ON',
+    summary:
+      'Converting a discarded 3D printer into a rigid desktop CNC mill capable of machining aluminum and engineering polymers, backed by cutting-force modeling, FEA deflection checks, and a custom opto-isolated breakout board.',
+    heroImage: './media/cnc/img_3950.webp',
+    heroAlt: 'Desktop CNC mill frame and control enclosure assembly',
+    metrics: [
+      { value: '8 μm/N', label: 'Measured gantry stiffness' },
+      { value: '±10%', label: 'Dial-indicator vs FEA match' },
+      { value: 'Custom PCB', label: 'Opto-isolated GRBL controller' },
+    ],
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Overview',
+        paragraphs: [
+          'This build repurposes extrusion and hardware from a discarded 3D printer into a high-stiffness desktop mill aimed at cutting aluminum brackets and engineering plastics in-house.',
+          'Rather than bolting parts together by guess, I built a MATLAB cutting-force and NEMA 17 torque calculator first, then sized the linear rails, TR8 lead screws, and gantry braces against structural deflection targets.',
+        ],
+      },
+      {
+        id: 'mechanical-electronics',
+        heading: 'Gantry Mechanics & Custom Electronics',
+        paragraphs: [
+          'The mechanical structure combines 12 mm linear rails, TR8 lead screws, and 3D-printed gusset braces around the extruded aluminum skeleton. Dial-indicator load testing verified the FEA deflection estimate to within ±10% at 8 μm/N.',
+          'On the electrical side, I designed, routed, and assembled a custom opto-isolated breakout PCBA (PC817 optocouplers) linking an Arduino running GRBL to DM542 stepper drivers inside a steel enclosure with GX-16 aviation connectors.',
+        ],
+        gallery: [
+          {
+            src: './media/cnc/img_3950.webp',
+            alt: 'CNC gantry build alongside steel control enclosure',
+            caption: 'Assembled gantry and control cabinet during early integration cuts.',
+            wide: true,
+          },
+          {
+            src: './media/cnc/pdf/cnc_07.webp',
+            alt: 'Gantry structural FEA deflection plot',
+            caption: 'FEA gantry deflection model verified within ±10% using a dial indicator (8 μm/N).',
+            contain: true,
+          },
+          {
+            src: './media/cnc/img_3951.webp',
+            alt: 'Internal layout of steel CNC electronics enclosure',
+            caption: 'DM542 stepper drivers, PSU, and GX-16 bulkheads inside steel enclosure.',
+          },
+          {
+            src: './media/cnc/img_3952.webp',
+            alt: 'Close-up of custom opto-isolated breakout PCBA',
+            caption: 'Custom PCBA integrating PC817 optocouplers with Arduino GRBL control.',
+            wide: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'inertia',
+    category: 'experience',
+    title: 'Raz-Rize & Product Development',
+    shortTitle: 'Inertia PD',
+    role: 'Product Development Intern',
+    organization: 'Inertia Product Development',
+    dates: 'Sep – Dec 2025',
+    location: 'Toronto, ON',
+    summary:
+      'Designed structural ISO 17966 compliant components for assistive mobility hardware, applied GD&T to keep variations ≤100 μm, ran Siemens Innovision FEA, and used DOEs to cut rotary seal assembly effort by 54%.',
+    heroImage: './media/inertia/src-1773681824049.webp',
+    heroAlt: 'Raz-Rize mobility chair actuator adapter prototype at Inertia PD',
+    metrics: [
+      { value: '7200 N', label: 'Static equiv. shock load adapter' },
+      { value: '≤100 μm', label: 'GD&T feature variation control' },
+      { value: '-54%', label: 'Rotary seal assembly effort' },
+    ],
+    experienceResult:
+      'Designed 7200 N ISO 17966 actuator interfaces, cut rotary seal effort 54%, and released 30+ GD&T drawings.',
+    disclosure:
+      'Selected client-cleared engineering excerpts; proprietary assemblies and detailed tooling prints remain confidential.',
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Overview',
+        paragraphs: [
+          'At Inertia Product Development — a Toronto consultancy spanning medical devices, clean energy, and consumer hardware — I owned mechanical design, structural analysis, and manufacturing release tasks across multiple concurrent client programs.',
+        ],
+      },
+      {
+        id: 'raz-rize',
+        heading: 'Raz-Rize Assistive Device (ISO 17966)',
+        paragraphs: [
+          'For the Raz-Rize mobility chair, I redesigned structural leg- and back-support subsystems, including an investment-cast 304 stainless steel linear actuator adapter rated for 7200 N static-equivalent shock loading and an adjustable extended leg rest (ELR) assembly.',
+          'Once iterations passed hand calculations and structural FEA under ISO 17966:2016, I completed tolerance stack-ups, released manufacturing drawings, inspected incoming prototypes, and shock-tested the back support assembly.',
+        ],
+        gallery: [
+          {
+            src: './media/inertia/pdf/inertia_05.webp',
+            alt: 'Full CAD assembly of Raz-Rize assistive mobility chair',
+            caption: 'Raz-Rize mobility chair CAD showing redesigned leg and back support subsystems.',
+            contain: true,
+          },
+          {
+            src: './media/inertia/pdf/inertia_01.webp',
+            alt: 'Structural FEA stress plot on actuator adapter',
+            caption: 'FEA iteration verifying 7200 N static-equivalent shock load compliance.',
+            contain: true,
+          },
+          {
+            src: './media/inertia/pdf/inertia_03.webp',
+            alt: 'CAD model of cast actuator seat adapter',
+            caption: 'Investment-cast 304 SS actuator-seat interface prior to drawing release.',
+            contain: true,
+          },
+          {
+            src: './media/inertia/src-1773681824049.webp',
+            alt: 'Physical cast actuator adapter mounted on frame',
+            caption: 'First-article machined prototype inspected and assembled for load testing.',
+          },
+          {
+            src: './media/inertia/pdf/inertia_04.webp',
+            alt: 'Adjustable extended leg rest CAD assembly',
+            caption: 'Custom adjustable Extended Leg Rest (ELR) mechanism CAD.',
+            contain: true,
+          },
+          {
+            src: './media/inertia/src-img_2892.webp',
+            alt: 'Machined test assembly on bench',
+            caption: 'Supporting mechanical sub-assembly prepared for validation testing.',
+          },
+        ],
+      },
+      {
+        id: 'additional',
+        heading: 'Injection Molding, FEA & DOEs',
+        paragraphs: [
+          'Alongside Raz-Rize, I contributed design-for-manufacturing, FEA, and DOE engineering across three additional client products:',
+        ],
+        bullets: [
+          'Redesigned 6 drive and enclosure components on a high-power aluminum-air cell for high-cycle injection molding.',
+          'Performed FEA for Siemens Innovision to confirm a die change would not degrade user experience.',
+          'Applied GD&T across weldments and investment castings (30+ drawings) to hold feature variations ≤100 μm.',
+          'Ran DOEs guiding hub geometry updates that lowered rotary seal assembly effort by 54% and wear by 33%.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'toyota',
+    category: 'experience',
+    title: '2026 RAV4 Pilot Engineering',
+    shortTitle: 'Toyota (TMMC)',
+    role: 'Assembly Engineering Analyst',
+    organization: 'Toyota Motor Manufacturing Canada',
+    dates: 'Jan – Apr 2025',
+    location: 'Cambridge, ON',
+    summary:
+      'Lightweight-engineered 2000 kg conveyance dollies (25.1% lighter, $399k+ saved) and built an automated wireless knee-panel airbag QC device achieving 100% defect detection on the pre-release 2026 RAV4.',
+    heroImage: './media/tmmc/img_1855.webp',
+    heroAlt: 'Lightweight material conveyance dolly prototype on the TMMC plant floor',
+    metrics: [
+      { value: '-25.1%', label: 'Dolly mass reduction (FOS 2.4+)' },
+      { value: '$399k+', label: 'Projected procurement savings' },
+      { value: '100%', label: 'Airbag QC fault detection' },
+    ],
+    experienceResult:
+      'Cut dolly mass 25.1% ($399k+ saved) and achieved 100% fault detection on a RAV4 airbag QC prototype.',
+    disclosure:
+      'Shared work reflects approved non-confidential pilot engineering metrics and hardware photos.',
+    sections: [
+      {
+        id: 'dollies',
+        heading: 'DTL-L Material Conveyance Dolly Lightweighting',
+        paragraphs: [
+          'Working between assembly and conveyance teams during the 2026 RAV4 launch, I gathered accelerometer and linear distance logs to characterize real floor shock loads on heavy conveyance dollies.',
+          'Combining analytical estimates with structural FEA removed excess steel while holding a 2.4+ factor of safety — delivering a prototype 25.1% lighter, stopping 12.9% sooner, and ~19% cheaper ($399k+ cumulative savings across planned procurement).',
+        ],
+        gallery: [
+          {
+            src: './media/tmmc/img_1855.webp',
+            alt: 'Lightweight dolly prototype on plant floor',
+            caption: 'Fabricated DTL-L lightweight dolly prototype during floor ergonomics trial.',
+          },
+          {
+            src: './media/tmmc/pdf/tmmc_01.webp',
+            alt: 'DTL-L conveyance dolly CAD model',
+            caption: 'Redesigned dolly frame geometry following mass-optimization FEA.',
+            contain: true,
+          },
+        ],
+      },
+      {
+        id: 'airbag',
+        heading: 'Safety-Critical Airbag QC Device',
+        paragraphs: [
+          'I led the CAD design, electronics spec, soldering, and pre-release chassis testing of a handheld poka-yoke verification tool for the 2026 RAV4 knee-panel airbag. The enclosure integrates microswitches, magnetic proximity sensors, and a radio transmitter tied into lineside PLC / Andon signaling.',
+          'Over its month-long trial, the device caught 100% of seeded installation faults, earning approval for rollout across Cambridge, Woodstock, Kentucky, and Tahara, Japan.',
+        ],
+        gallery: [
+          {
+            src: './media/tmmc/pdf/tmmc_04.webp',
+            alt: 'CAD render of handheld airbag poka-yoke device',
+            caption: 'Transparent CAD view showing internal microswitch and transmitter layout.',
+            contain: true,
+          },
+          {
+            src: './media/tmmc/pdf/tmmc_05.webp',
+            alt: 'Testing airbag QC device on pre-release chassis',
+            caption: 'Trialing the 3D-printed prototype on a pre-release RAV4 chassis.',
+          },
+          {
+            src: './media/tmmc/pdf/tmmc_08.webp',
+            alt: 'Exploded assembly drawing for airbag QC tool',
+            caption: 'Released assembly drawing and BOM for the knee-panel airbag QC tool.',
+            wide: true,
+            contain: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'north-star',
+    category: 'experience',
+    title: 'PLC Weld Optimization & Quality Fixtures',
+    shortTitle: 'North Star',
+    role: 'Process Engineering Intern',
+    organization: 'North Star Windows & Doors',
+    dates: 'May – Aug 2024',
+    location: 'St. Thomas, ON',
+    summary:
+      'Optimized automated PVC welder PLC parameters with a Design of Experiments to cut cycle time 38% (unlocking $340k+ in annual output) and fabricated quick-deploy saw testing fixtures cutting test time 24%.',
+    heroImage: './media/northstar/pdf/ns_05.webp',
+    heroAlt: 'Automated Urban PVC welder equipment at North Star Windows and Doors',
+    metrics: [
+      { value: '-38%', label: 'PVC weld cycle time' },
+      { value: '+$340k', label: 'Estimated annual output gain' },
+      { value: '-24%', label: 'QC testing cycle time' },
+    ],
+    experienceResult:
+      'Reduced PVC weld cycle time 38% via DOE (+$340k/yr output) and cut saw fixture testing time 24%.',
+    sections: [
+      {
+        id: 'doe',
+        heading: 'Automated PVC Welder DOE',
+        paragraphs: [
+          'Cycle times on North Star\'s automated heat-based PVC welders had been raised to accommodate new glass-filled coextrusion profiles (UltraStar line), creating a line bottleneck.',
+          'I designed and executed a systematic DOE across pressure, temperature, and time parameters inside the PLC, examining broken welds under a digital microscope to score fiber orientation and anisotropy. Optimized parameters cut station cycle time by 38%, unlocking an estimated $340k+ in annual throughput without sacrificing weld integrity.',
+        ],
+        gallery: [
+          {
+            src: './media/northstar/pdf/ns_05.webp',
+            alt: 'Urban PVC welder line view',
+            caption: 'Automated PLC-controlled PVC welder optimized during the DOE.',
+          },
+          {
+            src: './media/northstar/pdf/ns_03.webp',
+            alt: 'PVC welder CAD model',
+            caption: 'Station mechanical reference CAD assembly.',
+            contain: true,
+          },
+          {
+            src: './media/northstar/pdf/ns_04.webp',
+            alt: 'DOE fault rate chart across weld parameters',
+            caption: 'DOE comparison charting minor and major fault rates across parameter runs.',
+            wide: true,
+            contain: true,
+          },
+        ],
+      },
+      {
+        id: 'fixtures',
+        heading: 'Safety & Quality Testing Fixtures',
+        paragraphs: [
+          'To speed up routine weld verification and reduce operator exposure, I modeled and fabricated quick-deploy saw fixtures that securely constrained test corners — lowering QC test cycle times by 24% while improving repeatability.',
+          'Separately, I investigated elevated breakage rates, updated sealing nozzle CAD, and worked with technicians on the floor to cut remakes by 15%.',
+        ],
+        gallery: [
+          {
+            src: './media/northstar/img_1306.webp',
+            alt: 'Quick-deploy miter saw testing fixture',
+            caption: 'Quick-deploy saw fixture engineered to constrain PVC corner test pieces.',
+          },
+          {
+            src: './media/northstar/img_1188.webp',
+            alt: 'Broken PVC corner weld under fracture inspection',
+            caption: 'Post-mortem corner weld inspection used to score failure modes.',
+          },
+          {
+            src: './media/northstar/img_1329.webp',
+            alt: 'Sealing nozzle CAD validation bench shot',
+            caption: 'Sealing nozzle geometry check alongside window profile extrusion.',
+          },
+          {
+            src: './media/northstar/frame-brace-1.webp',
+            alt: 'Frame brace CAD render',
+            caption: 'Supporting frame brace CAD iteration.',
+            contain: true,
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const FLAGSHIP_SLUGS = ['neuralink', 'hue-dini', 'fsae-uprights', 'desktop-cnc'] as const;
+export const EXPERIENCE_SLUGS = ['neuralink', 'inertia', 'toyota', 'north-star'] as const;
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return CASE_STUDIES.find((c) => c.slug === slug);
+}
