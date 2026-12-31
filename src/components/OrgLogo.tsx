@@ -1,7 +1,9 @@
-export type OrgId = 'NLK' | 'HUE' | 'FSAE' | 'CNC' | 'INR' | 'TMMC' | 'NSWD' | 'LAB';
+export type OrgId = 'ETCH' | 'NLK' | 'HUE' | 'FSAE' | 'CNC' | 'INR' | 'TMMC' | 'NSWD' | 'LAB';
 
 export function slugToOrgId(slug: string): OrgId {
   switch (slug) {
+    case 'etched':
+      return 'ETCH';
     case 'neuralink':
       return 'NLK';
     case 'hue-dini':
@@ -31,6 +33,33 @@ interface OrgLogoProps {
 /** Authentic simplified brand marks faithful to each organization's real identity. */
 export function OrgLogo({ id, size = 22, fillTile = false, className }: OrgLogoProps) {
   const s = size;
+
+  if (id === 'ETCH') {
+    // Minimal monochrome Etched die mark: rounded square border with lower geometric bar
+    return (
+      <svg
+        width={fillTile ? '100%' : s}
+        height={fillTile ? '100%' : s}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+        style={{ flexShrink: 0, display: 'block' }}
+      >
+        <rect x="0" y="0" width="24" height="24" rx={fillTile ? 0 : 4} fill="#0e1014" />
+        <rect
+          x="4.5"
+          y="4.5"
+          width="15"
+          height="15"
+          rx="3"
+          stroke="#f2f3f5"
+          strokeWidth="1.6"
+        />
+        <rect x="7.5" y="13.5" width="9" height="3.2" rx="0.8" fill="#f2f3f5" />
+      </svg>
+    );
+  }
 
   if (id === 'NLK') {
     const w = Math.round(s * 1.38);

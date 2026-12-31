@@ -35,7 +35,8 @@ export function Navbar({ route }: NavbarProps) {
     if (route.view === 'home') {
       const el = document.getElementById(anchor);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const target = el.querySelector(':scope > .container') ?? el;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     }
@@ -108,7 +109,7 @@ export function Navbar({ route }: NavbarProps) {
             Experience
           </button>
           <a href="#/gantry" onClick={() => setMenuOpen(false)}>
-            Hue-Dini Gantry
+            HUE-DINI Gantry
           </a>
           <button type="button" onClick={() => goAnchor('about')}>
             About

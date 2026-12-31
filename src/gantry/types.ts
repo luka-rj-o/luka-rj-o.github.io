@@ -117,7 +117,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
   HUE: {
     id: 'HUE',
     code: 'HUE',
-    label: 'Hue-Dini',
+    label: 'HUE-DINI',
     subtitle: '4-DOF Autonomous Gantry',
     massG: 22.6,
     capColor: '#e7f2f8',

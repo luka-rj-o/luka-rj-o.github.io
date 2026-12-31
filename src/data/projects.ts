@@ -49,6 +49,7 @@ export interface CaseSection {
 export interface CaseStudy {
   slug: string;
   category: 'flagship' | 'experience';
+  upcoming?: boolean;
   title: string;
   shortTitle: string;
   role: string;
@@ -78,6 +79,37 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: 'etched',
+    category: 'experience',
+    upcoming: true,
+    title: 'Thermal & Mechanical Engineering Placement',
+    shortTitle: 'Etched',
+    role: 'Thermal / Mechanical Engineering Intern',
+    organization: 'Etched',
+    dates: 'Upcoming',
+    location: 'Incoming Intern',
+    summary:
+      'Upcoming thermal and mechanical engineering placement at Etched. Project details and hardware highlights will be added following the term.',
+    heroImage: '',
+    heroAlt: 'Etched upcoming placement',
+    metrics: [
+      { value: 'Upcoming', label: 'Placement status' },
+      { value: 'Thermal / Mech', label: 'Engineering focus' },
+    ],
+    experienceResult:
+      'Upcoming thermal and mechanical engineering placement. Case study coming soon.',
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Upcoming Placement',
+        paragraphs: [
+          'Joining Etched as a Thermal / Mechanical Engineering Intern for an upcoming co-op term.',
+          'Project details, thermal analysis, and cleared hardware work will be added here after the placement.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'neuralink',
     category: 'flagship',
@@ -227,8 +259,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'hue-dini',
     category: 'flagship',
-    title: 'Hue-Dini: 4-DOF Autonomous Gantry Robot',
-    shortTitle: 'Hue-Dini',
+    title: 'HUE-DINI: 4-DOF Autonomous Gantry Robot',
+    shortTitle: 'HUE-DINI',
     role: 'Mechanical & Systems Lead · ME 380 Group 8',
     organization: 'University of Waterloo',
     dates: 'Fall 2026',
@@ -236,7 +268,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       'Won Best ME 380 Project as voted by professors and students. Built an autonomous 4-DOF cantilevered gantry sorting 20 mm cubes by color and mass using OpenCV, ArUco calibration, a 1 kg load cell, a solenoid end-effector, and distributed ESP32 + Raspberry Pi Zero W control.',
     heroImage: './media/huedini/render-iso-hero.png',
-    heroAlt: 'Hue-Dini V3 isometric CAD studio render',
+    heroAlt: 'HUE-DINI V3 isometric CAD studio render',
     heroStudio: true,
     metrics: [
       { value: '#1', label: 'Best ME 380 · Faculty & peer vote' },
@@ -248,15 +280,15 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'overview',
         heading: 'Overview',
         paragraphs: [
-          'Hue-Dini V3 is a desktop 4-DOF cantilevered Cartesian gantry built for ME 380 (Mechanical Engineering Design Workshop), where it won Best ME 380 Project as voted by professors and students. The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
-          'Orbit the 3D Onshape model below, or launch the interactive Hue-Dini V3 Gantry Bay on this site to weigh cubes, stack them on the Target Plinth, and unlock the personal vault.',
+          'HUE-DINI V3 is a desktop 4-DOF cantilevered Cartesian gantry built for ME 380 (Mechanical Engineering Design Workshop), where it won Best ME 380 Project as voted by professors and students. The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
+          'Orbit the 3D Onshape model below, or launch the interactive HUE-DINI V3 Gantry Bay on this site to weigh cubes, stack them on the Target Plinth, and unlock the personal vault.',
         ],
       },
       {
         id: 'cad-3d',
         heading: 'Interactive 3D CAD Model',
         paragraphs: [
-          'Exported directly from our Onshape assembly, this 3D mesh shows the final Hue-Dini V3 gantry with its powder-blue side feet, off-white linear beams, pastel-pink belt and gripper housings, and MG12C rails.',
+          'Exported directly from our Onshape assembly, this 3D mesh shows the final HUE-DINI V3 gantry with its powder-blue side feet, off-white linear beams, pastel-pink belt and gripper housings, and MG12C rails.',
         ],
         interactive3D: 'hue-dini',
       },
@@ -293,13 +325,13 @@ export const CASE_STUDIES: CaseStudy[] = [
           },
           {
             src: './media/huedini/slides/slide-18-architecture.webp',
-            alt: 'Hue-Dini controller architecture diagram',
+            alt: 'HUE-DINI controller architecture diagram',
             caption: 'Distributed electronics architecture: WebSocket GUI ↔ Raspberry Pi Zero W ↔ ESP32 PCB.',
             contain: true,
           },
           {
             src: './media/huedini/slides/slide-19-ebox.webp',
-            alt: 'Hue-Dini cooled E-Box packaging diagram',
+            alt: 'HUE-DINI cooled E-Box packaging diagram',
             caption: 'Packaging: custom ESP32 breakout PCB, RPi Zero W, and 40 mm box-fan cooled enclosure.',
             contain: true,
           },
@@ -309,7 +341,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'validation',
         heading: 'Integration, Calibration & Testing',
         paragraphs: [
-          'Over 25 autonomous sorting trials (250 cubes), Hue-Dini exceeded a 95% sort success rate with ±2 mm centroid placement accuracy, <3° rotational drop-off error, and a 20.39 s median cycle time. Total build cost stayed under budget at $257.38 (excluding compute).',
+          'Over 25 autonomous sorting trials (250 cubes), HUE-DINI exceeded a 95% sort success rate with ±2 mm centroid placement accuracy, <3° rotational drop-off error, and a 20.39 s median cycle time. Total build cost stayed under budget at $257.38 (excluding compute).',
         ],
         videos: [
           {
@@ -338,17 +370,17 @@ export const CASE_STUDIES: CaseStudy[] = [
         gallery: [
           {
             src: './media/huedini/hardware-2.webp',
-            alt: 'Hue-Dini prototype positioning over colored blocks',
-            caption: 'Assembled Hue-Dini prototype executing block detection runs.',
+            alt: 'HUE-DINI prototype positioning over colored blocks',
+            caption: 'Assembled HUE-DINI prototype executing block detection runs.',
           },
           {
             src: './media/huedini/hardware-3.webp',
-            alt: 'ME 380 Group 8 team with Hue-Dini at symposium',
+            alt: 'ME 380 Group 8 team with HUE-DINI at symposium',
             caption: 'ME 380 Group 8 with the finished robot at the symposium demo.',
           },
           {
             src: './media/huedini/test-report.webp',
-            alt: 'Hue-Dini automated validation suite report showing accuracy and load-cell confusion matrix',
+            alt: 'HUE-DINI automated validation suite report showing accuracy and load-cell confusion matrix',
             caption: 'Automated validation report summarizing detection accuracy, load-cell confusion matrix, and cycle timing.',
             wide: true,
             contain: true,
@@ -359,7 +391,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'symposium',
         heading: 'Final Symposium Presentation',
         paragraphs: [
-          'Hue-Dini won Best ME 380 Project at the final symposium. Browse the complete ME 380 Group 8 deck below or open the full PDF directly.',
+          'HUE-DINI won Best ME 380 Project at the final symposium. Browse the complete ME 380 Group 8 deck below or open the full PDF directly.',
         ],
         embeddedPdf: {
           src: './docs/Hue-Dini-Symposium.pdf',
@@ -568,12 +600,6 @@ export const CASE_STUDIES: CaseStudy[] = [
           'On the electrical side, I designed, routed, and assembled a custom opto-isolated breakout PCBA (PC817 optocouplers) linking an Arduino running GRBL to DM542 stepper drivers inside a steel enclosure with GX-16 aviation connectors.',
         ],
         gallery: [
-          {
-            src: './media/cnc/img_3950.webp',
-            alt: 'CNC gantry build alongside steel control enclosure',
-            caption: 'Assembled gantry and control cabinet during early integration cuts.',
-            wide: true,
-          },
           {
             src: './media/cnc/highres/cnc-fea.png',
             alt: 'High-resolution SolidWorks von Mises stress FEA plot on desktop CNC gantry frame (0 to 35 MPa)',
@@ -920,7 +946,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 ];
 
 export const FLAGSHIP_SLUGS = ['neuralink', 'hue-dini', 'fsae-uprights', 'desktop-cnc'] as const;
-export const EXPERIENCE_SLUGS = ['neuralink', 'inertia', 'toyota', 'north-star'] as const;
+export const EXPERIENCE_SLUGS = ['etched', 'neuralink', 'inertia', 'toyota', 'north-star'] as const;
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return CASE_STUDIES.find((c) => c.slug === slug);

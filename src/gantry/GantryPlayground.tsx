@@ -27,6 +27,7 @@ import { BLOCK_SPECS, BlockId, GantryState, MAX_STACK, MiniGameId } from './type
 import { SECRET_TILES, SecretTile } from '../data/secrets';
 import { SecretModal } from '../components/SecretModal';
 import { OrgLogo } from '../components/OrgLogo';
+import { renderHueDiniTitle } from '../components/HueDiniWordmark';
 import { MiniGamesModal } from './MiniGamesModal';
 import { navigate } from '../router';
 
@@ -90,7 +91,7 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
       if (tile) {
         if (secretId === 'nema-tada') {
           gantryAudio.playNemaTaDa();
-          showToast(stateRef.current, '♪ NEMA Ta-Da! Hue-Dini completion chime unlocked', 'secret');
+          showToast(stateRef.current, '♪ NEMA Ta-Da! HUE-DINI completion chime unlocked', 'secret');
         } else {
           gantryAudio.unlockChord();
           showToast(stateRef.current, `Vault unlocked: ${tile.title}`, 'secret');
@@ -284,7 +285,7 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
             <canvas
               ref={canvasRef}
               tabIndex={0}
-              aria-label="Hue-Dini V3 single-arm cantilevered gantry. Click any cube to weigh it with the carriage load cell, then click the Target Plinth to inspect or stack."
+              aria-label="HUE-DINI V3 single-arm cantilevered gantry. Click any cube to weigh it with the carriage load cell, then click the Target Plinth to inspect or stack."
               onPointerMove={handlePointerMove}
               onPointerLeave={() => {
                 stateRef.current.pointerMm = null;
@@ -329,7 +330,7 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
 
             <div>
               <h3 className="display" style={{ fontSize: '1.32rem', marginBottom: '0.2rem' }}>
-                {spec.label}
+                {renderHueDiniTitle(spec.label)}
               </h3>
               <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--accent)', marginBottom: '0.45rem' }}>
                 {spec.stat} · {spec.massG.toFixed(1)} g

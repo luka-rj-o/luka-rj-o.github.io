@@ -111,8 +111,8 @@ export const SECRET_TILES: SecretTile[] = [
     image: './media/personal/harbor-forklift.webp',
     alt: 'Yellow forklift parked at a harbor',
     story:
-      'On the real Hue-Dini robot, we programmed the NEMA stepper motors to vibrate at note frequencies and play the Windows Ta-Da chime whenever a sort run finished. You just triggered it here, along with a few off-duty photos from between co-ops.',
-    note: 'Hue-Dini V3 · Stepper audio easter egg',
+      'On the real HUE-DINI robot, we programmed the NEMA stepper motors to vibrate at note frequencies and play the Windows Ta-Da chime whenever a sort run finished. You just triggered it here, along with a few off-duty photos from between co-ops.',
+    note: 'HUE-DINI V3 · Stepper audio easter egg',
     gallery: [
       {
         src: './media/personal/harbor-forklift.webp',

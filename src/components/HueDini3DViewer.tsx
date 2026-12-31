@@ -352,7 +352,7 @@ export function HueDini3DViewer() {
           >
             <img
               src="./media/huedini/render-iso-hero.png"
-              alt="Hue-Dini V3 isometric CAD render"
+              alt="HUE-DINI V3 isometric CAD render"
               style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
             />
           </div>

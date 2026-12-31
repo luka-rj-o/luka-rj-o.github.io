@@ -6,6 +6,7 @@ import { CadCarousel } from '../components/CadCarousel';
 import { HueDini3DViewer } from '../components/HueDini3DViewer';
 import { SlideDeckViewer } from '../components/SlideDeckViewer';
 import { OrgLogo, slugToOrgId } from '../components/OrgLogo';
+import { renderHueDiniTitle } from '../components/HueDiniWordmark';
 import { LightboxModal } from '../components/LightboxModal';
 import { MiniGamesModal } from '../gantry/MiniGamesModal';
 import { MiniGameId } from '../gantry/types';
@@ -92,7 +93,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
               </span>
               <span>{study.organization} · {study.dates}</span>
             </div>
-            <h1 className="case-title">{study.title}</h1>
+            <h1 className="case-title">{renderHueDiniTitle(study.title)}</h1>
             <p className="case-role">
               {study.role} · {study.location}
             </p>
@@ -148,7 +149,22 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
         {/* Right Narrative Column */}
         <article className="case-content">
           <div className="case-hero-frame">
-            {study.heroCompare ? (
+            {study.upcoming ? (
+              <div className="case-hero-upcoming">
+                <span className="org-logo-tile" style={{ width: '52px', height: '52px', borderRadius: '10px' }}>
+                  <OrgLogo id={slugToOrgId(study.slug)} size={36} fillTile />
+                </span>
+                <div className="case-step-eyebrow" style={{ marginBottom: 0 }}>
+                  Upcoming Placement
+                </div>
+                <div className="display" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.25rem)', fontWeight: 600 }}>
+                  {study.organization}
+                </div>
+                <p style={{ margin: 0, color: 'var(--ink-secondary)', maxWidth: '46ch', fontSize: '0.98rem' }}>
+                  {study.role}. Case study details and hardware highlights will be added after the placement.
+                </p>
+              </div>
+            ) : study.heroCompare ? (
               <div style={{ aspectRatio: '16 / 10' }}>
                 <CompareSlider
                   leftSrc={study.heroCompare.leftSrc}
@@ -309,7 +325,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
               <span className="pager-lbl" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                 <ArrowLeft size={12} /> Previous
               </span>
-              <span className="pager-title">{prev.shortTitle}</span>
+              <span className="pager-title">{renderHueDiniTitle(prev.shortTitle)}</span>
             </a>
 
             <a
@@ -323,7 +339,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
               <span className="pager-lbl" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
                 Next <ArrowRight size={12} />
               </span>
-              <span className="pager-title">{next.shortTitle}</span>
+              <span className="pager-title">{renderHueDiniTitle(next.shortTitle)}</span>
             </a>
           </div>
         </article>

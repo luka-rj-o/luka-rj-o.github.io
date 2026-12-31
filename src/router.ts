@@ -39,7 +39,10 @@ export function useRoute(): Route {
       if (next.view === 'home' && next.anchor) {
         requestAnimationFrame(() => {
           const el = document.getElementById(next.anchor!);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (el) {
+            const target = el.querySelector(':scope > .container') ?? el;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       } else {
         window.scrollTo({ top: 0, behavior: 'auto' });

@@ -4,6 +4,7 @@ import { CASE_STUDIES, EXPERIENCE_SLUGS, getCaseStudy } from '../data/projects';
 import { ARCHIVE_PROJECTS, ArchiveProject } from '../data/archive';
 import { ArchiveModal } from '../components/ArchiveModal';
 import { OrgLogo, slugToOrgId } from '../components/OrgLogo';
+import { HueDiniWordmark, renderHueDiniTitle } from '../components/HueDiniWordmark';
 import { GantryPlayground } from '../gantry/GantryPlayground';
 import { navigate } from '../router';
 
@@ -47,7 +48,7 @@ export function HomeView() {
               Mechanical Engineering at the University of Waterloo. Designing, simulating, and building hardware across brain interfaces, motorsport, medical devices, and automotive manufacturing.
             </p>
             <p className="hero-anchor">
-              Neuralink · Inertia · Toyota · UW Formula Electric
+              Etched (Upcoming) · Neuralink · Inertia · Toyota · UW Formula Electric
             </p>
             <div className="hero-actions">
               <button
@@ -55,14 +56,17 @@ export function HomeView() {
                 className="btn btn-primary"
                 onClick={() => {
                   const el = document.getElementById('work');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  if (el) {
+                    const target = el.querySelector(':scope > .container') ?? el;
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
                 }}
               >
                 Featured projects
                 <ArrowRight size={16} />
               </button>
               <a href="#/gantry" className="btn btn-secondary">
-                Launch Hue-Dini Gantry
+                Launch HUE-DINI Gantry
               </a>
             </div>
           </div>
@@ -73,10 +77,12 @@ export function HomeView() {
       <section id="work" className="section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title display">Featured projects</h2>
-            <p className="section-sub">
-              Four hardware projects covering thermal R&amp;D, autonomous robotics, suspension design, and custom CNC fabrication.
-            </p>
+            <div className="section-header-copy">
+              <h2 className="section-title display">Featured projects</h2>
+              <p className="section-sub">
+                Four hardware projects covering thermal R&amp;D, autonomous robotics, suspension design, and custom CNC fabrication.
+              </p>
+            </div>
           </div>
 
           <div className="work-stack">
@@ -149,7 +155,7 @@ export function HomeView() {
                     <OrgLogo id={slugToOrgId(hue.slug)} size={15} />
                     <span>ME 380 Group 8 · {hue.dates}</span>
                   </div>
-                  <h3 className="feature-title">{hue.title}</h3>
+                  <h3 className="feature-title">{renderHueDiniTitle(hue.title)}</h3>
                   <p className="feature-summary">{hue.summary}</p>
                 </div>
 
@@ -262,22 +268,22 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Embedded Interactive Hue-Dini Gantry Bay */}
+      {/* Embedded Interactive HUE-DINI Gantry Bay */}
       <section id="gantry-preview" className="section">
         <div className="container">
           <div className="section-header">
-            <div>
-              <h2 className="section-title display">Play with the Hue-Dini Gantry</h2>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
+            <div className="section-header-copy">
+              <h2 className="section-title display">
+                Play with the <HueDiniWordmark /> Gantry
+              </h2>
               <p className="section-sub">
                 Drop a cube on the Target Plinth to inspect a project, stack cubes to unlock the personal vault, or load Neuralink to launch the Thermal PID Tuner.
               </p>
-              <a href="#/gantry" className="btn btn-secondary">
-                Full-screen bay
-                <ArrowUpRight size={15} />
-              </a>
             </div>
+            <a href="#/gantry" className="btn btn-secondary">
+              Full-screen bay
+              <ArrowUpRight size={15} />
+            </a>
           </div>
 
           <GantryPlayground compact={true} />
@@ -288,10 +294,12 @@ export function HomeView() {
       <section id="experience" className="section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title display">Experience</h2>
-            <p className="section-sub">
-              Four co-op terms across brain interfaces, product consulting, automotive launch, and automated manufacturing.
-            </p>
+            <div className="section-header-copy">
+              <h2 className="section-title display">Experience</h2>
+              <p className="section-sub">
+                Five co-op terms across AI hardware, brain interfaces, product consulting, automotive launch, and automated manufacturing.
+              </p>
+            </div>
           </div>
 
           <div className="exp-list">
@@ -305,7 +313,9 @@ export function HomeView() {
                   navigate(`#/work/${exp.slug}`);
                 }}
               >
-                <span className="exp-date">{exp.dates}</span>
+                <span className="exp-date" style={exp.upcoming ? { color: 'var(--accent)' } : undefined}>
+                  {exp.dates}
+                </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', minWidth: 0 }}>
                   <span className="org-logo-tile">
                     <OrgLogo
@@ -336,10 +346,12 @@ export function HomeView() {
       <section id="archive" className="section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title display">Lab &amp; archive</h2>
-            <p className="section-sub">
-              Smaller personal studies in topology optimization, rapid prototyping, and CNC redesign.
-            </p>
+            <div className="section-header-copy">
+              <h2 className="section-title display">Lab &amp; archive</h2>
+              <p className="section-sub">
+                Smaller personal studies in topology optimization, rapid prototyping, and CNC redesign.
+              </p>
+            </div>
           </div>
 
           <div className="archive-grid">
