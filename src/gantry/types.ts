@@ -13,6 +13,9 @@ export interface GantryBlockSpec {
   stat: string;
   summary: string;
   thumb: string;
+  thumbContain?: boolean;
+  thumbLight?: boolean;
+  thumbPosition?: string;
   route: string;
   miniGameId?: MiniGameId;
   miniGameLabel?: string;
@@ -106,6 +109,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     stat: '0.2 °C COMSOL validation',
     summary: 'Steady-state thermal FEA, autonomous air-phantom DAQ rig, and 30% MEMS yield recovery.',
     thumb: './media/neuralink/chamber-rig.webp',
+    thumbPosition: '50% 56%',
     route: '#/work/neuralink',
     miniGameId: 'thermal-pid',
     miniGameLabel: 'Launch Thermal PID Tuner',
@@ -121,8 +125,9 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     shadeColor: '#5c8aa8',
     inkColor: '#111820',
     stat: 'Best ME 380 · >95% sort',
-    summary: 'Won Best ME 380 Project (prof & student vote). Automated block-sorting gantry with OpenCV, 1 kg load cell, solenoid end-effector, and ESP32.',
+    summary: 'Won Best ME 380 Project (faculty & peer vote). Automated block-sorting gantry with OpenCV, 1 kg load cell, solenoid end-effector, and ESP32.',
     thumb: './media/huedini/render-iso-hero.png',
+    thumbContain: true,
     route: '#/work/hue-dini',
   },
   FSAE: {
@@ -138,6 +143,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     stat: '-29.1% cumulative mass',
     summary: 'Inverse thermal study, Ansys FEA, and topology-optimized rear clevises for the 2026 race car.',
     thumb: './media/fsae/highres/highlight.png',
+    thumbPosition: '50% 62%',
     route: '#/work/fsae-uprights',
   },
   CNC: {
@@ -151,7 +157,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     shadeColor: '#59616d',
     inkColor: '#10141a',
     stat: '8 μm/N (±10% FEA)',
-    summary: 'Discarded 3D printer rebuilt with linear rails, TR8 screws, FEA gantry, and opto-isolated PCBA.',
+    summary: 'Discarded 3D printer rebuilt with linear rails, TR8 screws, FEA-verified gantry, and opto-isolated PCBA.',
     thumb: './media/cnc/img_3950.webp',
     route: '#/work/desktop-cnc',
   },
@@ -166,8 +172,10 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     shadeColor: '#110936',
     inkColor: '#ffffff',
     stat: '7200 N shock adapter',
-    summary: 'ISO 17966 assistive device ELR, tolerance stack-ups, GD&T drawings, and Siemens FEA.',
-    thumb: './media/inertia/src-1773681824049.webp',
+    summary: 'ISO 17966 assistive chair hardware, tolerance stack-ups, GD&T drawings, and Siemens FEA.',
+    thumb: './media/inertia/highres/highlight.png',
+    thumbContain: true,
+    thumbLight: true,
     route: '#/work/inertia',
   },
   TMMC: {
@@ -183,6 +191,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     stat: '$399k+ saved · 100% QC',
     summary: '25.1% lighter conveyance dollies and handheld airbag verification device for North American & Japanese plants.',
     thumb: './media/tmmc/final-proto.webp',
+    thumbPosition: '50% 46%',
     route: '#/work/toyota',
   },
   NSWD: {
@@ -213,6 +222,7 @@ export const BLOCK_SPECS: Record<BlockId, GantryBlockSpec> = {
     stat: '3 personal builds',
     summary: 'Open-source topology-optimized LEGO F1 mount, ASA gecko branch, and CNC 2-stroke crankcase.',
     thumb: './media/archive/lego/lego_05.webp',
+    thumbContain: true,
     route: '#archive',
   },
 };

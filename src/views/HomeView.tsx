@@ -75,7 +75,7 @@ export function HomeView() {
           <div className="section-header">
             <h2 className="section-title display">Featured projects</h2>
             <p className="section-sub">
-              Four hardware programs spanning thermal R&amp;D, autonomous robotics, suspension design, and custom CNC fabrication.
+              Four hardware projects covering thermal R&amp;D, autonomous robotics, suspension design, and custom CNC fabrication.
             </p>
           </div>
 
@@ -93,7 +93,12 @@ export function HomeView() {
                     poster={nlk.heroImage}
                   />
                 ) : (
-                  <img className="zoomable" src={nlk.heroImage} alt={nlk.heroAlt} />
+                  <img
+                    className="zoomable"
+                    src={nlk.heroImage}
+                    alt={nlk.heroAlt}
+                    style={{ objectPosition: '50% 56%' }}
+                  />
                 )}
                 {nlk.heroVideo && (
                   <button
@@ -171,12 +176,7 @@ export function HomeView() {
 
               <div className="feature-media is-studio">
                 <div className="compare-grid-bg" aria-hidden="true" />
-                <img
-                  className="zoomable"
-                  src={hue.heroImage}
-                  alt={hue.heroAlt}
-                  style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', objectFit: 'contain' }}
-                />
+                <img src={hue.heroImage} alt={hue.heroAlt} />
               </div>
             </article>
 
@@ -184,7 +184,11 @@ export function HomeView() {
             <div className="split-7-5">
               <article className="project-card">
                 <div className="project-card-media">
-                  <img src="./media/fsae/car-action.webp" alt="UW Formula Electric car racing on track" />
+                  <img
+                    src="./media/fsae/car-action.webp"
+                    alt="UW Formula Electric car racing on track"
+                    style={{ objectPosition: '50% 58%' }}
+                  />
                 </div>
                 <div className="project-card-body">
                   <div>
@@ -218,7 +222,11 @@ export function HomeView() {
 
               <article className="project-card">
                 <div className="project-card-media">
-                  <img src={cnc.heroImage} alt={cnc.heroAlt} />
+                  <img
+                    src={cnc.heroImage}
+                    alt={cnc.heroAlt}
+                    style={{ objectPosition: '50% 58%' }}
+                  />
                 </div>
                 <div className="project-card-body">
                   <div>
@@ -343,14 +351,9 @@ export function HomeView() {
                 onClick={() => setSelectedArchive(proj)}
               >
                 <div
-                  className="archive-thumb"
-                  style={proj.thumbContain ? { padding: '0.65rem', backgroundColor: '#0e1015' } : undefined}
+                  className={`archive-thumb${proj.thumbContain ? ' is-contain' : ''}${proj.thumbLight ? ' is-light' : ''}`}
                 >
-                  <img
-                    src={proj.thumb}
-                    alt={proj.thumbAlt}
-                    style={proj.thumbContain ? { objectFit: 'contain' } : undefined}
-                  />
+                  <img src={proj.thumb} alt={proj.thumbAlt} />
                 </div>
                 <div className="archive-copy">
                   <h3 className="archive-title">{proj.title}</h3>
@@ -378,13 +381,14 @@ export function HomeView() {
                   <img
                     src="./media/about/fsae-track.webp"
                     alt="Lukas driving UW Formula Electric car on track"
+                    style={{ objectPosition: '58% 50%' }}
                   />
                 </div>
                 <div className="about-photo-sub">
                   <img
                     src="./media/personal/waterski.webp"
                     alt="Lukas slalom waterskiing throwing a tall spray wall"
-                    style={{ objectPosition: '50% 42%' }}
+                    style={{ objectPosition: '50% 64%' }}
                   />
                 </div>
               </div>
@@ -395,7 +399,7 @@ export function HomeView() {
                 About me
               </h2>
               <p>
-                I was born and raised in Toronto and study Mechanical Engineering at the University of Waterloo (Class of 2028, 3.94 CGPA). Most of my work sits where simulation meets physical hardware — taking an FEA model, tolerance stack, or test plan all the way to machined parts on a bench.
+                I was born and raised in Toronto and study Mechanical Engineering at the University of Waterloo (Class of 2028, 3.94 CGPA). Most of my work sits where simulation meets physical hardware: taking an FEA model, tolerance stack, or test plan all the way to machined parts on a bench.
               </p>
               <p>
                 Through Formula Electric and co-op terms at Neuralink, Inertia Product Development, Toyota, and North Star, I have worked across thermal validation, medical device mechanisms, automotive pilot lines, and high-throughput manufacturing.

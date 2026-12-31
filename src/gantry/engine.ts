@@ -148,7 +148,7 @@ export function resetTray(state: GantryState): void {
     b.held = false;
     b.dropBounce = 0;
   }
-  showToast(state, 'Plate reset — cubes returned to staging');
+  showToast(state, 'Plate reset: cubes returned to staging');
 }
 
 function pickUpBlock(state: GantryState, block: GantryBlockState): void {
@@ -210,7 +210,7 @@ export function triggerManualGrabOrDrop(state: GantryState, cb: EngineCallbacks)
     if (isInsideTargetPad(state.x, state.y)) {
       const stack = getStackBlocks(state);
       if (stack.length >= MAX_STACK) {
-        showToast(state, 'Target plinth full (4 cubes max)');
+        showToast(state, 'Target Plinth full (4 cubes max)');
         return;
       }
       releaseHeldBlock(state, 'target', TARGET_PAD.x, TARGET_PAD.y, stack.length, cb);
@@ -235,7 +235,7 @@ export function handleCanvasClick(state: GantryState, mx: number, my: number): v
     if (isInsideTargetPad(mx, my)) {
       const stack = getStackBlocks(state);
       if (stack.length >= MAX_STACK) {
-        showToast(state, 'Target plinth full (4 cubes max)');
+        showToast(state, 'Target Plinth full (4 cubes max)');
         return;
       }
       state.task = {

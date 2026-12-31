@@ -29,7 +29,7 @@ export function GantryView() {
             Hue-Dini V3 Gantry Bay
           </h1>
           <p style={{ margin: '0.5rem 0 0', color: 'var(--ink-secondary)', maxWidth: '62ch', fontSize: '0.98rem' }}>
-            Pick any cube to weigh it with the carriage load cell, then drop it on the Target Plinth to inspect a project or stack cubes to unlock the personal vault. Load the Neuralink cube to launch the Thermal PID Tuner.
+            Click any cube to weigh it with the carriage load cell, then drop it on the Target Plinth to inspect a project or stack cubes to unlock the personal vault. Load the Neuralink cube to launch the Thermal PID Tuner.
           </p>
         </div>
       </div>

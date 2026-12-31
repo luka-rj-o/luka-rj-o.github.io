@@ -6,6 +6,7 @@ export interface ArchiveProject {
   thumb: string;
   thumbAlt: string;
   thumbContain?: boolean;
+  thumbLight?: boolean;
   summary: string;
   details: string[];
   images: { src: string; alt: string; caption: string; contain?: boolean }[];
@@ -79,7 +80,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
       {
         src: './media/archive/ramulus/ramulus-mesh.png',
         alt: 'Horizontal topology-optimized branchlet CAD mesh',
-        caption: 'Topology-optimized mesh silhouette prior to FDM post-processing.',
+        caption: 'Topology-optimized mesh silhouette before FDM post-processing.',
         contain: true,
       },
     ],
@@ -92,10 +93,11 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     thumb: './media/archive/twostroke/twostroke-cutaway.png',
     thumbAlt: 'CAD cutaway of redesigned machined 2-stroke engine',
     thumbContain: true,
+    thumbLight: true,
     summary:
       'Inspired by Camden Bowen\'s hardware-store 2-stroke build, I redesigned the crankcase for 3-axis CNC milling and refined the crankshaft, piston, and cylinder head to tighten tolerances and sealing.',
     details: [
-      'Redesigned the crankcase split and tool access paths specifically for 3-axis CNC setups.',
+      'Redesigned the crankcase split and tool access paths for 3-axis CNC setups.',
       'Refined piston, crankshaft, and head interfaces to improve concentricity and compression sealing.',
       'Produced cutaway CAD documentation to evaluate internal clearances and assembly sequence.',
     ],

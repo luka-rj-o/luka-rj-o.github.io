@@ -30,9 +30,38 @@ export function LightboxModal({ src, alt, caption, onClose }: LightboxModalProps
         style={{ width: 'min(1040px, 100%)', padding: '1rem' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button type="button" className="modal-close" aria-label="Close image preview" onClick={onClose}>
-          <X size={18} />
-        </button>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+            marginBottom: '0.75rem',
+            minHeight: '36px',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '0.9rem',
+              color: 'var(--ink-secondary)',
+              minWidth: 0,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {caption || alt}
+          </span>
+          <button
+            type="button"
+            className="modal-close"
+            style={{ position: 'static', flexShrink: 0 }}
+            aria-label="Close image preview"
+            onClick={onClose}
+          >
+            <X size={18} />
+          </button>
+        </div>
         <div
           style={{
             backgroundColor: '#0c0e12',
@@ -48,11 +77,6 @@ export function LightboxModal({ src, alt, caption, onClose }: LightboxModalProps
             style={{ maxHeight: '76vh', width: 'auto', maxWidth: '100%', objectFit: 'contain' }}
           />
         </div>
-        {caption && (
-          <p style={{ margin: '0.85rem 0.25rem 0.2rem', fontSize: '0.9rem', color: 'var(--ink-secondary)' }}>
-            {caption}
-          </p>
-        )}
       </div>
     </div>
   );

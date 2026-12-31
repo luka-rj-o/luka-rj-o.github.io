@@ -335,7 +335,7 @@ export function HueDini3DViewer() {
               pointerEvents: 'none',
             }}
           >
-            Loading polygonized Onshape mesh (2.25 MB)…
+            Loading Onshape 3D mesh (2.25 MB)…
           </div>
         )}
 

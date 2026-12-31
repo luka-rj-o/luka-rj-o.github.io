@@ -51,7 +51,7 @@ export function SlideDeckViewer({
             <button
               type="button"
               className="gantry-icon-btn"
-              onClick={() => onZoom(currentSrc, `${title} — ${itemLabel} ${idx + 1} of ${slideCount}`)}
+              onClick={() => onZoom(currentSrc, `${title} · ${itemLabel} ${idx + 1} of ${slideCount}`)}
             >
               <Maximize2 size={13} />
               Zoom
@@ -83,7 +83,7 @@ export function SlideDeckViewer({
           type="button"
           className="cad-stage-hit"
           style={{ padding: portrait ? '0.65rem' : 0 }}
-          onClick={() => onZoom?.(currentSrc, `${title} — ${itemLabel} ${idx + 1} of ${slideCount}`)}
+          onClick={() => onZoom?.(currentSrc, `${title} · ${itemLabel} ${idx + 1} of ${slideCount}`)}
           aria-label={`Zoom ${itemLower} ${idx + 1}`}
         >
           <img
@@ -94,16 +94,7 @@ export function SlideDeckViewer({
         </button>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          gap: '0.4rem',
-          padding: '0.7rem 0.9rem',
-          overflowX: 'auto',
-          borderTop: '1px solid var(--border-hairline)',
-          backgroundColor: 'var(--bg-surface)',
-        }}
-      >
+      <div className="deck-thumb-strip">
         {Array.from({ length: slideCount }, (_, i) => (
           <button
             key={i}

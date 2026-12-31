@@ -840,7 +840,7 @@ export function MiniGamesModal({ completed, onComplete, onClose }: MiniGamesModa
             />
           </label>
           <div style={{ display: 'grid', gap: '0.28rem', fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-            <span>TIM Interface</span>
+            <span>Thermal Interface</span>
             <div style={{ display: 'flex', gap: '0.35rem' }}>
               {(['air', 'pad', 'paste'] as const).map((opt) => (
                 <button

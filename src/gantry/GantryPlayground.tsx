@@ -317,8 +317,14 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
               <span style={{ color: 'var(--accent)' }}>{spec.code}</span>
             </div>
 
-            <div className="gantry-readout-thumb">
-              <img src={spec.thumb} alt={spec.label} />
+            <div
+              className={`gantry-readout-thumb${spec.thumbContain ? ' is-contain' : ''}${spec.thumbLight ? ' is-light' : ''}`}
+            >
+              <img
+                src={spec.thumb}
+                alt={spec.label}
+                style={spec.thumbPosition ? { objectPosition: spec.thumbPosition } : undefined}
+              />
             </div>
 
             <div>

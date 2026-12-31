@@ -112,18 +112,17 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
           )}
 
           {study.downloads && study.downloads.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div className="case-downloads">
               {study.downloads.map((dl) => (
                 <a
                   key={dl.href}
                   href={dl.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-secondary"
-                  style={{ justifyContent: 'flex-start', fontSize: '0.85rem', minHeight: '38px' }}
+                  className="case-download-link"
                 >
-                  <FileText size={14} />
-                  {dl.label}
+                  <FileText size={13} style={{ flexShrink: 0 }} />
+                  <span>{dl.label}</span>
                 </a>
               ))}
             </div>
@@ -170,32 +169,24 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                 style={{ width: '100%', display: 'block', backgroundColor: '#0c0e12' }}
               />
             ) : study.heroStudio ? (
-              <div
-                style={{
-                  position: 'relative',
-                  aspectRatio: '16 / 10',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: 'clamp(1rem, 2.5vw, 2rem)',
-                  background:
-                    'radial-gradient(circle at 50% 45%, rgba(146, 196, 226, 0.1), transparent 68%), #0c0f14',
-                }}
-              >
-                <div className="compare-grid-bg" aria-hidden="true" />
-                <img
-                  src={study.heroImage}
-                  alt={study.heroAlt}
-                  style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', objectFit: 'contain', maxHeight: '480px' }}
-                />
+              <div className={`case-hero-studio${study.heroStudioLight ? ' is-light' : ''}`}>
+                {!study.heroStudioLight && <div className="compare-grid-bg" aria-hidden="true" />}
+                <div className="case-hero-studio-inner">
+                  <img src={study.heroImage} alt={study.heroAlt} />
+                </div>
               </div>
             ) : (
-              <img src={study.heroImage} alt={study.heroAlt} />
+              <img
+                src={study.heroImage}
+                alt={study.heroAlt}
+                style={study.heroPosition ? { objectPosition: study.heroPosition } : undefined}
+              />
             )}
           </div>
 
           {study.sections.map((sec) => (
             <section key={sec.id} id={sec.id} className="case-section">
+              {sec.stepLabel && <div className="case-step-eyebrow">{sec.stepLabel}</div>}
               <h2>{sec.heading}</h2>
               {sec.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
@@ -242,7 +233,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                       Interactive Thermal Loop
                     </div>
                     <div style={{ fontSize: '0.94rem', color: 'var(--ink-secondary)' }}>
-                      Tune Kp, Ki, Kd, and TIM interface inside the 3-stage chamber PID simulation.
+                      Tune Kp, Ki, Kd, and thermal interface material (TIM) inside the 3-stage chamber PID simulation.
                     </div>
                   </div>
                   <button type="button" className="btn btn-accent" onClick={() => setPidOpen(true)}>
@@ -291,7 +282,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                     <button
                       key={item.src}
                       type="button"
-                      className={`gallery-card${item.wide ? ' is-wide' : ''}${item.contain ? ' is-contain' : ''}${item.lightBg ? ' is-light' : ''}`}
+                      className={`gallery-card${item.wide ? ' is-wide' : ''}${item.contain ? ' is-contain' : ''}${item.lightBg ? ' is-light' : ''}${item.portrait ? ' is-portrait' : ''}`}
                       onClick={() => setLightbox({ src: item.src, alt: item.alt, caption: item.caption })}
                     >
                       <div className="gallery-card-frame">
