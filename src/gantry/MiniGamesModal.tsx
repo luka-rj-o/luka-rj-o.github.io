@@ -678,7 +678,7 @@ export function MiniGamesModal({ completed, onComplete, onClose }: MiniGamesModa
         </div>
 
         <h3 className="display" style={{ fontSize: '1.6rem', marginBottom: '0.9rem', paddingRight: '2rem' }}>
-          Arcade Thermal PID Tuner
+          Thermal PID Tuner
         </h3>
 
         {/* Top Arcade Telemetry Strip */}

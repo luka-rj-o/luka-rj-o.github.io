@@ -6,15 +6,17 @@ export interface CadSlide {
   alt: string;
   label: string;
   caption: string;
+  lightBg?: boolean;
 }
 
 interface CadCarouselProps {
   slides: CadSlide[];
+  title?: string;
   onZoom?: (slide: CadSlide) => void;
 }
 
 /** Spacious studio CAD render carousel with tab controls and click-to-zoom. */
-export function CadCarousel({ slides, onZoom }: CadCarouselProps) {
+export function CadCarousel({ slides, title, onZoom }: CadCarouselProps) {
   const [index, setIndex] = useState(0);
   const current = slides[index];
 
@@ -24,7 +26,10 @@ export function CadCarousel({ slides, onZoom }: CadCarouselProps) {
   return (
     <div className="cad-carousel">
       <div className="cad-carousel-bar">
-        <div className="cad-carousel-tabs" role="tablist" aria-label="CAD views">
+        <div className="cad-carousel-tabs" role="tablist" aria-label={title ?? 'CAD views'}>
+          {title && (
+            <span className="mono cad-carousel-title">{title}</span>
+          )}
           {slides.map((slide, i) => (
             <button
               key={slide.src}
@@ -56,8 +61,8 @@ export function CadCarousel({ slides, onZoom }: CadCarouselProps) {
         </div>
       </div>
 
-      <div className="cad-carousel-stage">
-        <div className="compare-grid-bg" aria-hidden="true" />
+      <div className={`cad-carousel-stage${current.lightBg ? ' is-light' : ''}`}>
+        {!current.lightBg && <div className="compare-grid-bg" aria-hidden="true" />}
         <button
           type="button"
           className="cad-stage-hit"

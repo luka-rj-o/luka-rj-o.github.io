@@ -126,7 +126,7 @@ export function HomeView() {
                       </div>
                     ))}
                   </div>
-                  <div className="feature-actions" style={{ marginTop: '1.35rem' }}>
+                  <div className="feature-actions">
                     <a href={`#/work/${nlk.slug}`} className="btn btn-secondary">
                       Read case study
                       <ArrowUpRight size={15} />
@@ -136,13 +136,13 @@ export function HomeView() {
               </div>
             </article>
 
-            {/* 2. Hue-Dini — interactive CAD Wireframe <-> Studio Render slider */}
+            {/* 2. Hue-Dini — studio CAD render */}
             <article className="feature-band is-reversed">
               <div className="feature-body">
                 <div>
                   <div className="feature-meta mono" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <OrgLogo id={slugToOrgId(hue.slug)} size={15} />
-                    <span>ME380 Group 8 · {hue.dates}</span>
+                    <span>ME 380 Group 8 · {hue.dates}</span>
                   </div>
                   <h3 className="feature-title">{hue.title}</h3>
                   <p className="feature-summary">{hue.summary}</p>
@@ -157,30 +157,19 @@ export function HomeView() {
                       </div>
                     ))}
                   </div>
-                  <div className="feature-actions" style={{ marginTop: '1.35rem' }}>
+                  <div className="feature-actions">
                     <a href={`#/work/${hue.slug}`} className="btn btn-secondary">
                       Read case study
                       <ArrowUpRight size={15} />
                     </a>
                     <a href="#/gantry" className="btn btn-accent">
-                      Operate in Gantry
+                      Open Gantry Bay
                     </a>
                   </div>
                 </div>
               </div>
 
-              <div
-                className="feature-media"
-                style={{
-                  minHeight: '410px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: 'clamp(1rem, 2.2vw, 1.85rem)',
-                  background:
-                    'radial-gradient(circle at 50% 45%, rgba(146, 196, 226, 0.1), transparent 68%), #0c0f14',
-                }}
-              >
+              <div className="feature-media is-studio">
                 <div className="compare-grid-bg" aria-hidden="true" />
                 <img
                   className="zoomable"
@@ -203,7 +192,7 @@ export function HomeView() {
                       <OrgLogo id={slugToOrgId(fsae.slug)} size={15} />
                       <span>{fsae.organization} · {fsae.dates}</span>
                     </div>
-                    <h3 className="feature-title" style={{ fontSize: 'clamp(1.45rem, 2.2vw, 1.9rem)' }}>
+                    <h3 className="feature-title">
                       {fsae.title}
                     </h3>
                     <p className="feature-summary">{fsae.summary}</p>
@@ -217,7 +206,7 @@ export function HomeView() {
                         </div>
                       ))}
                     </div>
-                    <div className="feature-actions" style={{ marginTop: '1.25rem' }}>
+                    <div className="feature-actions">
                       <a href={`#/work/${fsae.slug}`} className="btn btn-secondary">
                         Read case study
                         <ArrowUpRight size={15} />
@@ -237,7 +226,7 @@ export function HomeView() {
                       <OrgLogo id={slugToOrgId(cnc.slug)} size={15} />
                       <span>{cnc.organization} · {cnc.dates}</span>
                     </div>
-                    <h3 className="feature-title" style={{ fontSize: 'clamp(1.4rem, 2vw, 1.75rem)' }}>
+                    <h3 className="feature-title">
                       {cnc.title}
                     </h3>
                     <p className="feature-summary">{cnc.summary}</p>
@@ -251,7 +240,7 @@ export function HomeView() {
                         </div>
                       ))}
                     </div>
-                    <div className="feature-actions" style={{ marginTop: '1.25rem' }}>
+                    <div className="feature-actions">
                       <a href={`#/work/${cnc.slug}`} className="btn btn-secondary">
                         Read case study
                         <ArrowUpRight size={15} />
@@ -274,7 +263,7 @@ export function HomeView() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
               <p className="section-sub">
-                Drop any cube on the Target Plinth to inspect a project, launch the Thermal PID Tuner, or stack cubes to unlock personal vault tiles.
+                Drop a cube on the Target Plinth to inspect a project, stack cubes to unlock the personal vault, or load Neuralink to launch the Thermal PID Tuner.
               </p>
               <a href="#/gantry" className="btn btn-secondary">
                 Full-screen bay
@@ -293,7 +282,7 @@ export function HomeView() {
           <div className="section-header">
             <h2 className="section-title display">Experience</h2>
             <p className="section-sub">
-              Four co-op terms across brain interfaces, consulting product development, automotive launch, and automated manufacturing.
+              Four co-op terms across brain interfaces, product consulting, automotive launch, and automated manufacturing.
             </p>
           </div>
 
@@ -311,7 +300,11 @@ export function HomeView() {
                 <span className="exp-date">{exp.dates}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', minWidth: 0 }}>
                   <span className="org-logo-tile">
-                    <OrgLogo id={slugToOrgId(exp.slug)} size={20} />
+                    <OrgLogo
+                      id={slugToOrgId(exp.slug)}
+                      size={exp.slug === 'neuralink' ? 22 : 30}
+                      fillTile
+                    />
                   </span>
                   <div style={{ minWidth: 0 }}>
                     <div className="exp-company">{exp.organization}</div>
@@ -408,7 +401,7 @@ export function HomeView() {
                 Through Formula Electric and co-op terms at Neuralink, Inertia Product Development, Toyota, and North Star, I have worked across thermal validation, medical device mechanisms, automotive pilot lines, and high-throughput manufacturing.
               </p>
               <p>
-                Outside engineering, I spend time around motorsport, basketball, waterskiing, and digital and 35mm film photography.
+                Outside engineering, I follow motorsport, play basketball, slalom waterski, and shoot digital and 35mm film.
               </p>
 
               <div className="about-signature">
@@ -445,7 +438,7 @@ export function HomeView() {
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-left">
-            <img src="./media/brand/signature.png" alt="LO monogram" />
+            <img src="./media/brand/signature.png" alt="" aria-hidden="true" />
             <span style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
               Lukas Othen · Waterloo, ON · 2026
             </span>
@@ -456,7 +449,12 @@ export function HomeView() {
               {copiedEmail ? <Check size={15} color="#68b88e" /> : <Copy size={15} />}
               {copiedEmail ? 'Copied email' : 'lothen@uwaterloo.ca'}
             </button>
-            <a href="mailto:lothen@uwaterloo.ca" className="btn btn-ghost" aria-label="Send email">
+            <a
+              href="mailto:lothen@uwaterloo.ca"
+              className="btn btn-secondary"
+              style={{ width: '44px', padding: 0 }}
+              aria-label="Send email"
+            >
               <Mail size={16} />
             </a>
             <a

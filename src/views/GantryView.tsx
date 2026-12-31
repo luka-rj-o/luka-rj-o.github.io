@@ -18,15 +18,8 @@ export function GantryView() {
         <div>
           <button
             type="button"
-            className="btn-ghost"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: 0,
-              marginBottom: '0.65rem',
-              fontSize: '0.88rem',
-            }}
+            className="btn-ghost back-link"
+            style={{ marginBottom: '0.65rem' }}
             onClick={() => navigate('#/')}
           >
             <ArrowLeft size={15} />
@@ -36,7 +29,7 @@ export function GantryView() {
             Hue-Dini V3 Gantry Bay
           </h1>
           <p style={{ margin: '0.5rem 0 0', color: 'var(--ink-secondary)', maxWidth: '62ch', fontSize: '0.98rem' }}>
-            Pick any logoed cube to weigh it with the carriage load cell, then drop it on the raised Target Plinth to inspect its project, open the Arcade Thermal PID Tuner, or stack higher to unlock personal vault tiles.
+            Pick any cube to weigh it with the carriage load cell, then drop it on the Target Plinth to inspect a project or stack cubes to unlock the personal vault. Load the Neuralink cube to launch the Thermal PID Tuner.
           </p>
         </div>
       </div>

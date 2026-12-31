@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FileText, Flame } from 'lucide-react';
 import { CASE_STUDIES, getCaseStudy } from '../data/projects';
 import { CompareSlider } from '../components/CompareSlider';
 import { CadCarousel } from '../components/CadCarousel';
@@ -7,7 +7,11 @@ import { HueDini3DViewer } from '../components/HueDini3DViewer';
 import { SlideDeckViewer } from '../components/SlideDeckViewer';
 import { OrgLogo, slugToOrgId } from '../components/OrgLogo';
 import { LightboxModal } from '../components/LightboxModal';
+import { MiniGamesModal } from '../gantry/MiniGamesModal';
+import { MiniGameId } from '../gantry/types';
 import { navigate } from '../router';
+
+const STORAGE_GAMES = 'lukasothen_gantry_games_v1';
 
 interface CaseStudyViewProps {
   slug: string;
@@ -16,6 +20,34 @@ interface CaseStudyViewProps {
 export function CaseStudyView({ slug }: CaseStudyViewProps) {
   const study = getCaseStudy(slug);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string; caption?: string } | null>(null);
+  const [pidOpen, setPidOpen] = useState(false);
+  const [completedGames, setCompletedGames] = useState<MiniGameId[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_GAMES);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed.filter((x) => x === 'thermal-pid') as MiniGameId[];
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return [];
+  });
+
+  const handleCompleteGame = (id: MiniGameId) => {
+    setCompletedGames((prev) => {
+      if (prev.includes(id)) return prev;
+      const next = [...prev, id];
+      try {
+        localStorage.setItem(STORAGE_GAMES, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   if (!study) {
     return (
@@ -42,15 +74,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
         <aside className="case-rail">
           <button
             type="button"
-            className="btn-ghost"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: 0,
-              width: 'fit-content',
-              fontSize: '0.88rem',
-            }}
+            className="btn-ghost back-link"
             onClick={() => navigate('#/')}
           >
             <ArrowLeft size={15} />
@@ -59,8 +83,12 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
 
           <div>
             <div className="case-meta-line" style={{ marginBottom: '0.55rem', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-              <span className="org-logo-tile" style={{ width: '28px', height: '28px' }}>
-                <OrgLogo id={slugToOrgId(study.slug)} size={16} />
+              <span className="org-logo-tile" style={{ width: '32px', height: '32px' }}>
+                <OrgLogo
+                  id={slugToOrgId(study.slug)}
+                  size={study.slug === 'neuralink' || study.slug === 'fsae-uprights' ? 17 : 24}
+                  fillTile
+                />
               </span>
               <span>{study.organization} · {study.dates}</span>
             </div>
@@ -141,7 +169,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                 playsInline
                 style={{ width: '100%', display: 'block', backgroundColor: '#0c0e12' }}
               />
-            ) : study.slug === 'hue-dini' ? (
+            ) : study.heroStudio ? (
               <div
                 style={{
                   position: 'relative',
@@ -194,7 +222,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                           muted
                           loop
                           playsInline
-                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', backgroundColor: '#0c0e12' }}
+                          style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', backgroundColor: '#0c0e12' }}
                         />
                       </div>
                       <figcaption className="gallery-caption">{vid.caption}</figcaption>
@@ -207,6 +235,22 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                   <HueDini3DViewer />
                 </div>
               )}
+              {sec.interactivePid && (
+                <div className="pid-callout">
+                  <div>
+                    <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--accent)', marginBottom: '0.2rem' }}>
+                      Interactive Thermal Loop
+                    </div>
+                    <div style={{ fontSize: '0.94rem', color: 'var(--ink-secondary)' }}>
+                      Tune Kp, Ki, Kd, and TIM interface inside the 3-stage chamber PID simulation.
+                    </div>
+                  </div>
+                  <button type="button" className="btn btn-accent" onClick={() => setPidOpen(true)}>
+                    <Flame size={15} />
+                    <span>Launch Thermal PID Tuner</span>
+                  </button>
+                </div>
+              )}
               {sec.cadCarousel && sec.cadCarousel.length > 0 && (
                 <div style={{ marginTop: '1.25rem' }}>
                   <CadCarousel
@@ -215,14 +259,28 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                   />
                 </div>
               )}
+              {sec.cadCarousels && sec.cadCarousels.length > 0 && (
+                <div style={{ display: 'grid', gap: '1.25rem', marginTop: '1.25rem' }}>
+                  {sec.cadCarousels.map((car, cIdx) => (
+                    <CadCarousel
+                      key={car.title ?? cIdx}
+                      title={car.title}
+                      slides={car.slides}
+                      onZoom={(slide) => setLightbox({ src: slide.src, alt: slide.alt, caption: slide.caption })}
+                    />
+                  ))}
+                </div>
+              )}
               {sec.embeddedPdf && (
                 <div style={{ marginTop: '1.25rem' }}>
                   <SlideDeckViewer
                     title={sec.embeddedPdf.title}
                     subtitle={sec.embeddedPdf.subtitle}
                     pdfHref={sec.embeddedPdf.src}
-                    slideCount={19}
-                    slidePrefix="./media/huedini/symposium/slide-"
+                    slideCount={sec.embeddedPdf.pageCount}
+                    slidePrefix={sec.embeddedPdf.pagePrefix}
+                    itemLabel={sec.embeddedPdf.itemLabel}
+                    portrait={sec.embeddedPdf.portrait}
                     onZoom={(src, caption) => setLightbox({ src, alt: caption, caption })}
                   />
                 </div>
@@ -233,7 +291,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                     <button
                       key={item.src}
                       type="button"
-                      className={`gallery-card${item.wide ? ' is-wide' : ''}${item.contain ? ' is-contain' : ''}`}
+                      className={`gallery-card${item.wide ? ' is-wide' : ''}${item.contain ? ' is-contain' : ''}${item.lightBg ? ' is-light' : ''}`}
                       onClick={() => setLightbox({ src: item.src, alt: item.alt, caption: item.caption })}
                     >
                       <div className="gallery-card-frame">
@@ -286,6 +344,14 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
           alt={lightbox.alt}
           caption={lightbox.caption}
           onClose={() => setLightbox(null)}
+        />
+      )}
+      {pidOpen && (
+        <MiniGamesModal
+          initialGame="thermal-pid"
+          completed={completedGames}
+          onComplete={handleCompleteGame}
+          onClose={() => setPidOpen(false)}
         />
       )}
     </main>

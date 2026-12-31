@@ -40,7 +40,7 @@ export function SecretModal({ secret, onClose }: SecretModalProps) {
       onClick={onClose}
     >
       <div className="modal-panel" style={{ width: 'min(740px, 100%)' }} onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="modal-close" aria-label="Close secret note" onClick={onClose}>
+        <button type="button" className="modal-close" aria-label="Close vault item" onClick={onClose}>
           <X size={18} />
         </button>
 

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
-  CheckCircle2,
   Gamepad2,
   Home,
-  Layers,
   Lock,
   RotateCcw,
   Sparkles,
@@ -52,7 +50,6 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
   const [activeBlockId, setActiveBlockId] = useState<BlockId>('HUE');
   const [stackCount, setStackCount] = useState(0);
   const [stackMass, setStackMass] = useState(0);
-  const [wireframe, setWireframe] = useState(false);
   const [muted, setMuted] = useState(false);
   const [toast, setToast] = useState<{ text: string; kind: 'info' | 'secret' } | null>(null);
   const [unlocked, setUnlocked] = useState<string[]>(() => [...sessionUnlocked]);
@@ -230,14 +227,6 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
     handleCanvasClick(stateRef.current, mm.x, mm.y);
   };
 
-  const toggleWireframe = () => {
-    setWireframe((w) => {
-      const next = !w;
-      stateRef.current.wireframe = next;
-      return next;
-    });
-  };
-
   const toggleMute = () => {
     setMuted((m) => {
       const next = !m;
@@ -247,7 +236,6 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
   };
 
   const spec = BLOCK_SPECS[activeBlockId];
-  const pidCleared = completedGames.includes('thermal-pid');
   const displayLoad = coords.loadG > 0 ? coords.loadG : stackMass;
 
   return (
@@ -265,24 +253,6 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
             </div>
 
             <div className="gantry-toolbar">
-              <button
-                type="button"
-                className="gantry-icon-btn"
-                onClick={() => setOpenGame('thermal-pid')}
-                title="Open Arcade Thermal PID Tuner"
-              >
-                {pidCleared ? <CheckCircle2 size={13} color="#68b88e" /> : <Gamepad2 size={13} />}
-                PID Tuner
-              </button>
-              <button
-                type="button"
-                className={`gantry-icon-btn${wireframe ? ' is-active' : ''}`}
-                onClick={toggleWireframe}
-                title="Toggle CAD Wireframe view"
-              >
-                <Layers size={13} />
-                CAD
-              </button>
               <button
                 type="button"
                 className="gantry-icon-btn"
@@ -402,6 +372,7 @@ export function GantryPlayground({ compact = false }: GantryPlaygroundProps) {
                     type="button"
                     className={`vault-tile${isOpen ? ' is-unlocked' : ''}`}
                     disabled={!isOpen}
+                    title={tile.id === 'nema-tada' ? 'Stack HUE+NLK or FSAE+CNC' : undefined}
                     onClick={() => {
                       if (tile.action === 'nema-tada') {
                         gantryAudio.playNemaTaDa();

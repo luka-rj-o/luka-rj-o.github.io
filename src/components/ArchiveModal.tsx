@@ -37,12 +37,13 @@ export function ArchiveModal({ project, onClose }: ArchiveModalProps) {
         </p>
 
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: project.images.length > 1 ? 'repeat(auto-fit, minmax(220px, 1fr))' : '1fr',
-            gap: '0.85rem',
-            marginBottom: '1.35rem',
-          }}
+          className={
+            project.images.length === 3
+              ? 'archive-modal-grid is-three'
+              : project.images.length > 1
+                ? 'archive-modal-grid is-two'
+                : 'archive-modal-grid'
+          }
         >
           {project.images.map((img) => (
             <figure

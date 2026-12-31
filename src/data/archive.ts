@@ -15,7 +15,7 @@ export interface ArchiveProject {
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
     id: 'lego-mount',
-    title: 'Open Source LEGO AMG Petronas Mount',
+    title: 'Open-Source LEGO AMG Petronas Mount',
     subtitle: 'Topology optimization for affordable 3D-printed display hardware',
     tags: ['Topology Optimization', 'SolidWorks', 'FEA', 'FDM / SLA'],
     thumb: './media/archive/lego/lego_05.webp',
@@ -52,8 +52,8 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   },
   {
     id: 'ramulus',
-    title: 'Topology Optimized Ramulus',
-    subtitle: 'Organic heat-lamp-safe enclosure branch for a pet gecko',
+    title: 'Topology-Optimized Ramulus',
+    subtitle: 'Heat-resistant organic branch for a gecko terrarium',
     tags: ['Topology Optimization', 'ASA Printing', 'Prototyping'],
     thumb: './media/archive/ramulus/ramulus_08.webp',
     thumbAlt: 'White FDM-printed topology-optimized ASA branch held in hand',
@@ -95,7 +95,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     summary:
       'Inspired by Camden Bowen\'s hardware-store 2-stroke build, I redesigned the crankcase for 3-axis CNC milling and refined the crankshaft, piston, and cylinder head to tighten tolerances and sealing.',
     details: [
-      'Re-architected the crankcase split and tool access paths specifically for 3-axis CNC setups.',
+      'Redesigned the crankcase split and tool access paths specifically for 3-axis CNC setups.',
       'Refined piston, crankshaft, and head interfaces to improve concentricity and compression sealing.',
       'Produced cutaway CAD documentation to evaluate internal clearances and assembly sequence.',
     ],

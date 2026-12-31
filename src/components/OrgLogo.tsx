@@ -24,11 +24,12 @@ export function slugToOrgId(slug: string): OrgId {
 interface OrgLogoProps {
   id: OrgId;
   size?: number;
+  fillTile?: boolean;
   className?: string;
 }
 
 /** Authentic simplified brand marks faithful to each organization's real identity. */
-export function OrgLogo({ id, size = 22, className }: OrgLogoProps) {
+export function OrgLogo({ id, size = 22, fillTile = false, className }: OrgLogoProps) {
   const s = size;
 
   if (id === 'NLK') {
@@ -101,12 +102,20 @@ export function OrgLogo({ id, size = 22, className }: OrgLogoProps) {
   }
 
   if (id === 'INR') {
-    // Faithful Inertia PD emblem: deep indigo square, upright bold 'i' stem with golden-yellow dot
+    // Faithful Inertia PD emblem: deep indigo field, upright bold 'i' stem with golden-yellow dot
     return (
-      <svg width={s} height={s} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" style={{ flexShrink: 0 }}>
-        <rect x="2" y="2" width="20" height="20" rx="4" fill="#1b1054" stroke="rgba(255,255,255,0.16)" strokeWidth="0.75" />
-        <circle cx="12" cy="6.6" r="2.1" fill="#ffc20e" />
-        <rect x="10.1" y="10.5" width="3.8" height="9.4" rx="0.2" fill="#ffffff" />
+      <svg
+        width={fillTile ? '100%' : s}
+        height={fillTile ? '100%' : s}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+        style={{ flexShrink: 0, display: 'block' }}
+      >
+        <rect x="0" y="0" width="24" height="24" rx={fillTile ? 0 : 4} fill="#1b1054" />
+        <circle cx="12" cy="6.2" r="2.35" fill="#ffc20e" />
+        <rect x="9.85" y="10.4" width="4.3" height="10.2" rx="0.2" fill="#ffffff" />
       </svg>
     );
   }
@@ -116,24 +125,40 @@ export function OrgLogo({ id, size = 22, className }: OrgLogoProps) {
     const tmmcPath =
       'M 9.85 4.65 H 6.2 C 4.1 4.65 3.65 5.4 3.55 7.4 L 3.2 19.3 C 3.15 21.3 4.1 22.2 6.0 22.2 H 8.4 L 12 8.6 L 15.6 22.2 H 18.0 C 19.9 22.2 20.85 21.3 20.8 19.3 L 20.45 7.4 C 20.35 5.4 19.9 4.65 17.8 4.65 H 14.15 L 14.82 6.75 H 17.4 C 18.15 6.75 18.35 7.1 18.4 7.9 L 18.7 19.1 C 18.72 19.95 18.35 20.2 17.9 20.0 L 12 1.4 L 6.1 20.0 C 5.65 20.2 5.28 19.95 5.3 19.1 L 5.6 7.9 C 5.65 7.1 5.85 6.75 6.6 6.75 H 9.18 Z';
     return (
-      <svg width={s} height={s} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" style={{ flexShrink: 0 }}>
+      <svg
+        width={fillTile ? Math.round(s * 0.9) : s}
+        height={s}
+        viewBox="2.5 1 19 21.6"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+        style={{ flexShrink: 0, display: 'block' }}
+      >
         <path d={tmmcPath} fill="#e51529" />
       </svg>
     );
   }
 
   if (id === 'NSWD') {
-    // Faithful North Star Windows & Doors emblem: deep-navy square + sharp 8-point compass star
+    // Faithful North Star Windows & Doors emblem: deep-navy field + sharp 8-point compass star
     return (
-      <svg width={s} height={s} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" style={{ flexShrink: 0 }}>
-        <rect x="2" y="2" width="20" height="20" rx="2.5" fill="#14365d" stroke="rgba(255,255,255,0.2)" strokeWidth={0.8} />
+      <svg
+        width={fillTile ? '100%' : s}
+        height={fillTile ? '100%' : s}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+        style={{ flexShrink: 0, display: 'block' }}
+      >
+        <rect x="0" y="0" width="24" height="24" rx={fillTile ? 0 : 3} fill="#14365d" />
         {/* 4 shorter diagonal rays */}
-        <polygon points="12,12 10.8,10.8 7.2,7.2 12,10.4" fill="#ffffff" fillOpacity="0.9" />
-        <polygon points="12,12 13.2,10.8 16.8,7.2 13.6,12" fill="#ffffff" fillOpacity="0.9" />
-        <polygon points="12,12 13.2,13.2 16.8,16.8 12,13.6" fill="#ffffff" fillOpacity="0.9" />
-        <polygon points="12,12 10.8,13.2 7.2,16.8 10.4,12" fill="#ffffff" fillOpacity="0.9" />
+        <polygon points="12,12 10.6,10.6 6.6,6.6 12,10.2" fill="#ffffff" fillOpacity="0.92" />
+        <polygon points="12,12 13.4,10.6 17.4,6.6 13.8,12" fill="#ffffff" fillOpacity="0.92" />
+        <polygon points="12,12 13.4,13.4 17.4,17.4 12,13.8" fill="#ffffff" fillOpacity="0.92" />
+        <polygon points="12,12 10.6,13.4 6.6,17.4 10.2,12" fill="#ffffff" fillOpacity="0.92" />
         {/* 4 long slender cardinal rays */}
-        <polygon points="12,3.4 13.4,10.6 20.6,12 13.4,13.4 12,20.6 10.6,13.4 3.4,12 10.6,10.6" fill="#ffffff" />
+        <polygon points="12,2.2 13.55,10.45 21.8,12 13.55,13.55 12,21.8 10.45,13.55 2.2,12 10.45,10.45" fill="#ffffff" />
       </svg>
     );
   }
