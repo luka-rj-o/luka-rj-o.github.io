@@ -209,8 +209,8 @@ export const CASE_STUDIES: CaseStudy[] = [
           },
           {
             src: './media/neuralink/highres/mosfet-scope.jpg',
-            alt: 'Siglent oscilloscope showing aligned 50 Hz MOSFET command and switched output PWM pulses',
-            caption: 'Siglent oscilloscope capture validating 50 Hz MOSFET command-to-output pulse alignment (ΔX = 0.0 s) for accurate implant power estimation.',
+            alt: 'Oscilloscope test showing aligned MOSFET command and output PWM pulses',
+            caption: 'Oscilloscope test validating MOSFET command and output pulse alignment for accurate implant power estimation.',
             portrait: true,
           },
           {
