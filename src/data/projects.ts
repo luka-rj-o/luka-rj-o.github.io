@@ -173,7 +173,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Test Rig Architecture & DAQ Plan',
         paragraphs: [
           'Before assembling the chamber hardware, I mapped out an early proof-of-concept DAQ and control loop around a Beelink Linux mini-PC. A LabJack T8 logs three Type-K thermocouples (TC1 to TC3) and drives a solid-state relay (SSR) via PID to regulate 5V heater power on a mock implant.',
-          'Inside the oven, a Zaber rotary stage rotates the test article beneath dual USB FLIR Lepton IR cameras (top and side views) so every run captures full 360° surface profiles alongside internal thermocouple readings.',
+          'Inside the oven, a Zaber rotary stage rotates the test article beneath dual USB FLIR Boson 320 IR cameras (top and side views) so every run captures full 360° surface profiles alongside internal thermocouple readings.',
         ],
         gallery: [
           {
@@ -204,7 +204,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           {
             src: './media/neuralink/chamber-rig.webp',
             alt: 'Interior optical frame holding mock implant, Zaber rotary stage, dual IR cameras, and matte baffles',
-            caption: 'Interior optical frame holding the mock implant, Zaber rotary stage, dual FLIR IR cameras, and matte baffles.',
+            caption: 'Interior optical frame holding the mock implant, Zaber rotary stage, dual FLIR Boson 320 IR cameras, and matte baffles.',
             portrait: true,
           },
           {
@@ -242,9 +242,9 @@ export const CASE_STUDIES: CaseStudy[] = [
           },
           {
             src: './media/neuralink/thermal-grid-1.webp',
-            alt: '360-degree top and side FLIR Lepton IR captures at 0, 90, 180, and 270 degrees',
+            alt: '360-degree top and side FLIR Boson 320 IR captures at 0, 90, 180, and 270 degrees',
             label: '360° FLIR IR Captures',
-            caption: 'Automated 360° FLIR Lepton top and side IR captures indexed across rotary stage angles.',
+            caption: 'Automated 360° FLIR Boson 320 top and side IR captures indexed across rotary stage angles.',
             lightBg: true,
           },
         ],
