@@ -85,14 +85,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: 'etched',
     category: 'experience',
     upcoming: true,
-    title: 'Thermal & Mechanical Engineering Placement',
+    title: 'Next-Gen Cooling Loop Design',
     shortTitle: 'Etched',
-    role: 'Thermal / Mechanical Engineering Intern',
+    role: 'Thermal / Mechanical Intern',
     organization: 'Etched',
-    dates: 'Upcoming',
-    location: 'Incoming Intern',
+    dates: 'Jan - Apr 2027',
+    location: 'San Jose, CA',
     summary:
-      'Upcoming thermal and mechanical engineering placement at Etched. Project details and hardware highlights will be added following the term.',
+      'Project details coming soon.',
     heroImage: '',
     heroAlt: 'Etched upcoming placement',
     metrics: [
@@ -104,10 +104,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     sections: [
       {
         id: 'overview',
-        heading: 'Upcoming Placement',
+        heading: 'Designing Better Thermal Management Solutions',
         paragraphs: [
-          'Joining Etched as a Thermal / Mechanical Engineering Intern for an upcoming co-op term.',
-          'Project details, thermal analysis, and cleared hardware work will be added here after the placement.',
+          'Excited to be joining Etched as a Thermal / Mechanical Intern starting in Jan 2027!'
         ],
       },
     ],
@@ -172,14 +171,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         stepLabel: '02 · System Design',
         heading: 'Test Rig Architecture & DAQ Plan',
         paragraphs: [
-          'Before assembling the chamber hardware, I mapped out an early proof-of-concept DAQ and control loop around a Beelink Linux mini-PC. A LabJack T8 logs three Type-K thermocouples (TC1 to TC3) and drives a solid-state relay (SSR) via PID to regulate 5V heater power on a mock implant.',
+          'Before assembling the chamber hardware, I mapped out an early proof-of-concept DAQ and control loop around a Beelink Linux mini-PC. A LabJack T8 logs three Type-K thermocouples (TC1 to TC3) with expansion capacity for up to eight TCs, and drives a solid-state relay (SSR) via PID to regulate 5V heater power on a development implant.',
           'Inside the oven, a Zaber rotary stage rotates the test article beneath dual USB FLIR Boson 320 IR cameras (top and side views) so every run captures full 360° surface profiles alongside internal thermocouple readings.',
         ],
         gallery: [
           {
             src: './media/neuralink/highres/thermal-diagram.png',
             alt: 'Early proof-of-concept thermal DAQ and PID control schematic showing Beelink, LabJack T8, SSR, thermocouples, oven, rotary stage, and dual IR cameras',
-            caption: 'Thermal DAQ and control schematic: Beelink host, LabJack T8, PID-driven SSR heater loop, Zaber rotary stage, and dual FLIR IR cameras.',
+            caption: 'Control schematic: Beelink host, LabJack DAQ, SSR heater loop, Zaber stage, and dual FLIR IR cameras.',
             wide: true,
             contain: true,
           },
@@ -190,7 +189,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         stepLabel: '03 · Implementation',
         heading: 'Hardware Build & Live PID Control',
         paragraphs: [
-          'With the schematic locked, I integrated the benchtop environmental chamber with a side-mounted DAQ and control enclosure, machined and assembled the interior extrusion frame holding the rotary stage and dual IR cameras, and deployed a web UI on the Beelink host for live PID tuning and camera monitoring.',
+          'With the schematic locked, I integrated the benchtop environmental chamber with a side-mounted DAQ and control enclosure, machined and assembled the interior extrusion frame holding the rotary stage and dual IR cameras, and deployed a web UI on the Beelink host for live PID tuning and camera monitoring. Integrating everything with a web UI allowed for quick, semi-autonomous iteration on implant hardware permutations, allowing development to proceed quickly.',
           'On the hardware side, I switched from an SSR to a MOSFET switching stage to enable higher PWM clock speeds and a more responsive control loop at lower duty cycles. Oscilloscope validation confirmed clean alignment between command and switched output pulses, letting us gauge implant power dissipation accurately.',
         ],
         galleryColumns: 3,
@@ -255,7 +254,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Refining Test Fidelity & Model Correlation',
         paragraphs: [
           'Early runs exposed radiative reflections off bare metal and uneven surface emissivity. To tighten repeatability, I built a dedicated sample pre-processing and airbrushing station for uniform high-emissivity matte coatings, lined the reflective oven walls with matte-black baffles, added base thermal insulation, and refined chamber stability.',
-          'Across 15 hardware test permutations (materials, TIMs, and geometries), these upgrades helped calibrate COMSOL boundary conditions within 0.2 °C of measured peak and trough temperatures.',
+          'Across 15 hardware test permutations (materials, TIMs, and geometries), these upgrades helped calibrate COMSOL boundary conditions within 0.2 °C of measured peak and trough temperatures and gather real data on hard to simulate effects like TIM deformation and epoxy voids.',
         ],
         gallery: [
           {
@@ -264,6 +263,18 @@ export const CASE_STUDIES: CaseStudy[] = [
             caption: 'Sample pre-processing and airbrushing station used to apply uniform high-emissivity matte coatings to test articles before chamber runs.',
             wide: true,
           },
+        ],
+      },
+      {
+        id: 'next steps',
+        stepLabel: '06 · Future Improvements & Next Steps',
+        heading: 'What I\'d Do If I Had Four More Months',
+        paragraphs: [
+          'Although I\'m very proud of what I was able to accomplish in only two months of work, this project was still ripe with opportunities for further improvement.',
+          'Given more time, the biggest change I would make is modifying how power dissipation inside the implant was simulated. Using an external controller for resistive heating was a deliberate trade-off to keep mechanical development moving before PCBA prototypes were ready. However, that simplifying assumption clouds the thermal budget by omitting wireless charging losses, such as hysteresis and eddy currents, which occur during the implant\'s primary mode of operation.',
+          'To prepare for a more accurate test, production charging coils were staged on the test apparatus ahead of the electrical engineering push for PCBAs and board-to-board connections, paving the way for firmware-controlled dissipation directly on the implant.',
+          'A second foundational change would be replacing the air phantom with a tuned saline gel phantom. This is the approach Neuralink\'s California site uses for its FDA-approved thermal testing, since a tissue-mimicking gel captures real-world thermal behavior far better than air, though at this stage, implants are already hermetically sealed. In development testing, we traded that accuracy for ease of use. Swapping to air made setup faster, cleaner, and far easier to access while iterating quickly on hardware.',
+          'Rather than treating speed and fidelity as an all-or-nothing choice, I would aim to bridge the two. Mechanically, that could mean packaging the tuned gel inside modular, sealed cartridges or a quick-release split fixture with compliant contact surfaces, allowing rapid implant swaps without re-pouring gel, recalibrating, or making a mess of the bench. Pairing that hardware with a two-tier workflow, fast air runs for day-to-day screening, tied to periodic gel checkpoints via an empirical air-to-gel correlation, would keep development moving quickly without letting thermal assumptions drift too far from reality.'
         ],
       },
     ],
@@ -293,7 +304,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Overview',
         paragraphs: [
           'HUE-DINI V3 is a desktop 4-DOF cantilevered Cartesian gantry built for ME 380 (Mechanical Engineering Design Workshop), where it won Best ME 380 Project as voted by professors and students. The robot maps its build plate via four ArUco fiducials, locates and classifies cubes with OpenCV HSV vision on a Raspberry Pi Zero W, weighs each cube with a carriage-mounted 1 kg load cell, and stacks up to 3.5 blocks high.',
-          'Orbit the 3D Onshape model below, or launch the interactive HUE-DINI V3 Gantry Bay on this site to weigh cubes, stack them on the Target Plinth, and unlock the personal vault.',
+          'Orbit the 3D Onshape model below, or, if you\'d like a taste of what it was like to see HUE-DINI in action, launch the interactive HUE-DINI V3 Gantry Bay game to weigh cubes, stack them on the Target Plinth, and unlock my vault :)',
         ],
       },
       {
@@ -353,7 +364,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'validation',
         heading: 'Integration, Calibration & Testing',
         paragraphs: [
-          'Over 25 autonomous sorting trials (250 cubes), HUE-DINI exceeded a 95% sort success rate with ±2 mm centroid placement accuracy, <3° rotational drop-off error, and a 20.39 s median cycle time. Total build cost stayed under budget at $257.38 (excluding compute).',
+          'Over 25 autonomous sorting trials (250 cubes), HUE-DINI exceeded a 95% sort success rate with ±0.5 mm centroid placement accuracy, <3° rotational drop-off error, and a 20.39 s median cycle time. Total build cost stayed under budget at $257.38 (excluding compute).',
         ],
         videos: [
           {
@@ -376,7 +387,7 @@ export const CASE_STUDIES: CaseStudy[] = [
             src: './media/huedini/self-test-before.webp',
             alt: 'Overhead vision capture after sort trial labeled T1 AFTER with sorted bins and aluminum target stack',
             label: 'After Sort (Audit)',
-            caption: 'Post-sort audit frame (T1 AFTER) verifying color bins and aluminum cube placement on the Target Plinth.',
+            caption: 'Post-sort audit frame verifying color bins and self-diagnosing a missed cube.',
           },
         ],
         gallery: [
@@ -403,7 +414,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'symposium',
         heading: 'Final Symposium Presentation',
         paragraphs: [
-          'HUE-DINI won Best ME 380 Project at the final symposium. Browse the complete ME 380 Group 8 deck below or open the full PDF directly.',
+          'HUE-DINI won Best ME 380 Project at our final symposium! Feel free to browse our deck below and see how HUE-DINI stacked up against the design goals we set out for ourselves in the beginning of the term.',
         ],
         embeddedPdf: {
           src: './docs/Hue-Dini-Symposium.pdf',
@@ -447,15 +458,15 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Overview',
         paragraphs: [
           'As part of the University of Waterloo Formula Electric suspension sub-team, I redesigned our 2026 front and rear outboard packages to increase contact-patch stiffness, cut unsprung mass, and improve assembly reliability.',
-          'The previous-generation vehicle took 1st place at Formula Hybrid + Electric 2025; for 2026 we paired empirical track data with thermal-structural FEA and topology optimization.',
+          'The previous-generation vehicle took 1st place at Formula Hybrid + Electric 2025; for 2026 I paired empirical thermal data with thermal-structural FEA and topology optimization to guide design changes and better justify my choices to judges.',
         ],
       },
       {
         id: 'thermal-fea',
         heading: 'Outboard CAD, Thermal Study & Structural FEA',
         paragraphs: [
-          'Brake rotor heating softens aluminum alloys during endurance runs. I applied peak-hold thermochromic stickers during vehicle testing sessions to measure real operating temperatures, then ran inverse thermal modeling in Abaqus CAE and structural FEA in Ansys Mechanical.',
-          'Adjusting local 7075-T6 yield properties for thermal softening (up to a 14% reduction in hotter zones) kept structural safety margins realistic while removing unnecessary material in low-stress pockets.',
+          'High heat fluxes from brake rotors can soften aluminum alloys during endurance races. To study the severity of these fluxes, I applied peak-hold thermochromic stickers during vehicle testing sessions to measure real operating temperatures, then excecuted an inverse thermal study in Abaqus CAE and performed structural FEA in Ansys Mechanical.',
+          'Adjusting local 7075-T6 yield properties for thermal softening (up to ~14% reduction in yeild strength in hotter zones at 99°C) kept structural safety margins realistic while removing unnecessary material in low-stress pockets.',
         ],
         bullets: [
           'Cumulative mass reduced by 29.1% across generations while preserving stiffness and factor-of-safety targets.',
@@ -517,8 +528,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'clevises',
         heading: 'Topology-Optimized Rear Camber Clevises',
         paragraphs: [
-          'I split our previously interchangeable front and rear clevises into a dedicated rear-only design optimized for axial loads. A custom MATLAB tool converted suspension linkage loads into clevis forces by inclination angle to set clean FEA boundary conditions.',
-          'After running a stiffness-to-mass topology optimization study, I post-processed the geometry for 3-axis manual machinability, cutting mass by 24.1% (46.14 g down to 35.01 g).',
+          'To squeeze out every last gram of weight savings for the 2026 car, I split our previously interchangeable front and rear clevises into a dedicated rear-only design optimized for the rear control arm geometry\'s primarily axial loads. A custom MATLAB tool transformed suspension linkage loads into clevis forces by inclination angle to set clean FEA boundary conditions.',
+          'After running a stiffness-to-mass topology optimization study, I manually post-processed the geometry to prioritize 3-axis manual machinability, cutting mass by 24.1% (46.14 g down to 35.01 g).',
         ],
         cadCarousel: [
           {
@@ -539,7 +550,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'drawings',
         heading: 'Released Drawings & Technical Report',
         paragraphs: [
-          'Browse the full 26-page thermal and structural analysis report (2B work term report) below, alongside the released manufacturing drawings for the front right upright, rear right upright, and rear right outboard assembly.',
+          'Interested in more of the nitty-gritty? The full 26-page thermal and structural analysis report (2B work term report) is available below, alongside the released manufacturing drawings for the front right upright, rear right upright, and rear right outboard assembly.',
         ],
         embeddedPdf: {
           src: './docs/fsae/thermal-structural-upright-report.pdf',
@@ -600,14 +611,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'overview',
         heading: 'Overview',
         paragraphs: [
-          'This build repurposes extrusion and hardware from a discarded 3D printer into a high-stiffness desktop mill aimed at cutting aluminum brackets and engineering plastics in-house.',
-          'Before selecting hardware, I built a MATLAB cutting-force and NEMA 17 torque calculator, then sized the linear rails, TR8 leadscrews, and gantry braces against structural deflection targets.',
+          'This build was an interesting challenge in repurposing extrusions and hardware from an old discarded 3D printer into a high-stiffness desktop mill aimed at cutting aluminum brackets and engineering plastics in-house.',
+          'Before selecting hardware, I built a MATLAB-based cutting-force and NEMA 17 torque calculator to determine if the salvaged motors could handle the torque requirements of cutting aluminum. From there, I sized the linear rails, TR8 leadscrews, and gantry braces against structural deflection targets.',
         ],
         gallery: [
           {
             src: './media/cnc/highres/cnc-cad-render.jpg',
             alt: 'Photorealistic CAD render of the desktop CNC mill with linear rails, truss X-axis gantry, and 0.8 kW spindle',
-            caption: 'Full SolidWorks CAD assembly render showing the aluminum extrusion frame, linear rails, truss gantry brace, and 0.8 kW air-cooled spindle.',
+            caption: 'SolidWorks assembly render showing the aluminum extrusion frame, linear rails, truss gantry brace, and air-cooled spindle.',
             wide: true,
             contain: true,
             lightBg: true,
@@ -619,7 +630,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Gantry Mechanics & Custom Electronics',
         paragraphs: [
           'The mechanical structure combines 12 mm linear rails, TR8 leadscrews, and 3D-printed gusset braces around the extruded aluminum skeleton. Dial-indicator load testing verified the FEA deflection estimate to within ±10% at 8 μm/N.',
-          'On the electrical side, I designed, routed, and assembled a custom opto-isolated breakout PCBA (PC817 optocouplers) linking an Arduino running GRBL to DM542 stepper drivers inside a steel enclosure with GX-16 aviation connectors.',
+          'On the electrical side, I designed, routed, and assembled a custom opto-isolated breakout PCBA (PC817 optocouplers) linking an Arduino running GRBL to DM542 stepper drivers inside a steel enclosure with GX-16 aviation connectors. The rationale behind the isolated PCB was to mitigate EMI noise from the spindle, stepper motors, and VFD that would otherwise trip the limit switch circuits. This came based on research of other open-source desktop CNC builds which commonly ran into issues with EMI.',
         ],
         gallery: [
           {
@@ -633,12 +644,12 @@ export const CASE_STUDIES: CaseStudy[] = [
           {
             src: './media/cnc/img_3951.webp',
             alt: 'Internal layout of steel CNC electronics enclosure',
-            caption: 'DM542 stepper drivers, PSU, and GX-16 bulkheads inside the steel enclosure.',
+            caption: 'DM542 stepper drivers, 24V PSU, and GX-16 bulkheads inside the steel control enclosure.',
           },
           {
             src: './media/cnc/highres/cnc-pcb.png',
-            alt: 'Arduino Uno R3 alongside custom Rev A opto-isolated 3-axis CNC breakout board with PC817 optocouplers',
-            caption: 'Arduino Uno R3 alongside the custom Rev A opto-isolated 3-axis CNC breakout board (PC817 optocouplers).',
+            alt: 'Arduino Uno R3 alongside custom opto-isolated 3-axis CNC breakout board with PC817 optocouplers',
+            caption: 'Arduino Uno R3 alongside the custom opto-isolated 3-axis CNC breakout board.',
           },
         ],
       },
@@ -676,28 +687,28 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'overview',
         heading: 'Overview',
         paragraphs: [
-          'At Inertia Product Development, a Toronto consultancy working across medical devices, clean energy, and consumer hardware, I owned mechanical design, structural analysis, and manufacturing release tasks across concurrent client programs.',
+          'At Inertia Product Development, a Toronto-based consultancy working across medical devices, clean energy, and consumer hardware, I owned mechanical design, structural analysis, and manufacturing release tasks across a few concurrent client projects.',
         ],
       },
       {
         id: 'raz-rize',
         heading: 'Raz-Rize Assistive Device (ISO 17966)',
         paragraphs: [
-          'For the Raz-Rize mobility chair, I redesigned structural leg- and back-support subsystems, including an investment-cast 304 stainless steel linear actuator adapter rated for 7200 N static-equivalent shock loading and an adjustable extended leg rest (ELR) assembly.',
-          'Once iterations passed hand calculations and structural FEA under ISO 17966:2016, I completed tolerance stack-ups, released manufacturing drawings, inspected incoming prototypes, and shock-tested the back-support assembly.',
+          'One of my main projects was the Raz-Rize mobility chair, where I redesigned structural leg- and back-support subsystems, including an investment-cast 304 stainless steel linear actuator adapter rated for 7200 N static-equivalent shock loading and an adjustable extended leg rest (ELR) assembly.',
+          'Once iterations passed hand calculations and structural FEA under ISO 17966:2016, I completed tolerance stack-ups, aided in the release process of manufacturing drawings, inspected incoming prototypes, and shock-tested the back-support assembly.',
         ],
         cadCarousel: [
           {
             src: './media/inertia/highres/cast-mount-fea-1.png',
             alt: 'Cast mount FEA von Mises stress plot showing 272.2 MPa peak',
-            label: 'Stress Hotspot (272 MPa)',
-            caption: 'Structural FEA isolating peak stress (272.2 MPa) on the cast 304 SS mount rib under 7200 N load.',
+            label: 'Stress Hotspot',
+            caption: 'Structural FEA isolating peak stress on the cast 304 SS mount rib under 7200 N load.',
             lightBg: true,
           },
           {
             src: './media/inertia/highres/cast-mount-fea-2.png',
             alt: 'Cast mount equivalent strain FEA distribution plot',
-            label: 'Equivalent Strain (ESTRN)',
+            label: 'Equivalent Strain',
             caption: 'Equivalent strain distribution verifying fillet transitions and load paths across the casting.',
             lightBg: true,
           },
@@ -727,9 +738,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         id: 'drawing',
-        heading: 'Released Casting Drawing: DWG 18439',
+        heading: '304 SS Armrest Mount Release Candidate',
         paragraphs: [
-          'Two-sheet ASME Y14.5M / Y14.8 prototype release drawing for the AISI 304 investment-cast left-hand Raz-Rize armrest mount. Browse both sheets below or open the full vector PDF.',
+          'I prepared and modified many release candidate drawings in my time at inertia. Below is an example of a Two-sheet ASME Y14.5M / Y14.8 prototype release drawing for the AISI 304 investment-cast left-hand Raz-Rize armrest mount. Browse both sheets below or open the full vector PDF.',
         ],
         embeddedPdf: {
           src: './docs/inertia/18439-armrest-mount-lh-rize.pdf',
@@ -783,18 +794,18 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'dollies',
         heading: 'DTL-L Material Conveyance Dolly Lightweighting',
         paragraphs: [
-          'Working between assembly and conveyance teams during the 2026 RAV4 launch, I gathered accelerometer and linear distance logs to characterize real floor shock loads on heavy conveyance dollies.',
-          'Combining analytical estimates with structural FEA removed excess steel while holding a 2.4+ factor of safety. The redesigned prototype came out 25.1% lighter and ~19% cheaper ($399k+ cumulative savings across planned procurement), with a 12.9% shorter stopping distance.',
+          'Working between assembly and conveyance teams during the 2026 RAV4 launch, I was tasked with the open-ended R&D project of making TMMC\'s 2,000kg capacity workhorse Direct-to-Line (DTL) dolly series safer, more ergonomic and manufacturable by reducing mass. I began by gathering accelerometer and linear distance logs from the plant floor to characterize real floor shock loads on heavy conveyance dollies.',
+          'Combining analytical estimates with structural FEA allowed me to remove excess steel in the caster brackets and tow structure, and justifying a broad-strokes switch from 3/16" to 1/8" HSS for most stuctural members while holding a 2.4+ factor of safety. The redesigned prototype came out 25.1% lighter and ~19% cheaper ($399k+ projected savings across the planned $2.1M procurement), with a 12.9% shorter stopping distance.',
         ],
         cadCarousels: [
           {
-            title: 'DTL-L Dolly CAD: Before & After',
+            title: 'DTL Dolly CAD: Before & After',
             slides: [
               {
                 src: './media/tmmc/highres/dtl-before.png',
-                alt: 'Baseline DTL-L conveyance dolly CAD model before lightweighting',
+                alt: 'Baseline DTL conveyance dolly CAD model before lightweighting',
                 label: 'Before (Baseline)',
-                caption: 'Baseline DTL-L dolly weldment featuring solid gusseted caster brackets and boxed rails.',
+                caption: 'DTL dolly weldment featuring solid gusseted caster brackets and boxed rails.',
                 lightBg: true,
               },
               {
@@ -843,8 +854,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'airbag',
         heading: 'Safety-Critical Airbag QC Device',
         paragraphs: [
-          'I led the CAD design, electronics spec, soldering, and pre-release chassis testing of a handheld poka-yoke verification tool for the 2026 RAV4 knee-panel airbag. The enclosure integrates microswitches, magnetic proximity sensors, and a radio transmitter tied into lineside PLC / Andon signaling.',
-          'Over its month-long trial, the device caught 100% of seeded installation faults, earning approval for rollout across Cambridge, Woodstock, Kentucky, and Tahara, Japan.',
+          'On the assembly side of things, I led the design, electronics, prototyping, and pre-release testing of a handheld poka-yoke verification tool for the 2026 RAV4 knee-panel airbag. The enclosure integrates microswitches, magnetic proximity sensors, and a radio transmitter tied into lineside PLC / Andon signaling.',
+          'Due to an updated instrument panel bracing design on the 2026 Rav4, the knee-panel airbag could potentially be installed in two different orientations with equal physical fit, creating a safety risk that required verification. Attempts to coordinate with external engineering consultants on a solution were not fruitful, so I took the initiative to develop an in-house solution.',
+          'Over its month-long trial, the device caught 100% of seeded installation faults, earning approval for continued development and staged rollout across Cambridge, Woodstock, Kentucky, and Tahara, Japan.',
         ],
         cadCarousel: [
           {
@@ -870,7 +882,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           {
             src: './media/tmmc/airbag-bom.webp',
             alt: 'High-resolution exploded assembly drawing and BOM for airbag poka-yoke tool',
-            caption: 'Released exploded assembly drawing and BOM for the knee-panel airbag QC tool.',
+            caption: 'Draft assembly drawing and BOM for the knee-panel airbag QC tool.',
             wide: true,
             contain: true,
             lightBg: true,
@@ -904,14 +916,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: 'doe',
         heading: 'Automated PVC Welder DOE',
         paragraphs: [
-          'Cycle times on North Star\'s automated heat-based PVC welders had been raised to accommodate new glass-filled coextrusion profiles (UltraStar line), creating a line bottleneck.',
-          'I designed and executed a systematic DOE across pressure, temperature, and time parameters inside the PLC, examining broken welds under a digital microscope to score fiber orientation and anisotropy. Optimized parameters cut station cycle time by 38%, adding an estimated $340k+ in annual throughput without sacrificing weld integrity.',
+          'Cycle times on North Star\'s automated heat-based PVC welders had been raised to accommodate new glass-filled coextrusion profiles (UltraStar line), creating a line bottleneck, as fusion and heating times for this glass-filled polymer were much higher than that of standard PVC.',
+          'I designed and executed a Taguchi Array DOE across pressure, temperature, and time parameters inside the PLC, examining broken welds under a digital microscope to assess weld integrity. Pairing break force testing with microscopic analysis, I was able to develop optimized parameters that cut station cycle time by 38%, adding an estimated $340k+ in annual throughput without sacrificing weld integrity.',
         ],
         gallery: [
           {
             src: './media/northstar/welder-floor.webp',
             alt: 'Urban PVC welder line view',
-            caption: 'Automated PLC-controlled PVC welder optimized during the DOE.',
+            caption: 'Four post PVC welder optimized during the DOE.',
           },
           {
             src: './media/northstar/welder-iso.webp',
@@ -923,7 +935,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           {
             src: './media/northstar/doe-chart.webp',
             alt: 'DOE fault rate chart across weld parameters',
-            caption: 'DOE comparison charting minor and major fault rates across parameter runs.',
+            caption: 'DOE comparison charting fault rates, break force, and weld integrity across parameter runs.',
             wide: true,
             contain: true,
             lightBg: true,
@@ -935,7 +947,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: 'Safety & Quality Testing Fixtures',
         paragraphs: [
           'To speed up routine weld verification and reduce operator exposure, I modeled and fabricated quick-deploy saw fixtures that securely constrained test corners, cutting QC test cycle times by 24% while improving repeatability.',
-          'Separately, I investigated elevated breakage rates, updated sealing nozzle CAD, and worked with technicians on the floor to cut remakes by 15%.',
+          'Separately, I investigated elevated breakage rates, updated sealing nozzle CAD, and worked with technicians and maintenence teams on the floor to cut remakes by 15%.',
         ],
         gallery: [
           {
