@@ -1296,6 +1296,10 @@ a {
   margin-top: 1.25rem;
 }
 
+.gallery-grid.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .gallery-card {
   display: flex;
   flex-direction: column;
@@ -1424,7 +1428,8 @@ a {
     flex-wrap: wrap;
     gap: 0.45rem 0.9rem;
   }
-  .gallery-grid {
+  .gallery-grid,
+  .gallery-grid.is-three {
     grid-template-columns: 1fr;
   }
   .case-pager {

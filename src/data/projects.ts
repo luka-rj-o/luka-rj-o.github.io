@@ -42,7 +42,9 @@ export interface CaseSection {
   cadCarousels?: { title?: string; slides: CaseCadSlide[] }[];
   interactive3D?: 'hue-dini';
   interactivePid?: boolean;
+  interactivePidText?: string;
   embeddedPdf?: CaseEmbeddedPdf;
+  galleryColumns?: 2 | 3;
   gallery?: CaseGalleryItem[];
 }
 
@@ -188,20 +190,27 @@ export const CASE_STUDIES: CaseStudy[] = [
         stepLabel: '03 · Implementation',
         heading: 'Hardware Build & Live PID Control',
         paragraphs: [
-          'With the schematic locked, I integrated the benchtop environmental chamber with a side-mounted DAQ and SSR enclosure, machined and assembled the interior extrusion frame holding the rotary stage and dual IR cameras, and deployed a web UI on the Beelink host for live PID tuning and camera monitoring.',
+          'With the schematic locked, I integrated the benchtop environmental chamber with a side-mounted DAQ and control enclosure, machined and assembled the interior extrusion frame holding the rotary stage and dual IR cameras, and deployed a web UI on the Beelink host for live PID tuning and camera monitoring.',
+          'On the hardware side, I switched from an SSR to a MOSFET switching stage to enable higher PWM clock speeds and a more responsive control loop at lower duty cycles. Oscilloscope validation confirmed clean alignment between command and switched output pulses, letting us gauge implant power dissipation accurately.',
         ],
-        interactivePid: true,
+        galleryColumns: 3,
         gallery: [
           {
             src: './media/neuralink/rig-closeup.webp',
-            alt: 'Benchtop environmental chamber with side-mounted DAQ and SSR control enclosure',
-            caption: 'Benchtop environmental chamber with side-mounted DAQ and SSR control enclosure.',
+            alt: 'Benchtop environmental chamber with side-mounted DAQ and control enclosure',
+            caption: 'Benchtop environmental chamber with side-mounted DAQ and control enclosure.',
             portrait: true,
           },
           {
             src: './media/neuralink/chamber-rig.webp',
             alt: 'Interior optical frame holding mock implant, Zaber rotary stage, dual IR cameras, and matte baffles',
             caption: 'Interior optical frame holding the mock implant, Zaber rotary stage, dual FLIR IR cameras, and matte baffles.',
+            portrait: true,
+          },
+          {
+            src: './media/neuralink/highres/mosfet-scope.jpg',
+            alt: 'Siglent oscilloscope showing aligned 50 Hz MOSFET command and switched output PWM pulses',
+            caption: 'Siglent oscilloscope capture validating 50 Hz MOSFET command-to-output pulse alignment (ΔX = 0.0 s) for accurate implant power estimation.',
             portrait: true,
           },
           {
@@ -212,6 +221,9 @@ export const CASE_STUDIES: CaseStudy[] = [
             contain: true,
           },
         ],
+        interactivePid: true,
+        interactivePidText:
+          'On the software side, a well-tuned thermal PID loop was crucial to regulating implant temperatures and rejecting chamber disturbances. Try tuning Kp, Ki, Kd, and thermal interface material (TIM) in the interactive simulation.',
       },
       {
         id: 'testing',
@@ -590,6 +602,16 @@ export const CASE_STUDIES: CaseStudy[] = [
         paragraphs: [
           'This build repurposes extrusion and hardware from a discarded 3D printer into a high-stiffness desktop mill aimed at cutting aluminum brackets and engineering plastics in-house.',
           'Before selecting hardware, I built a MATLAB cutting-force and NEMA 17 torque calculator, then sized the linear rails, TR8 leadscrews, and gantry braces against structural deflection targets.',
+        ],
+        gallery: [
+          {
+            src: './media/cnc/highres/cnc-cad-render.jpg',
+            alt: 'Photorealistic CAD render of the desktop CNC mill with linear rails, truss X-axis gantry, and 0.8 kW spindle',
+            caption: 'Full SolidWorks CAD assembly render showing the aluminum extrusion frame, linear rails, truss gantry brace, and 0.8 kW air-cooled spindle.',
+            wide: true,
+            contain: true,
+            lightBg: true,
+          },
         ],
       },
       {

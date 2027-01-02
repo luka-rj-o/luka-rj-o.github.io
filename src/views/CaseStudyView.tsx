@@ -242,22 +242,6 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                   <HueDini3DViewer />
                 </div>
               )}
-              {sec.interactivePid && (
-                <div className="pid-callout">
-                  <div>
-                    <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--accent)', marginBottom: '0.2rem' }}>
-                      Interactive Thermal Loop
-                    </div>
-                    <div style={{ fontSize: '0.94rem', color: 'var(--ink-secondary)' }}>
-                      Tune Kp, Ki, Kd, and thermal interface material (TIM) inside the 3-stage chamber PID simulation.
-                    </div>
-                  </div>
-                  <button type="button" className="btn btn-accent" onClick={() => setPidOpen(true)}>
-                    <Flame size={15} />
-                    <span>Launch Thermal PID Tuner</span>
-                  </button>
-                </div>
-              )}
               {sec.cadCarousel && sec.cadCarousel.length > 0 && (
                 <div style={{ marginTop: '1.25rem' }}>
                   <CadCarousel
@@ -293,7 +277,7 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                 </div>
               )}
               {sec.gallery && sec.gallery.length > 0 && (
-                <div className="gallery-grid">
+                <div className={`gallery-grid${sec.galleryColumns === 3 ? ' is-three' : ''}`}>
                   {sec.gallery.map((item) => (
                     <button
                       key={item.src}
@@ -307,6 +291,23 @@ export function CaseStudyView({ slug }: CaseStudyViewProps) {
                       <div className="gallery-caption">{item.caption}</div>
                     </button>
                   ))}
+                </div>
+              )}
+              {sec.interactivePid && (
+                <div className="pid-callout">
+                  <div>
+                    <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--accent)', marginBottom: '0.2rem' }}>
+                      Interactive Thermal Loop
+                    </div>
+                    <div style={{ fontSize: '0.94rem', color: 'var(--ink-secondary)' }}>
+                      {sec.interactivePidText ??
+                        'Tune Kp, Ki, Kd, and thermal interface material (TIM) inside the 3-stage chamber PID simulation.'}
+                    </div>
+                  </div>
+                  <button type="button" className="btn btn-accent" onClick={() => setPidOpen(true)}>
+                    <Flame size={15} />
+                    <span>Launch Thermal PID Tuner</span>
+                  </button>
                 </div>
               )}
             </section>
